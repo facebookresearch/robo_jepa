@@ -49,3 +49,6 @@ app/robo_jepa/tests/
 
 # Local symlink to the planning checkpoints (see experiments/README.md)
 /models
+
+# SmoothQuant calibration stats (small, needed by --quant w8a8_smooth)
+!experiments/calib/*.pt

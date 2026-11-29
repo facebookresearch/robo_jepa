@@ -52,6 +52,10 @@ python -m experiments run \
 
 The main arguments are `--task {reach,object_reach,obstacle_reach,push}`, `--model-size {22m,50m,100m,300m,1b,2b,4b,8b}`, and `--trials N`. All parameters are available via `python -m experiments run --help`.
 
+Quantized predictor (int8, SmoothQuant, 8-bit attention) and the simulator-free `python -m experiments bench` for speed, memory and prediction error: see [QUANTIZATION.md](QUANTIZATION.md).
+
+To regenerate the report in `reports/` (100M candidates ladder and model-size comparison), see [REPRODUCE_REPORTS.md](REPRODUCE_REPORTS.md).
+
 Useful variations:
 
 ```bash
@@ -85,7 +89,7 @@ python -m experiments report outputs/ladder-100m      # -> outputs/ladder-100m/r
 
 See [candidates ladder and report](experiments/README.md#candidates-ladder-and-report) (adding N to an existing ladder, cost per episode).
 
-**Preliminary results:** [100M ObstacleReach ladder, N = 16–512, vs 300M at N = 64, 10 seeds](reports/obstacle_reach_100m_n16-512/README.md) (success, planning time, trajectories with the obstacle).
+**Preliminary results:** [100M ObstacleReach ladder, N = 16–512, and model sizes 50M–1B at N = 64, 10 seeds](reports/obstacle_reach_100m_n16-512/README.md) (success, planning time, trajectories with the obstacle).
 
 Each trial runs one episode with a distinct task seed; the scene stays fixed. Encoder and predictor weights remain frozen. Runs use a single GPU in eager mode. Download the corresponding checkpoints before switching model sizes.
 
@@ -110,6 +114,8 @@ A failed trial is recorded in `failure.json` and the run continues. Repeat the s
 | `--success-distance` | Reach tasks: success if the final distance to the goal is at most this (m) | `0.05` |
 | `--success-reference` | Reach tasks: measure distance to the goal-image pose (`goal_pose`) or the env's sampled target (`target`) | `goal_pose` |
 | `--no-fast-planner` | Keep the stock planner's per-batch `gc.collect()` and GPU->CPU state copy | fast planner on |
+| `--quant` | Predictor variant: `none` (stock), `fp16`, `w8a16`, `w8a8`, `w8a8_fused` (fast int8), `w8a8_smooth` (SmoothQuant + fast int8; `--smooth-alpha`, `--calib-stats`), `w8a8_fake`; see [quantized predictor](experiments/README.md#quantized-predictor-variants) | `none` |
+| `--attn` | Predictor attention: `sdpa` (stock) or `sage` (8-bit SageAttention, needs `pip install --no-deps sageattention==1.0.6`); see [8-bit attention](experiments/README.md#8-bit-attention---attn-sage) | `sdpa` |
 
 Additional flags control checkpoint selection, objects, obstacle distances, GPU, ports, timeouts, and CEM iteration counts. Inspect them with `python -m experiments run --help`.
 
@@ -140,7 +146,7 @@ Success rate excludes trials that failed to execute, so check completed/requeste
 ## Reference and validation
 
 - [Experiment reference](experiments/README.md): task defaults, metric definitions, execution behavior, and previous results.
-- [Preliminary report: 100M ObstacleReach ladder](reports/obstacle_reach_100m_n16-512/README.md): success and planning time for N = 16–512 candidates per CEM iteration, 10 seeds, plus a 300M comparison at N=64.
+- [Preliminary report: 100M ObstacleReach ladder](reports/obstacle_reach_100m_n16-512/README.md): success and planning time for N = 16–512 candidates per CEM iteration, 10 seeds, plus 50M / 300M / 1B at N = 64.
 - [Historical ObstacleReach baseline](experiments/baselines/obstacle_band25_300m.json): the local 300M sample-budget ladder.
 - [Original repository](https://github.com/facebookresearch/robo_jepa): upstream research, checkpoints, and training documentation.
 - [License](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

@@ -124,6 +124,138 @@ class ExperimentsTest(unittest.TestCase):
         self.assertEqual(planner[planner.index("--cutoff") + 1], "20")
         self.assertEqual(config("--samples", "8")["batch_size"], 8)
 
+    def test_quant_variant_config(self):
+        self.assertEqual((config()["quant"], config()["flops"]), ("none", "once"))
+        c = config("--quant", "w8a8_fused")
+        self.assertEqual((c["quant"], c["flops"]), ("w8a8_fused", "off"))  # counting would disable torch.compile
+        self.assertEqual(config("--quant", "fp16")["flops"], "once")
+        with self.assertRaises(SystemExit):
+            config("--quant", "int4")
+
+    def test_int8_linear_matches_float(self):
+        import torch
+        from experiments.quant import model_size_bytes, quantize_model
+        torch.manual_seed(0)
+        model = torch.nn.Sequential(torch.nn.Linear(64, 128), torch.nn.GELU(), torch.nn.Linear(128, 32),
+                                    torch.nn.GELU(), torch.nn.Linear(32, 36))  # 36 outputs: not a multiple of 8
+        x = torch.randn(5, 64)
+        reference = model(x)
+        fp_bytes = model_size_bytes(model)
+        self.assertEqual(quantize_model(model, "w8a8_fake"), ["0", "2"])
+        self.assertIsInstance(model[4], torch.nn.Linear)  # left in float
+        rel = (model(x) - reference).abs().max() / reference.abs().max()
+        self.assertLess(float(rel), 0.03)
+        self.assertLess(model_size_bytes(model), fp_bytes)
+        self.assertEqual(quantize_model(model, "none"), [])
+
+    def test_smooth_variant_config(self):
+        c = config("--quant", "w8a8_smooth", "--model-size", "100m")
+        self.assertEqual((c["quant"], c["flops"], c["smooth_alpha"]), ("w8a8_smooth", "off", 0.7))
+        self.assertTrue(c["calib_stats"].endswith("experiments/calib/droid_100m.pt"))
+        self.assertNotIn("smooth_alpha", config("--quant", "w8a8_fused"))  # older configs still --resume
+        with self.assertRaises(ValueError):
+            config("--quant", "w8a8_smooth", "--model-size", "22m")  # no calibration stats shipped
+        with self.assertRaises(ValueError):
+            config("--quant", "w8a8_smooth", "--smooth-alpha", "1.5")
+
+    def test_sage_attention_option(self):
+        self.assertEqual(config("--attn", "sage")["attn"], "sage")
+        self.assertNotIn("attn", config())  # older configs still --resume
+
+    def test_sage_attention_matches_sdpa(self):
+        import importlib.util
+        import torch
+        if not torch.cuda.is_available() or importlib.util.find_spec("sageattention") is None:
+            self.skipTest("needs CUDA and sageattention")
+        from app.robo_jepa.robo_jepa.models.utils import modules
+        from experiments import sage_attn
+        orig = modules.attention
+        try:
+            sage_attn.apply()
+            g = torch.Generator(device="cuda").manual_seed(0)
+            q = torch.randn(2, 12, 300, 128, device="cuda", dtype=torch.float16, generator=g)
+            k = torch.randn(2, 4, 600, 128, device="cuda", dtype=torch.float16, generator=g)  # GQA
+            v = torch.randn(2, 4, 600, 128, device="cuda", dtype=torch.float16, generator=g)
+            before = dict(sage_attn.STATS)
+            out = modules.attention(q, k, v, None, attn_impl="sdpa")
+            ref = orig(q, k, v, None, attn_impl="sdpa")
+            self.assertEqual(sage_attn.STATS["sage"], before["sage"] + 1)
+            self.assertLess(float((out - ref).norm() / ref.norm()), 0.05)
+            modules.attention(q, k[:, :, :300], v[:, :, :300], None, is_causal=True, attn_impl="sdpa")  # stock path
+            self.assertEqual(sage_attn.STATS["fallback"], before["fallback"] + 1)
+        finally:
+            modules.attention = orig
+
+    def test_smoothquant_preserves_function_and_reduces_int8_error(self):
+        import torch
+        from torch import nn
+        from experiments.quant import quantize_model
+        from experiments.smoothquant import collect_act_stats, smooth_model
+
+        class Attn(nn.Module):
+            def __init__(self, dim, hq, hk):
+                super().__init__()
+                self.num_heads, self.num_kv_heads, self.head_dim = hq, hk, dim // hq
+                if hq == hk:
+                    self.qkv = nn.Linear(dim, 3 * dim)
+                else:
+                    self.q, self.kv = nn.Linear(dim, dim), nn.Linear(dim, 2 * hk * self.head_dim)
+                self.proj = nn.Linear(dim, dim)
+
+            def forward(self, x):  # same row layouts as RoPEAttention: (3, heads, hd) / (2, kv_heads, hd)
+                hd = self.head_dim
+                if hasattr(self, "qkv"):
+                    q, k, v = self.qkv(x).unflatten(-1, (3, self.num_heads, hd)).permute(2, 0, 3, 1, 4)
+                else:
+                    q = self.q(x).unflatten(-1, (self.num_heads, hd)).transpose(1, 2)
+                    k, v = self.kv(x).unflatten(-1, (2, self.num_kv_heads, hd)).permute(2, 0, 3, 1, 4)
+                    g = self.num_heads // self.num_kv_heads
+                    k, v = k.repeat_interleave(g, 1), v.repeat_interleave(g, 1)
+                y = torch.nn.functional.scaled_dot_product_attention(q, k, v)
+                return self.proj(y.transpose(1, 2).flatten(2))
+
+        class Block(nn.Module):
+            def __init__(self, dim, hq, hk):
+                super().__init__()
+                self.norm1, self.attn, self.norm2 = nn.RMSNorm(dim), Attn(dim, hq, hk), nn.RMSNorm(dim)
+                self.mlp = nn.Sequential()
+                self.mlp.fc1, self.mlp.act, self.mlp.fc2 = nn.Linear(dim, 4 * dim), nn.GELU(), nn.Linear(4 * dim, dim)
+
+            def forward(self, x):
+                x = x + self.attn(self.norm1(x))
+                return x + self.mlp(self.norm2(x))
+
+        class Predictor(nn.Module):
+            def __init__(self, hq, hk, dim=64):
+                super().__init__()
+                self.predictor_blocks = nn.ModuleList([Block(dim, hq, hk) for _ in range(2)])
+                self.predictor_norm, self.predictor_proj = nn.RMSNorm(dim), nn.Linear(dim, 32)
+
+            def forward(self, x):
+                for b in self.predictor_blocks:
+                    x = b(x)
+                return self.predictor_proj(self.predictor_norm(x))
+
+        for hq, hk in ((4, 4), (4, 2)):
+            torch.manual_seed(0)
+            model = Predictor(hq, hk).eval()
+            with torch.no_grad():  # LLM-style outlier channels in the residual stream
+                for b in model.predictor_blocks:
+                    b.norm1.weight[[3, 17]] = 40.0
+                    b.norm2.weight[[5]] = 30.0
+            x = torch.randn(2, 24, 64)
+            reference = model(x)
+            plain = Predictor(hq, hk).eval()
+            plain.load_state_dict(model.state_dict())
+            quantize_model(plain, "w8a8_fake")
+            plain_err = (plain(x) - reference).abs().mean()
+            stats = collect_act_stats(model, lambda: model(x))
+            smoothed = smooth_model(model, stats, 0.5)
+            self.assertEqual(len(smoothed), 2 * 3 + 1 + (hq != hk) * 2)  # qkv|q+kv, proj, fc1 per block; head
+            torch.testing.assert_close(model(x), reference, rtol=1e-4, atol=1e-4)
+            quantize_model(model, "w8a8_fake")
+            self.assertLess(float((model(x) - reference).abs().mean()), float(plain_err))
+
     def test_flops_counted_once_per_shape(self):
         import torch
         from experiments.instrument import Recorder
@@ -136,6 +268,21 @@ class ExperimentsTest(unittest.TestCase):
         self.assertEqual([c["flops"] for c in r.calls], [800] * 3)
         m = module_metrics(r.calls)
         self.assertEqual((m["timed_calls"], m["flops"]), (2, 2400))
+
+    def test_attention_flops_allow_grouped_query_heads(self):
+        import torch
+        from torch.utils.flop_counter import sdpa_flop_count
+        from experiments.instrument import Recorder, sdpa_flops
+        q, kv = (2, 8, 5, 16), (2, 8, 7, 16)
+        self.assertEqual(sdpa_flops(q, kv, kv), sdpa_flop_count(q, kv, kv))  # same as torch for equal heads
+        self.assertEqual(sdpa_flops(q, (2, 2, 7, 16), (2, 2, 7, 16)), sdpa_flop_count(q, kv, kv))  # GQA: 4 groups
+        if torch.cuda.is_available():  # the fused kernels the predictor uses; torch's own formula asserts here
+            dev = torch.device("cuda")
+            attn = lambda x, k: torch.nn.functional.scaled_dot_product_attention(x, k, k, enable_gqa=True)
+            k = torch.randn(1, 2, 64, 64, device=dev, dtype=torch.bfloat16)
+            r = Recorder()
+            r.wrap(attn, "predictor")(torch.randn(1, 8, 64, 64, device=dev, dtype=torch.bfloat16), k)
+            self.assertEqual(r.calls[0]["flops"], sdpa_flops((1, 8, 64, 64), (1, 2, 64, 64), (1, 2, 64, 64)))
 
     def test_missing_success_is_not_failure(self):
         with tempfile.TemporaryDirectory() as td:

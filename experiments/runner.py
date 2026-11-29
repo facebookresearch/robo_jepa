@@ -13,6 +13,8 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+QUANT_MODES = ("none", "fp16", "w8a16", "w8a8", "w8a8_fused", "w8a8_fake", "w8a8_smooth")
+INT8_MODES = ("w8a16", "w8a8", "w8a8_fused", "w8a8_fake", "w8a8_smooth")
 STEPS = {"22m": "150k", "50m": "120k", "100m": "150k", "300m": "300k", "1b": "300k", "2b": "450k", "4b": "450k", "8b": "300k"}
 TASKS = ("reach", "object_reach", "obstacle_reach", "push")
 # Presets fill only the options left unset on the command line.
@@ -78,12 +80,44 @@ def parser():
     r.add_argument("--trial-timeout", type=positive, default=14400)
     r.add_argument("--flops", choices=("off", "once", "all"), default="once",
                    help="once: count each input shape's FLOPs once and reuse (default); all: count every forward (slow)")
+    r.add_argument("--quant", choices=QUANT_MODES, default="none",
+                   help="predictor variant (experiments/quant.py): none = stock fp; w8a8_fused = int8 weights and "
+                        "activations with a fused int8 GEMM (the fast one); w8a8_smooth = the same after SmoothQuant "
+                        "scaling (experiments/smoothquant.py). int8 modes turn FLOP counting off")
+    r.add_argument("--smooth-alpha", type=float, default=0.7, help="w8a8_smooth: migration strength (0-1)")
+    r.add_argument("--calib-stats", type=Path, default=None,
+                   help="w8a8_smooth: calibration stats (default experiments/calib/droid_<size>.pt)")
+    r.add_argument("--attn", choices=("sdpa", "sage"), default="sdpa",
+                   help="predictor attention: sdpa = stock; sage = 8-bit SageAttention (experiments/sage_attn.py; "
+                        "needs pip install --no-deps sageattention==1.0.6)")
     r.add_argument("--fast-planner", action=argparse.BooleanOptionalAction, default=True,
                    help="skip the planner's per-batch gc.collect() and GPU->CPU state copy (same numerics)")
     r.add_argument("--report", action=argparse.BooleanOptionalAction, default=True,
                    help="refresh <output>/report after every trial")
     r.add_argument("--resume", action="store_true", help="reuse this exact configuration and skip completed trials")
     r.add_argument("--dry-run", action="store_true", help="print resolved configuration and commands without running")
+    b = sub.add_parser("bench", help="predictor speed, memory and DROID holdout error per variant (no simulator)",
+                       description=__import__("experiments.bench", fromlist=["x"]).__doc__,
+                       formatter_class=argparse.RawDescriptionHelpFormatter)
+    b.add_argument("--model-size", choices=STEPS, default="100m")
+    b.add_argument("--variants", nargs="+", default=["fp16", "w8a8_fused", "w8a8_smooth", "w8a8_smooth+sage"],
+                   help="<quant>[+sage]; the first is the reference (default: fp16 w8a8_fused w8a8_smooth "
+                        "w8a8_smooth+sage)")
+    b.add_argument("--models-dir", type=Path, default=Path("models"))
+    b.add_argument("--checkpoint-step", help="e.g. 300k; defaults to the released final checkpoint")
+    b.add_argument("--checkpoint-dir", type=Path, help="explicit directory with config.json and world_model.pth.tar")
+    b.add_argument("--smooth-alpha", type=float, default=0.7)
+    b.add_argument("--calib-stats", type=Path, default=None, help="default experiments/calib/droid_<size>.pt")
+    b.add_argument("--batch-size", type=positive, default=16, help="candidates per predictor call")
+    b.add_argument("--ctx-frames", type=positive, default=4, help="context frames already in the KV cache (1-8)")
+    b.add_argument("--horizon", type=positive, default=5)
+    b.add_argument("--iters", type=positive, default=20, help="timed rollouts (median reported)")
+    b.add_argument("--holdout", action="store_true", help="also measure DROID holdout prediction error")
+    b.add_argument("--holdout-data", type=Path, default=Path("data/droid"), help="converted DROID dataset")
+    b.add_argument("--n-clips", type=positive, default=1024, help="holdout clips (1024 = the reported numbers)")
+    b.add_argument("--clip-seed", type=int, default=2026)
+    b.add_argument("--holdout-batch-size", type=positive, default=16)
+    b.add_argument("--out", type=Path, help="write <out> (JSON) and <out>.md (table)")
     s = sub.add_parser("summarize", help="rebuild aggregate JSON/CSV from completed trials")
     s.add_argument("output", type=Path)
     rep = sub.add_parser("report", help="tables, plots and per-episode videos for a run or a ladder")
@@ -142,6 +176,23 @@ def resolve(a):
     c["checkpoint_step"] = a.checkpoint_step or STEPS[a.model_size]
     for k in ("models_dir", "output", "checkpoint_dir"):
         c[k] = str(c[k].expanduser().resolve()) if c[k] is not None else None
+    if c["quant"] in INT8_MODES and c["flops"] != "off":
+        # FlopCounterMode counts no FLOPs for the int8 GEMM and, once used, makes later torch.compile'd calls run
+        # uncompiled (4x slower), which would distort exactly the timing int8 is meant to improve. The multiply-adds
+        # are the same as for the fp model of the same size, so take FLOPs from that run.
+        print(f"--quant {c['quant']}: FLOP counting turned off (use the fp run's FLOPs)", flush=True)
+        c["flops"] = "off"
+    smooth_alpha, calib = c.pop("smooth_alpha"), c.pop("calib_stats")
+    if c["quant"] == "w8a8_smooth":  # only smooth runs record these, so older configs still --resume
+        calib = calib or ROOT / "experiments" / "calib" / f"droid_{a.model_size}.pt"
+        if not calib.exists():
+            raise ValueError(f"no calibration stats {calib}; available sizes: "
+                             f"{sorted(p.stem[6:] for p in (ROOT / 'experiments' / 'calib').glob('droid_*.pt'))}")
+        if not 0 <= smooth_alpha <= 1:
+            raise ValueError("--smooth-alpha must be in [0, 1]")
+        c["smooth_alpha"], c["calib_stats"] = smooth_alpha, str(calib.expanduser().resolve())
+    if c.pop("attn") == "sage":  # only sage runs record it, so older configs still --resume
+        c["attn"] = "sage"
     c["embodiment_id"] = 3
     c["schema_version"] = 2
     return c
@@ -243,7 +294,10 @@ def run_trial(c, seed):
                PYTHONNOUSERSITE="1", PYTHONUNBUFFERED="1", MUJOCO_GL="egl", PYOPENGL_PLATFORM="egl",
                CUDA_VISIBLE_DEVICES=c["gpu"], LOCAL_RANK="0", RANK="0", WORLD_SIZE="1", MASTER_ADDR="localhost",
                MASTER_PORT=str(c["master_port"]), EXPERIMENT_TRIAL=str(trial), EXPERIMENT_SEED=str(seed),
-               EXPERIMENT_FLOPS=c["flops"], EXPERIMENT_FAST_PLANNER=str(int(c["fast_planner"])))
+               EXPERIMENT_FLOPS=c["flops"], EXPERIMENT_FAST_PLANNER=str(int(c["fast_planner"])),
+               EXPERIMENT_QUANT=c.get("quant", "none"), EXPERIMENT_SMOOTH_ALPHA=str(c.get("smooth_alpha", "")),
+               EXPERIMENT_CALIB_STATS=c.get("calib_stats", ""),
+               EXPERIMENT_ATTN=c.get("attn", "sdpa"))
     # Fail before spawning if another experiment owns either port.
     for port in (c["port"], c["master_port"]):
         with socket.socket() as sock:
@@ -283,7 +337,9 @@ def prepare(c, resume):
     if out.exists() and any(out.iterdir()):
         if not resume or not (out / "config.json").exists():
             raise ValueError(f"{out} is not empty; use a new directory or --resume")
-        if json.loads((out / "config.json").read_text()) != c:
+        old = json.loads((out / "config.json").read_text())
+        old.setdefault("quant", "none")  # runs from before --quant existed used the stock model
+        if old != c:
             raise ValueError(f"--resume requires the identical experiment configuration ({out})")
     out.mkdir(parents=True, exist_ok=True)
     provenance = stage_checkpoint(c)
@@ -304,13 +360,17 @@ def refresh_report(root):
         from .report import report
         report(root, quiet=True)
         print(f"report updated: {root / 'report' / 'README.md'}", flush=True)
-    except Exception as exc:  # noqa: BLE001
+    except (Exception, SystemExit) as exc:  # noqa: BLE001  (report() exits when no episode has finished yet)
         print(f"report refresh failed (run continues): {exc}", flush=True)
 
 
 def main():
     p = parser()
     a = p.parse_args()
+    if a.command == "bench":
+        from .bench import bench
+        bench(a, STEPS, QUANT_MODES)
+        return
     if a.command == "summarize":
         from .metrics import summarize
         summarize(a.output.resolve())

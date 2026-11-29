@@ -66,6 +66,76 @@ Planner overhead fixes (`--fast-planner`, on by default; `experiments/fast_plann
 the GPU instead of a ~64 MB GPU->CPU copy per step, and the per-batch `gc.collect()` (~0.16 s) is skipped. Numerics
 are unchanged; both overheads grow with N and would otherwise hide predictor speed-ups.
 
+## Quantized predictor variants
+
+`run --quant <mode>` quantizes the predictor's linear layers right after loading (`experiments/quant.py`); the
+encoder, norms, attention softmax and KV cache stay in floating point. Modes: `w8a16` (int8 weights, fp16 compute),
+`w8a8` (int8 weights and per-token dynamic int8 activations, real int8 GEMM, eager), `w8a8_fused` (same numerics, the
+quantize/GEMM/rescale chain compiled into one Triton kernel: the fast variant), `w8a8_fake` (the same rounding
+simulated in fp32), and `fp16`. Each trial's `hardware.json` records the mode, the number of replaced layers and the
+predictor size before and after.
+
+int8 modes turn FLOP counting off: the counter sees no FLOPs in the int8 GEMM, and once it has run, later
+`torch.compile`d calls fall back to eager (measured 4x slower), which would distort the timing being compared. The
+multiply-adds equal those of the fp model of the same size. The first decision of each trial includes compile
+warm-up.
+
+Compare a variant with the stock model on the same seeds:
+
+```bash
+python -m experiments run --preset full --model-size 100m --samples 64 --quant w8a8_fused \
+    --output results/quant_100m_w8a8_fused/n0064
+python -m experiments report results/quant_100m_w8a8_fused/n0064 --compare results/ladder_100m/n0064
+```
+
+### SmoothQuant (`w8a8_smooth`)
+
+`--quant w8a8_smooth` applies SmoothQuant (Xiao et al., ICML 2023; `experiments/smoothquant.py`) and then quantizes
+exactly like `w8a8_fused`.
+
+- **Why.** A few activation channels are large for every token, which makes per-token int8 activations lossy.
+  SmoothQuant divides those input channels by s and multiplies the matching weight columns by s, with
+  s_j = max|X_j|^α / max|W_j|^(1−α).
+- **No runtime cost.** s⁻¹ is folded into the op before each linear: norm1 → qkv, norm2 → fc1, the V rows →
+  attention proj, and predictor_norm → predictor_proj. So the speed is the same as `w8a8_fused`.
+- **Not smoothed:** the GELU MLP's fc2 and predictor_embed have no foldable predecessor.
+- **Options.** `--smooth-alpha` (default 0.7). `--calib-stats` (default `experiments/calib/droid_<size>.pt`).
+- **Calibration data.** Stats ship for 100M and 1B: per-input-channel absmax of each predictor linear, from 64 DROID
+  holdout clips with KV-cached 9-step rollouts.
+- **Accuracy.** DROID holdout rollout L1 vs fp16 (1024 clips):
+
+  | model | `w8a8_fused` | `w8a8_smooth` |
+  |---|---|---|
+  | 100M | +0.28% | +0.16% |
+  | 1B | +1.81% | +0.52% |
+
+- **Recorded.** `hardware.json` records α, the stats file and the number of smoothed layers.
+
+### 8-bit attention (`--attn sage`)
+
+`--attn sage` runs the predictor's attention with SageAttention (Zhang et al., ICLR 2025; `experiments/sage_attn.py`):
+int8 QKᵀ after subtracting K's per-channel mean, fp16 PV. It combines with any `--quant`.
+
+- **Install.** `pip install --no-deps sageattention==1.0.6` (Triton, no compile step).
+- **Scope.** Unmasked, non-causal attention (the KV-cached planner path) uses the 8-bit kernel; anything else falls
+  back to the stock dispatcher. `hardware.json` records `predictor_attention`.
+- **Results** (predictor step at batch 16 with 4 context frames, RTX 5090; DROID holdout rollout L1 vs fp16, 1024 clips):
+
+  | model | fp16 | fp16 + sage | `w8a8_smooth` | `w8a8_smooth` + sage |
+  |---|---|---|---|---|
+  | 100M step | 57.3 ms | 55.6 ms (−3%) | 52.6 ms (−8%) | 51.3 ms (−10%) |
+  | 1B step | 255.3 ms | 238.2 ms (−7%) | 214.8 ms (−16%) | 196.7 ms (−23%) |
+  | 100M L1 | – | +0.005% | +0.16% | +0.17% |
+  | 1B L1 | – | +0.009% | +0.52% | +0.53% |
+
+### Speed, memory and error without the simulator (`bench`)
+
+`python -m experiments bench --model-size <size> --variants fp16 w8a8_smooth w8a8_smooth+sage [--holdout]`
+(`experiments/bench.py`) times KV-cached predictor rollouts on one planner-shaped input: batch 16, 4 context frames,
+horizon 5, the GPU-state step. It reports ms per step, peak memory and KV-cache size. `--holdout` adds the DROID
+holdout rollout L1 (scripts/evals/eval_droid_holdout.py, 1024 clips). Steps and expected numbers:
+[QUANTIZATION.md](../QUANTIZATION.md).
+
 ## Execution and resume behavior
 
 A trial is one task seed and one episode, with task and planner RNG seeds `seed .. seed+trials-1`. Scene remains fixed unless changed with `--scene`. The planner RNG is reseeded at the first CEM call, independently of model-loading RNG consumption. A fresh simulator and planner process per trial isolates state and failures, but reloads weights. Encoder and predictor are explicitly frozen and put in eval mode. This interface supports single-GPU eager execution; larger models may need more GPU memory. Separate simultaneous runs need distinct `--port`, `--master-port`, and output directories.
@@ -93,7 +163,7 @@ Every run contains `summary.json`, `trials.csv`, and `trial_<seed>/` directories
 `--flops once` (default) counts the first forward of each input shape and reuses that count for later forwards of
 the same shape; those few counted forwards are flagged (`flops_counted`) and left out of the latency statistics,
 because FlopCounterMode intercepts every op in Python (it roughly doubled predictor call time when applied to every
-call). `--flops all` counts every forward (slow); `--flops off` disables counting. Raw timing includes cold first calls; no hidden warmup is discarded. Both profiler mode and raw per-call records are saved so comparisons can use the same conditions. Single-GPU execution and synchronized measurement intentionally prioritize interpretable measurements over maximum asynchronous throughput.
+call). `--flops all` counts every forward (slow); `--flops off` disables counting. Attention FLOPs use our own formula (`experiments/instrument.py`, `sdpa_flops`) because torch's built-in one rejects grouped-query attention (fewer key/value heads than query heads), which the 1B and larger predictors use. Raw timing includes cold first calls; no hidden warmup is discarded. Both profiler mode and raw per-call records are saved so comparisons can use the same conditions. Single-GPU execution and synchronized measurement intentionally prioritize interpretable measurements over maximum asynchronous throughput.
 
 ## Previous experiment state
 

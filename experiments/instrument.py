@@ -17,6 +17,22 @@ from torch.utils.flop_counter import FlopCounterMode
 
 from .runner import ROOT, write_json
 
+aten = torch.ops.aten
+
+
+def sdpa_flops(query_shape, key_shape, value_shape, *args, out_shape=None, **kwargs):
+    """Attention FLOPs that also allow grouped-query attention (fewer key/value heads than query heads, as in the
+    1B/2B predictors). torch's built-in formula asserts equal head counts. Every query head still attends over s_k
+    keys, so the cost is the same as with h key/value heads: QK^T plus scores @ V."""
+    b, h, s_q, d_q = query_shape
+    s_k, d_v = key_shape[-2], value_shape[-1]
+    return 2 * b * h * s_q * s_k * d_q + 2 * b * h * s_q * s_k * d_v
+
+
+FLOP_FORMULAS = {op: sdpa_flops for op in (aten._scaled_dot_product_efficient_attention,
+                                            aten._scaled_dot_product_flash_attention,
+                                            aten._scaled_dot_product_cudnn_attention)}
+
 
 class Recorder:
     """Times every encoder/predictor forward. FLOPs: "off", "once" (count the first forward of each input shape and
@@ -43,7 +59,7 @@ class Recorder:
                 before = 0
             key = (module, tuple(tensor.shape), kwargs.get("cache_size"))
             count = self.flops_mode == "all" or (self.flops_mode == "once" and key not in self.flop_cache)
-            counter = FlopCounterMode(display=False) if count else None
+            counter = FlopCounterMode(display=False, custom_mapping=FLOP_FORMULAS) if count else None
             start = time.perf_counter()
             with counter if counter is not None else nullcontext():
                 output = function(*args, **kwargs)
@@ -130,6 +146,12 @@ def main():
     torch.cuda.manual_seed_all(seed)
     torch.set_grad_enabled(False)
     recorder = Recorder(os.environ.get("EXPERIMENT_FLOPS", "once"))
+    quant = os.environ.get("EXPERIMENT_QUANT", "none")
+    attn = os.environ.get("EXPERIMENT_ATTN", "sdpa")
+    if attn == "sage":
+        from . import sage_attn
+        sage_attn.apply()
+        print("[experiments] predictor attention: SageAttention (8-bit)", flush=True)
     if os.environ.get("EXPERIMENT_FAST_PLANNER", "1") == "1":
         from . import fast_planner
         fast_planner.apply()
@@ -145,6 +167,17 @@ def main():
             if module is not None:
                 module.eval()
                 module.requires_grad_(False)
+        from .quant import model_size_bytes
+        fp_bytes = model_size_bytes(wm.transition_model)
+        from .quant import apply_variant
+        smooth = apply_variant(wm.transition_model, quant,
+                               float(os.environ.get("EXPERIMENT_SMOOTH_ALPHA") or 0),
+                               os.environ.get("EXPERIMENT_CALIB_STATS"))
+        n_quantized = smooth.pop("quantized_linears")
+        if "smoothed_linears" in smooth:
+            print(f"[experiments] SmoothQuant alpha={smooth['smooth_alpha']}: {smooth['smoothed_linears']} linear "
+                  f"layers smoothed", flush=True)
+        print(f"[experiments] predictor variant {quant}: {n_quantized} linear layers replaced", flush=True)
         wm.forward = recorder.wrap(wm.forward, "predictor")
         if wm.encoder is not None:
             wm.encoder.forward = recorder.wrap(wm.encoder.forward, "encoder")
@@ -152,6 +185,10 @@ def main():
             "torch": torch.__version__, "cuda": torch.version.cuda,
             "gpu": torch.cuda.get_device_name(), "seed": seed,
             "predictor_parameters": sum(p.numel() for p in wm.transition_model.parameters()),
+            "predictor_quant": quant, "predictor_quantized_linears": n_quantized,
+            "predictor_bytes_before_quant": fp_bytes, "predictor_bytes": model_size_bytes(wm.transition_model),
+            **smooth,
+            "predictor_attention": attn,
             "encoder_parameters": sum(p.numel() for p in wm.encoder.parameters()),
             "trainable_parameters": sum(p.numel() for m in (wm.transition_model, wm.encoder) for p in m.parameters() if p.requires_grad),
         })
