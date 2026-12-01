@@ -8,17 +8,39 @@ For installation, checkpoint downloads, and command-line examples, start with th
 |---|---:|---:|---:|---|
 | Reach | 5 | 1 | 0 | max distance 30 cm |
 | ObjectReach | 5 | 1 | 0 | banana, max distance 15 cm |
-| ObstacleReach | **18** | 5 | 0 | **25–50 cm**, **3 cm clearance**, CoffeeMachine, target kitchens |
+| ObstacleReach | **8** | **2** | 0 | **20–35 cm**, left-to-right, 5 cm below fixture top, 3 cm clearance, CoffeeMachine |
 | Push | 18 | 5 | 4 | flourbag001, 60-degree forward cone |
 
-All tasks use state-delta embodiment ID **3**. This preserves the outer sweep's correction for Reach/ObjectReach, whose upstream examples default to action-key ID 2. The three bold ObstacleReach settings replace the old example's 5 steps, 40–80 cm band, and implicit clearance. They were previously applied through `sed` in the local `band25` sweep. They are experimental reproduction adjustments, not proof of matching every paper condition.
+All tasks use state-delta embodiment ID **3**. ObstacleReach now defaults to the
+validated original left-to-right recipe: **1B, N256, ten episodes, seeds 10–19**,
+batch 16, CEM 4 initial / 2 later iterations, 25% elites (minimum four), Gaussian
+proposals, best sampled final plan, stage-cost weight 0.5, action bound 0.12 m,
+initial std 0.07 m, std momentum 0.3, one predictor step per action, and view weights
+1/0. Both camera inputs remain present. Native RoboCasa proprioception matches the
+training frame. FP16/Sage and CPU-staged loading are enabled; FLOPs and automatic
+reports are off; raw videos are retained. Deferred camera rendering is opt-in.
 
-Shared defaults: CEM budget 1024, batch 16, first/later iterations 15/10, elites 2% of the candidates (20 at N=1024), at least 4 and at most N/2, action norm 0.3, rollout cache enabled, translation only, two equally weighted cameras, one executed action per planning decision. Use `--samples`, `--batch-size`, `--horizon`, `--planning-steps`, `--reach-min-distance`, `--reach-max-distance`, and `--obstacle-clearance` to vary these settings; `--obstacle-class`, `--maxnorm`, `--init-std`, `--view-weights` and `--running-cost` are described in [fast ObstacleReach benchmark](#fast-obstaclereach-benchmark).
+This configuration measured **9/10 at 208.6 s/episode**. At N64, the same task was
+7/10 at 116.0 s/episode. The easier endpoint/clearance variant scored 10/10 at N64;
+it is available through the [reproduction script](../reports/reach_scaling_20261201/reproduce_winner.sh)
+and is not the default. See [full paired results](../reports/reach_scaling_20261201/n256_comparison.md).
+
+Explicit CLI arguments override task defaults. `--preset legacy` selects the old
+settings, while `smoke` and `full` retain their historical geometry and planner defaults.
+Reach, ObjectReach and Push defaults are unchanged: model 300M, N1024, CEM 15/10,
+2% elites, action bound/std 0.3 m, equal camera weights and stock precision/attention.
+`--init-std` remains a legacy spelling; use either it or `--robot-init-std`.
+`--running-cost` is supported with legacy CEM; with Gaussian/best-plan controls,
+use `--stage-cost-weight 1` for an all-step objective instead.
+
+Reproduction scripts locate this checkout relative to their own path and use
+`python` from the active environment and `models/` by default. Set `ROBOJEPA_PYTHON`
+and/or `ROBOJEPA_MODELS_DIR` to override those locations. Append `--dry-run` after
+the output-directory argument to inspect a script's resolved settings without a GPU run.
 
 ## Candidates ladder and report
 
-The main question: does proposing more candidate action sequences per CEM iteration (N, default 1024 = 64 batches
-of 16) raise success, and how much planning time does it cost? A ladder runs several N with everything else fixed and
+The main question: does proposing more candidate action sequences per CEM iteration (N; legacy default1024, current ObstacleReach default256) raise success, and how much planning time does it cost? A ladder runs several N with everything else fixed and
 the same episodes (task and planner seeds) for every N:
 
 ```bash
@@ -47,7 +69,7 @@ fast planner), one predictor call at batch 16 takes ~57 ms and an episode takes 
 N = 16 / 32 / 64 / 128. Extrapolated: ~30 min at N=256, ~1 h at 512, ~1.6 h at 1024 per episode, so the full
 16..1024 preset with 10 episodes is about 1.5 GPU-days at 100M. Larger models cost more per call.
 
-`run` refreshes the report after every trial (`--no-report` turns this off), and `report` can be run at any time,
+`run --report` refreshes the report after every trial (on for legacy/other tasks, off for the new ObstacleReach default), and `report` can be run at any time,
 also during a run: it reads only finished episodes and renders each episode's trajectory and video once
 (`--force` re-renders). `report` writes `<dir>/report/README.md` with the summary table (success at `--success-distance` and at looser 10 and 15 cm thresholds, each with a 95% Wilson interval;
 final distance mean ± SD and median/IQR, planning and predictor seconds per decision, ms per predictor call), the plots `time_vs_samples.png`,
@@ -68,11 +90,11 @@ are unchanged; both overheads grow with N and would otherwise hide predictor spe
 
 ## Fast ObstacleReach benchmark
 
-The default ObstacleReach run (CoffeeMachine, 18 steps, N up to 1024, CEM 15+10, 10 episodes) takes hours per model.
+The historical ObstacleReach run (`--preset legacy`, CoffeeMachine, 18 steps, N up to 1024, CEM 15+10, 10 episodes) takes hours per model.
 For iterating on planner and model changes, a cheaper setting that still separates model sizes:
 
 ```bash
-python -m experiments run --task obstacle_reach --model-size 100m --obstacle-class Toaster \
+python -m experiments run --preset legacy --task obstacle_reach --model-size 100m --obstacle-class Toaster \
   --reach-min-distance 0.15 --planning-steps 16 --horizon 5 --cem-iterations 5 --later-cem-iterations 3 \
   --samples 32 --trials 5 --maxnorm 0.1 --init-std 0.1 --running-cost --view-weights 0.8 0.2 \
   --quant w8a8_smooth --attn sage --output results/toaster_bench_100m/n0032
@@ -185,6 +207,47 @@ int8 QKᵀ after subtracting K's per-channel mean, fp16 PV. It combines with any
 horizon 5, the GPU-state step. It reports ms per step, peak memory and KV-cache size. `--holdout` adds the DROID
 holdout rollout L1 (scripts/evals/eval_droid_holdout.py, 1024 clips). Steps and expected numbers:
 [QUANTIZATION.md](../QUANTIZATION.md).
+
+## Faster evaluation without faster forward passes
+
+- Screen on three fixed **complete** episodes before promoting finalists to a
+  separate held-out evaluation. This costs roughly 30% of ten episodes, but is
+  a development screen, not a precise success-rate estimate. Reuse completed
+  trials with `--resume`.
+- Use saved-state, fixed-candidate-bank scoring for cheap model and sample-count
+  diagnostics. Nested prefixes reuse scores across sample counts; adaptive CEM
+  populations cannot generally be reused after their elite refits diverge.
+  These diagnostics measure prediction/ranking, not closed-loop success rate.
+- `--cem-iterations 6 --later-cem-iterations 4` uses 330 rather than 825
+  candidate-horizon steps per batch for the default 18-action/H5 episode
+  (2.5x fewer than 15/10). This changes the planner and requires validation.
+- `--no-report --flops off` avoids repeated reporting and FLOP instrumentation.
+  `--defer-camera-rendering` additionally disables the simulator's unused camera
+  sensors during controller substeps and pose queries. Returned planner images
+  are still explicitly rendered by `_build_obs`. This option is recorded in
+  the run configuration and defaults off; it does not reduce controller steps.
+  A scene-0/seed-0 replay of three commands reduced action execution from
+  3.21 to 2.54 seconds on average, with exact poses, joints, proprioception,
+  rewards and substep counts. Images were not bit-identical: up to 195 of
+  230,400 external-camera channel values differed by one uint8 level; wrist
+  images matched exactly. This is a simulator microbenchmark, not a measured
+  full-episode or success-rate improvement. Evidence and replay script:
+  `outputs/eval_speed_20261201/`.
+- Do not treat early success or a short trajectory prefix as equivalent to the
+  final-distance metric. In the historical corrected 4B/N64 runs, all five final
+  successes (out of eight) were still failures at step 15; skipping the last three
+  steps would save only about 7% of planning time. A newly configured shorter
+  episode also changes the horizon-shrinking schedule, so its trajectory need
+  not equal the saved prefix.
+
+Historical seed examples: in scene 0 / CoffeeMachine, seeds 0 and 2 both failed
+at 100M/N16 and succeeded at 1B/N16; both failed at 4B/N16 and succeeded at
+4B/N64. These are selected development demonstrations, not unbiased evidence of
+monotonic scaling. Seed 1 failed even at 1B/N2048. Exact recipes and provenance
+are in `reports/obstacle_reach_search_20261130/final_grid_metrics.json` and the
+adjacent README. The corrected proprioception and planner controls are now included
+in this branch. For historical commands, use `--preset legacy` and their recorded
+overrides; the current ObstacleReach defaults intentionally differ.
 
 ## Execution and resume behavior
 

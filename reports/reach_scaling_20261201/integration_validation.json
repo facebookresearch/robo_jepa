@@ -1,0 +1,32 @@
+{
+  "tests_run": 64,
+  "tests_passed": 63,
+  "tests_skipped": 1,
+  "skip_reason": "GPU-specific SageAttention test; CPU test run used CUDA_VISIBLE_DEVICES empty.",
+  "reproduction_checks": [
+    {
+      "script": "reports/reach_scaling_20261201/reproduce_n256.sh",
+      "matches_recorded_configuration": true
+    },
+    {
+      "script": "reports/reach_scaling_20261201/reproduce_winner.sh",
+      "matches_recorded_configuration": true
+    },
+    {
+      "short_user_command_matches_recorded_configuration": true
+    }
+  ],
+  "benchmark_default": "original left-to-right N256, 9/10 observed",
+  "source_sha256": {
+    "app/robo_jepa/mpc/mpc_utils.py": "b37dc79ca361516bbeb5d2b10f22a9abaf9970346509dd6e68f69487e2529faa",
+    "experiments/instrument.py": "2d4a6f316ae7abe7809ffbc10bbeb6ab3f967958c9ca32fa19cbbf9957b6ccd8",
+    "experiments/runner.py": "d031301efad3c4d448cf16cd0f5961a71efae028d04274795494b76bd69b8383",
+    "scripts/deployment/agents/world_model/policy_client.py": "d6e5bb40afbf0dafd354beb73cb05f7004487629945e0f0e96f0f02a0fecafe1",
+    "scripts/deployment/robots/robocasa/blocking_robot_env.py": "ddafcd3debfa3568fe643933fbd8622b33fcb86c7ef8f8edd2cf786c56773377",
+    "scripts/deployment/robots/robocasa/robot_env.py": "b5decda7667130ec4199bdad759c2c36ca53fa7ae6e2cb5e19b26d62c636ac80",
+    "scripts/deployment/robots/robocasa/robot_env_server.py": "c849b7351757c74e230285e57f404f64cd1e91b6ed70cdb1da35d24417dd5b7d"
+  },
+  "gpu_benchmarks_rerun_after_integration": false,
+  "speculative_decoding_added": false,
+  "smaller_model_sweep": "stopped per user request"
+}

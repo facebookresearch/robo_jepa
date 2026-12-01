@@ -1,0 +1,163 @@
+{
+  "summary": {
+    "n64": {
+      "successes": 7,
+      "n": 10,
+      "wall_mean_s": 115.95306052540255,
+      "planning_mean_s": 31.086369784903944,
+      "wall_total_s": 1159.5306052540254
+    },
+    "n256": {
+      "successes": 9,
+      "n": 10,
+      "wall_mean_s": 208.55980656660103,
+      "planning_mean_s": 122.49223158999811,
+      "wall_total_s": 2085.5980656660104
+    }
+  },
+  "paired_episodes": [
+    {
+      "seed": 10,
+      "n64_success": true,
+      "n256_success": true,
+      "n64_final_cm": 2.7686577064847504,
+      "n256_final_cm": 1.004220667151586,
+      "n64_wall_s": 111.92625760700321,
+      "n256_wall_s": 206.39415072099655,
+      "n64_planning_s": 31.023782540025422,
+      "n256_planning_s": 123.18707010298385,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00010",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_10/trial_00010"
+    },
+    {
+      "seed": 11,
+      "n64_success": true,
+      "n256_success": false,
+      "n64_final_cm": 2.496373758586407,
+      "n256_final_cm": 6.218078731068617,
+      "n64_wall_s": 117.83839448500657,
+      "n256_wall_s": 215.85312917100964,
+      "n64_planning_s": 31.031966957030818,
+      "n256_planning_s": 123.13058059301693,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00011",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_11/trial_00011"
+    },
+    {
+      "seed": 12,
+      "n64_success": true,
+      "n256_success": true,
+      "n64_final_cm": 2.591152831318941,
+      "n256_final_cm": 1.2269934473147346,
+      "n64_wall_s": 115.83121420600219,
+      "n256_wall_s": 214.3946386500029,
+      "n64_planning_s": 31.081388738937676,
+      "n256_planning_s": 122.9417215870053,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00012",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_12/trial_00012"
+    },
+    {
+      "seed": 13,
+      "n64_success": false,
+      "n256_success": true,
+      "n64_final_cm": 31.08369385215857,
+      "n256_final_cm": 4.569670303055238,
+      "n64_wall_s": 125.39970455999719,
+      "n256_wall_s": 216.46659262201865,
+      "n64_planning_s": 31.070675899041817,
+      "n256_planning_s": 123.35820983396843,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00013",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_13/trial_00013"
+    },
+    {
+      "seed": 14,
+      "n64_success": true,
+      "n256_success": true,
+      "n64_final_cm": 1.3778187430851643,
+      "n256_final_cm": 1.291739050689219,
+      "n64_wall_s": 102.75984789599897,
+      "n256_wall_s": 184.39929906802718,
+      "n64_planning_s": 31.14461629698053,
+      "n256_planning_s": 120.45916977804154,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00014",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_14/trial_00014"
+    },
+    {
+      "seed": 15,
+      "n64_success": true,
+      "n256_success": true,
+      "n64_final_cm": 4.762416165159294,
+      "n256_final_cm": 3.7621677070775275,
+      "n64_wall_s": 121.38917961198604,
+      "n256_wall_s": 209.54514122597175,
+      "n64_planning_s": 31.041821738006547,
+      "n256_planning_s": 120.512490486959,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00015",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_15/trial_00015"
+    },
+    {
+      "seed": 16,
+      "n64_success": true,
+      "n256_success": true,
+      "n64_final_cm": 2.551208416853101,
+      "n256_final_cm": 0.6820332882781801,
+      "n64_wall_s": 119.29018241699669,
+      "n256_wall_s": 210.4401370130072,
+      "n64_planning_s": 31.099480966018746,
+      "n256_planning_s": 121.36234427595627,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00016",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_16/trial_00016"
+    },
+    {
+      "seed": 17,
+      "n64_success": false,
+      "n256_success": true,
+      "n64_final_cm": 7.3984152609583465,
+      "n256_final_cm": 3.7631272517488648,
+      "n64_wall_s": 122.29200045400648,
+      "n256_wall_s": 214.0106721399934,
+      "n64_planning_s": 31.129003773996374,
+      "n256_planning_s": 123.32900677804719,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00017",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_17/trial_00017"
+    },
+    {
+      "seed": 18,
+      "n64_success": true,
+      "n256_success": true,
+      "n64_final_cm": 1.3681150974984642,
+      "n256_final_cm": 1.9423208956292988,
+      "n64_wall_s": 97.9015991060005,
+      "n256_wall_s": 206.14525598098407,
+      "n64_planning_s": 31.028893434006022,
+      "n256_planning_s": 123.55286692798836,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00018",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_18/trial_00018"
+    },
+    {
+      "seed": 19,
+      "n64_success": false,
+      "n256_success": true,
+      "n64_final_cm": 16.189318254678398,
+      "n256_final_cm": 2.291648080314958,
+      "n64_wall_s": 124.90222491102759,
+      "n256_wall_s": 207.94904907399905,
+      "n64_planning_s": 31.212067504995503,
+      "n256_planning_s": 123.08885553601431,
+      "n64_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00019",
+      "n256_source": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/n256/seed_19/trial_00019"
+    }
+  ],
+  "validation": {
+    "identical_actual_start_and_goal_poses": true,
+    "identical_checkpoint": true,
+    "source_hashes": {
+      "experiments/runner.py": "f100ae86a1b0b9c8a4fc3e007e7193fe79ddae107915c21b3d17b7dd1e1c5cea",
+      "experiments/instrument.py": "2d4a6f316ae7abe7809ffbc10bbeb6ab3f967958c9ca32fa19cbbf9957b6ccd8",
+      "app/robo_jepa/mpc/mpc_utils.py": "b37dc79ca361516bbeb5d2b10f22a9abaf9970346509dd6e68f69487e2529faa",
+      "scripts/deployment/agents/world_model/policy_client.py": "d6e5bb40afbf0dafd354beb73cb05f7004487629945e0f0e96f0f02a0fecafe1",
+      "scripts/deployment/robots/robocasa/robot_env.py": "1cc2611a809f1f01e7a575047999490c2855cc1e2a06ca8e145937b9996a5cc9",
+      "scripts/deployment/robots/robocasa/blocking_robot_env.py": "ddafcd3debfa3568fe643933fbd8622b33fcb86c7ef8f8edd2cf786c56773377",
+      "scripts/deployment/robots/robocasa/robot_env_server.py": "3fb41d07b9a82a299912f25c60bb7c43be2601994d90754a228e8e0c670de2fb"
+    }
+  }
+}

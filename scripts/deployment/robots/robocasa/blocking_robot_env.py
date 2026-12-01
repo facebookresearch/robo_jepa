@@ -317,6 +317,10 @@ class BlockingRoboCasaEnv:
         done = False
         residual_m = float("nan")
         converged = False
+        joint_guard_steps = workspace_clipped_steps = position_norm_clipped_steps = 0
+        joint_margin_min = None
+        target_workspace_clipped = False
+        target_workspace_clip_m = 0.0
 
         # Per-sub-step EE orientation hold (REACH invariant #6) setup. The
         # active hold lives in ``RoboCasaEnv.step`` via
@@ -344,6 +348,8 @@ class BlockingRoboCasaEnv:
             off = target_world - home_pos
             off_n = float(np.linalg.norm(off))
             if off_n > _REACH_WORKSPACE_R:
+                target_workspace_clipped = True
+                target_workspace_clip_m = off_n - _REACH_WORKSPACE_R
                 target_world = home_pos + off * (_REACH_WORKSPACE_R / off_n)
 
         for i in range(self._max_steps):
@@ -368,7 +374,14 @@ class BlockingRoboCasaEnv:
                 sub = np.zeros(ACTION_PER_STEP_DIM, dtype=np.float64)
                 sub[5:8] = np.clip((R_bw @ err_world) / _GOAL_OSC_OUTPUT_MAX[:3], -1.0, 1.0)
                 sub[11] = a7_base[6]
-                sub = inner._reach_apply_orientation_hold(sub)
+                telemetry = {}
+                sub = inner._reach_apply_orientation_hold(sub, telemetry=telemetry)
+                joint_guard_steps += int(telemetry["joint_guard_active"])
+                workspace_clipped_steps += int(telemetry["workspace_clipped"])
+                position_norm_clipped_steps += int(telemetry["position_norm_clipped"])
+                if "joint_margin_rad" in telemetry:
+                    margin = telemetry["joint_margin_rad"]
+                    joint_margin_min = margin if joint_margin_min is None else min(joint_margin_min, margin)
                 full = _layoutA_to_robosuite12(sub)
             else:
                 # Non-reach tasks: original goal-generator path.
@@ -393,6 +406,15 @@ class BlockingRoboCasaEnv:
             "control_modes": modes,
             "blocking_converged": bool(converged),
             "blocking_residual_m": residual_m,
+            # Counts cover every executed sub-step, not merely the final controller call.
+            "joint_guard_active": bool(joint_guard_steps),
+            "joint_guard_steps": joint_guard_steps,
+            "joint_margin_observed": joint_margin_min is not None,
+            "joint_margin_min_rad": joint_margin_min if joint_margin_min is not None else -1.0,
+            "target_workspace_clipped": target_workspace_clipped,
+            "target_workspace_clip_m": target_workspace_clip_m,
+            "workspace_clipped_steps": workspace_clipped_steps,
+            "position_norm_clipped_steps": position_norm_clipped_steps,
         }
         out_obs = self._env._build_obs()
 
@@ -697,6 +719,8 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
         "_obstacle_classes",
         "_obstacle_clearance_m",
         "_obstacle_lateral_jitter_std",
+        "_obstacle_endpoint_below_top_m",
+        "_obstacle_direction",
         "_obstacle_meta",
         "_obstacle_targets_cache",
         "drive_axis_order",
@@ -714,6 +738,8 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
         obstacle_classes: tuple[str, ...] | None = None,
         obstacle_clearance_m: float | None = None,
         obstacle_lateral_jitter_std: float | None = None,
+        obstacle_endpoint_below_top_m: float | None = None,
+        obstacle_direction: str = "random",
         pos_tol: float = _GOAL_BLOCKING_TOL,
         max_steps: int = _GOAL_BLOCKING_MAX_STEPS,
         apply_rotation_in_first_substep: bool = True,
@@ -741,6 +767,14 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
         )
         assert self._obstacle_clearance_m >= 0.0
         assert self._obstacle_lateral_jitter_std >= 0.0
+        if obstacle_endpoint_below_top_m is not None and (
+            not np.isfinite(obstacle_endpoint_below_top_m) or obstacle_endpoint_below_top_m <= 0
+        ):
+            raise ValueError("obstacle_endpoint_below_top_m must be finite and positive")
+        self._obstacle_endpoint_below_top_m = obstacle_endpoint_below_top_m
+        if obstacle_direction not in ("random", "left_to_right", "right_to_left"):
+            raise ValueError("unknown obstacle direction")
+        self._obstacle_direction = obstacle_direction
         # Per-(effective_reach_seed) cache of validated (start, goal)
         # pairs. Independent of the inner env's ``_reach_targets_cache``
         # so a single env instance can switch between obstacle and
@@ -1034,6 +1068,8 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
             y_base_max = float(fixture_base[1]) + y_half
         clearance = self._obstacle_clearance_m
         anchor_world_z = float(fixture_world[2])
+        if self._obstacle_endpoint_below_top_m is not None:
+            anchor_world_z = float(obstacle_meta["world_top_z"]) - self._obstacle_endpoint_below_top_m
         anchor_world = np.array([fixture_world[0], fixture_world[1], anchor_world_z], dtype=np.float64)
         anchor_base = R_bw @ (anchor_world - base_pos_world)
         sigma = self._obstacle_lateral_jitter_std
@@ -1064,6 +1100,13 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
         validation_attempts = 0
         for _attempt in range(_OBSTACLE_REACH_SAMPLE_MAX_TRIES):
             start_is_left = rng.uniform() < 0.5
+            # Left/right mean higher/lower Y in robot-base coordinates. Consume
+            # the original draw even when constrained, preserving default RNG
+            # behavior. This changes the task distribution, not the controller.
+            if self._obstacle_direction == "left_to_right":
+                start_is_left = True
+            elif self._obstacle_direction == "right_to_left":
+                start_is_left = False
             start_mid = left_mid_base if start_is_left else right_mid_base
             goal_mid = right_mid_base if start_is_left else left_mid_base
             start_base = start_mid + rng.normal(scale=sigma, size=3)

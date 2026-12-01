@@ -1,0 +1,10 @@
+{
+  "batch8_to32_speedup": 1.408695776275226,
+  "quant_over_fp16_throughput_ratio_B32": 1.2153938841747824,
+  "torch_pose_and_event_timing_meaningful_speedup": false,
+  "within_batch_feature_score_rank_bitwise_parity": true,
+  "max_bank_linear_estimate_s": 150.95550464000553,
+  "separate_banks_linear_estimate_s": 251.1993944400092,
+  "estimates_not_measured_largeN": true,
+  "report": "reports/obstacle_reach_inference_screen_20261130/PERFORMANCE.md"
+}

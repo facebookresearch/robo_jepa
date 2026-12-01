@@ -1,0 +1,976 @@
+diff --git a/app/robo_jepa/mpc/mpc_utils.py b/app/robo_jepa/mpc/mpc_utils.py
+index b7b999b..7c09677 100644
+--- a/app/robo_jepa/mpc/mpc_utils.py
++++ b/app/robo_jepa/mpc/mpc_utils.py
+@@ -31,6 +31,28 @@ def l1(a, b):
+     return -torch.mean(torch.abs(a - b), dim=-1)
+ 
+ 
++def sample_translation_noise(samples, distribution="legacy"):
++    """Unit-scale translation proposals; legacy preserves the original RNG calls exactly."""
++    if distribution == "gaussian":
++        return np.random.normal(size=(samples, 3))
++    if distribution != "legacy":
++        raise ValueError(f"unknown proposal distribution: {distribution}")
++    r = np.random.uniform(size=samples)
++    th1 = np.random.uniform(size=samples) * 2 * np.pi
++    th2 = np.random.uniform(size=samples) * 2 * np.pi
++    return np.stack([r * np.cos(th1) * np.cos(th2),
++                     r * np.cos(th1) * np.sin(th2), r * np.sin(th1)], axis=1)
++
++
++def select_final_plan(mean, actions, scores, selection="mean"):
++    """Select a plan without averaging distinct obstacle-avoiding modes in best mode."""
++    if selection == "mean":
++        return mean
++    if selection == "best":
++        return actions[scores.argmax()].clone()
++    raise ValueError(f"unknown final selection: {selection}")
++
++
+ def cem(
+     world_model,
+     wm_state,
+@@ -65,6 +87,9 @@ def cem(
+     use_cache=True,
+     global_step=0,
+     total_steps=100,
++    proposal_distribution="legacy",
++    final_selection="mean",
++    stage_cost_weight=0.0,
+ ):
+     """Plan an action sequence with the cross-entropy method (CEM) in the world model's latent space.
+ 
+@@ -117,6 +142,13 @@ def cem(
+         use_cache: roll out through the world model's KV cache.
+         global_step: index of the current env step within the episode.
+         total_steps: episode length in env steps (bounds the horizon and indexes sub-goals).
++        proposal_distribution: legacy spherical noise or Gaussian noise with unit per-axis std.
++        final_selection: mean (legacy) or best sampled plan from the final iteration. In best mode
++            the final returned means entry is that plan; the fitted std is still returned unchanged.
++        stage_cost_weight: blend w * mean per-step goal similarity + (1-w) * terminal similarity,
++            independently per view before view weighting. Scores each planned action's endpoint (after
++            action_repeat predictor substeps). Default zero preserves terminal-only scoring. Unsupported
++            for goal_features dictionaries, whose sparse subgoal semantics remain unchanged.
+ 
+     Returns:
+         (rewards, means, stds), one entry per CEM iteration:
+@@ -127,6 +159,10 @@ def cem(
+ 
+         The mean/std of a rollout step is only updated when that step or a later one received a non-zero reward.
+     """
++    if not 0 <= stage_cost_weight <= 1:
++        raise ValueError("stage_cost_weight must be in [0, 1]")
++    if stage_cost_weight and isinstance(goal_features, dict):
++        raise ValueError("stage_cost_weight requires a single goal image, not subgoal dictionaries")
+     if step_func is None:
+         step_func = world_model.step
+     rollout = min(rollout, total_steps - global_step)
+@@ -170,15 +206,7 @@ def cem(
+             for h in range(rollout):
+                 if verbose and rank == 0:
+                     logger.debug(f"rank {rank}/{world_size}:: running step {h}")
+-                r = np.random.uniform(
+-                    size=samples,
+-                )
+-                th1 = np.random.uniform(size=samples) * 2 * np.pi
+-                th2 = np.random.uniform(size=samples) * 2 * np.pi
+-                x = r * np.cos(th1) * np.cos(th2)
+-                y = r * np.cos(th1) * np.sin(th2)
+-                z = r * np.sin(th1)
+-                action_samples = np.stack([x, y, z], axis=1)
++                action_samples = sample_translation_noise(samples, proposal_distribution)
+                 rotation_samples = np.random.normal(size=(samples, 3))
+                 action_samples = torch.from_numpy(action_samples).float()
+                 rotation_samples = torch.from_numpy(rotation_samples).float()
+@@ -221,6 +249,12 @@ def cem(
+                             state.reshape(samples, -1).to(device),
+                         ).cpu()
+                         rewards_sequence[:, h] = sims
++                elif stage_cost_weight:
++                    sims = objective(goal_features.flatten(3, 5), state.flatten(3, 5).to(device))
++                    weight = stage_cost_weight / rollout
++                    if h == rollout - 1:
++                        weight += 1 - stage_cost_weight
++                    rewards_sequence[:, h : h + 1] = sims.cpu() * weight
+             d = time.time() - t
+             if verbose and rank == 0:
+                 logger.debug(f"rank {rank}/{world_size}:: rollout time : {d:.2f}sec; per step : {d / rollout:.3f}sec")
+@@ -238,7 +272,7 @@ def cem(
+             reward_batches.append(rewards_sequence)
+             if verbose and rank == 0:
+                 logger.debug(f"rank {rank}/{world_size}:: action stats: {action_stats.sum(0).sum(0)}")
+-            if not isinstance(goal_features, dict):
++            if not isinstance(goal_features, dict) and not stage_cost_weight:
+                 sims = objective(goal_features.flatten(3, 5), state.flatten(3, 5).to(device))
+                 rewards_sequence[:, h : h + 1] = sims.cpu()
+         reward_batches = torch.cat(reward_batches, dim=0).to(device)
+@@ -344,5 +378,6 @@ def cem(
+         # rewards.append(top_sims.values.mean())
+         rewards.append(sims[top_sims.indices].mean(0))
+         log_rss(f"cem:end_iter[gs={global_step},step={step}]")
++    mean_list[-1] = select_final_plan(mean_list[-1], action_stats, returns.sum(1), final_selection)
+     log_rss(f"cem:return[gs={global_step}]")
+     return rewards, mean_list, std_list
+diff --git a/experiments/instrument.py b/experiments/instrument.py
+index e059b37..c6ebb4f 100644
+--- a/experiments/instrument.py
++++ b/experiments/instrument.py
+@@ -4,6 +4,7 @@
+ """Run the upstream policy client with scoped, frozen-model instrumentation."""
+ import atexit
+ from contextlib import nullcontext
++import inspect
+ import os
+ from pathlib import Path
+ import random
+@@ -107,6 +108,51 @@ def small(value):
+     return None
+ 
+ 
++def action_diagnostic(action, before, after, info, scene):
++    """Compare the submitted metric command with observed motion without changing control.
++
++    Workspace projection is inferred using the reach environment's fixed 0.40 m bound;
++    exact workspace and joint-guard telemetry is copied when the server exposes it.
++    """
++    row = {k: small(info[k]) for k in ("blocking_converged", "blocking_residual_m", "sim_steps",
++           "joint_guard_active", "joint_guard_steps", "joint_margin_observed", "joint_margin_min_rad",
++           "target_workspace_clipped", "target_workspace_clip_m", "workspace_clipped_steps",
++           "position_norm_clipped_steps")
++           if k in info}
++    row.setdefault("joint_guard_active", None)
++    if not isinstance(action, dict) or "eef_translation" not in action:
++        row["unsupported_action_format"] = True
++        return row
++    intended = np.asarray(action["eef_translation"], dtype=float).reshape(-1)[:3]
++    row["intended_xyz_base_m"] = intended.tolist()
++    row["intended_norm_m"] = float(np.linalg.norm(intended))
++    if "proprio_robocasa" in before and "proprio_robocasa" in after:
++        p0 = np.asarray(before["proprio_robocasa"], dtype=float)
++        p1 = np.asarray(after["proprio_robocasa"], dtype=float)
++        realized = p1[7:10] - p0[7:10]
++        row["realized_xyz_base_m"] = realized.tolist()
++        row["realized_norm_m"] = float(np.linalg.norm(realized))
++        row["command_error_m"] = float(np.linalg.norm(realized - intended))
++        denom = float(np.dot(intended, intended))
++        row["realized_fraction_along_command"] = float(np.dot(realized, intended) / denom) if denom > 1e-12 else None
++        if "pose" in before and "reach_home_world" in scene.get("init", {}):
++            # Rotate base-frame intent with the observed xyzw base quaternion.
++            q = p0[3:7] / np.linalg.norm(p0[3:7])
++            world_delta = intended + 2 * np.cross(q[:3], np.cross(q[:3], intended) + q[3] * intended)
++            target = np.asarray(before["pose"], dtype=float)[:3] + world_delta
++            radius = float(np.linalg.norm(target - np.asarray(scene["init"]["reach_home_world"])))
++            row["intended_target_home_radius_m"] = radius
++            row["workspace_projection_expected"] = bool(radius > 0.40)
++    if "pose" in after:
++        position = np.asarray(after["pose"], dtype=float)[:3]
++        row["position_world_m"] = position.tolist()
++        if "pose" in scene.get("goal", {}):
++            row["distance_goal_pose_m"] = float(np.linalg.norm(position - np.asarray(scene["goal"]["pose"])[:3]))
++        if "reach_goal_world" in scene.get("init", {}):
++            row["distance_env_target_m"] = float(np.linalg.norm(position - np.asarray(scene["init"]["reach_goal_world"])))
++    return row
++
++
+ def capture_scene(trial):
+     """Save what the env reports at reset (start/goal positions, obstacle footprint, base pose) to scene.json and
+     the goal camera images to goal_img_<i>.png, for the report's trajectory and video panels."""
+@@ -114,13 +160,17 @@ def capture_scene(trial):
+     from gym_tcp import GymEnvClient
+ 
+     original_reset = GymEnvClient.reset
++    original_step_chunk = GymEnvClient.step_chunk
+     scene = {}
++    previous = {}
++    diagnostics = []
+ 
+     def reset(self, **kwargs):
+         result = original_reset(self, **kwargs)
+         obs = result[0] if isinstance(result, (tuple, list)) else result  # msgpack returns lists
+         mode = kwargs.get("mode", "init")
+         if isinstance(obs, dict):
++            previous[id(self)] = obs
+             keep = {k: small(v) for k, v in obs.items()
+                     if k in SCENE_KEYS or k.startswith(("obstacle_", "reach_", "object_"))}
+             scene[mode] = {k: v for k, v in keep.items() if v is not None}
+@@ -131,7 +181,60 @@ def capture_scene(trial):
+             write_json(trial / "scene.json", scene)
+         return result
+ 
++    def step_chunk(self, actions, *args, **kwargs):
++        result = original_step_chunk(self, actions, *args, **kwargs)
++        obs, _, _, info = result
++        observations = info.get("chunk_obs", [obs])
++        infos = info.get("chunk_infos", [info] * len(observations))
++        for action, after, step_info in zip(actions, observations, infos):
++            before = previous.get(id(self), {})
++            row = action_diagnostic(action, before, after, step_info, scene)
++            row["step"] = len(diagnostics) + 1
++            diagnostics.append(row)
++            previous[id(self)] = after
++        write_json(trial / "action_diagnostics.json", {
++            "schema_version": 1,
++            "notes": "Commands and realized deltas are in robot base coordinates. workspace_projection_expected is inferred; server guard/clipping fields are exact when present. joint_margin_min_rad=-1 means unobserved. Contact flags are unavailable.",
++            "steps": diagnostics,
++        })
++        return result
++
+     GymEnvClient.reset = reset
++    GymEnvClient.step_chunk = step_chunk
++
++
++def load_with_variant(original_load, cls, args, kwargs, quant, *, load_cpu=False,
++                      smooth_alpha=0.0, calib_stats=None):
++    """Load eager weights on CPU before quantization, avoiding a temporary FP32 GPU copy.
++
++    Opt-in because CPU/GPU rounding at quantization boundaries can differ. CPU staging
++    uses host RAM for the original weights; it does not offload inference computation.
++    """
++    from .quant import apply_variant, model_size_bytes
++
++    target_device = None
++    if load_cpu:
++        if quant == "none":
++            raise ValueError("CPU quantization loading requires a non-none quant variant")
++        bound = inspect.signature(original_load).bind(cls, *args, **kwargs)
++        bound.apply_defaults()
++        if bound.arguments.get("load_compiled") or bound.arguments.get("load_compiled_decoder"):
++            raise ValueError("CPU quantization loading supports eager models only")
++        target_device = bound.arguments["device"]
++        bound.arguments["device"] = "cpu"
++        wm = original_load(*bound.args, **bound.kwargs)
++    else:
++        wm = original_load(cls, *args, **kwargs)
++    for module in (wm.transition_model, wm.encoder):
++        if module is not None:
++            module.eval()
++            module.requires_grad_(False)
++    fp_bytes = model_size_bytes(wm.transition_model)
++    info = apply_variant(wm.transition_model, quant, smooth_alpha, calib_stats)
++    if load_cpu:
++        wm.to(target_device)
++        wm.device = target_device
++    return wm, fp_bytes, info
+ 
+ 
+ def main():
+@@ -165,17 +268,12 @@ def main():
+     original_cem = mpc_utils.cem
+ 
+     def load(cls, *args, **kwargs):
+-        wm = original_load(cls, *args, **kwargs)
+-        for module in (wm.transition_model, wm.encoder):
+-            if module is not None:
+-                module.eval()
+-                module.requires_grad_(False)
++        load_cpu = os.environ.get("EXPERIMENT_QUANT_LOAD_CPU", "0") == "1"
++        wm, fp_bytes, smooth = load_with_variant(
++            original_load, cls, args, kwargs, quant, load_cpu=load_cpu,
++            smooth_alpha=float(os.environ.get("EXPERIMENT_SMOOTH_ALPHA") or 0),
++            calib_stats=os.environ.get("EXPERIMENT_CALIB_STATS"))
+         from .quant import model_size_bytes
+-        fp_bytes = model_size_bytes(wm.transition_model)
+-        from .quant import apply_variant
+-        smooth = apply_variant(wm.transition_model, quant,
+-                               float(os.environ.get("EXPERIMENT_SMOOTH_ALPHA") or 0),
+-                               os.environ.get("EXPERIMENT_CALIB_STATS"))
+         n_quantized = smooth.pop("quantized_linears")
+         if "smoothed_linears" in smooth:
+             print(f"[experiments] SmoothQuant alpha={smooth['smooth_alpha']}: {smooth['smoothed_linears']} linear "
+@@ -187,8 +285,10 @@ def main():
+         write_json(trial / "hardware.json", {
+             "torch": torch.__version__, "cuda": torch.version.cuda,
+             "gpu": torch.cuda.get_device_name(), "seed": seed,
++            "planner_seed": seed, "task_seed": int(os.environ.get("EXPERIMENT_TASK_SEED", seed)),
+             "predictor_parameters": sum(p.numel() for p in wm.transition_model.parameters()),
+             "predictor_quant": quant, "predictor_quantized_linears": n_quantized,
++            "predictor_quant_load_cpu": load_cpu,
+             "predictor_bytes_before_quant": fp_bytes, "predictor_bytes": model_size_bytes(wm.transition_model),
+             **smooth,
+             "predictor_attention": attn,
+@@ -198,6 +298,9 @@ def main():
+         return wm
+ 
+     def cem(*args, **kwargs):
++        kwargs["proposal_distribution"] = os.environ.get("EXPERIMENT_PROPOSAL_DISTRIBUTION", "legacy")
++        kwargs["final_selection"] = os.environ.get("EXPERIMENT_FINAL_SELECTION", "mean")
++        kwargs["stage_cost_weight"] = float(os.environ.get("EXPERIMENT_STAGE_COST_WEIGHT", "0"))
+         if not recorder.decisions:
+             # Preserve the original sweep's paired CEM seed, independent of
+             # random numbers consumed while initializing different model sizes.
+diff --git a/experiments/runner.py b/experiments/runner.py
+index cbf0eb1..14c8667 100644
+--- a/experiments/runner.py
++++ b/experiments/runner.py
+@@ -24,6 +24,8 @@ PRESETS = {
+     "smoke": {"samples": [16, 64, 256], "trials": 1, "planning_steps": 6, "cem_iterations": 3, "later_cem_iterations": 2},
+     "full": {"samples": [16, 32, 64, 128, 256, 512, 1024], "trials": 10, "cem_iterations": 15, "later_cem_iterations": 10},
+ }
++PLANNER_DEFAULTS = {"proposal_distribution": "legacy", "final_selection": "mean",
++                    "maxnorm": 0.3, "robot_init_std": 0.3, "momentum_std": 0.70, "action_repeat": 2}
+ DEFAULTS = {"samples": [1024], "trials": 3, "cem_iterations": 15, "later_cem_iterations": 10}
+ 
+ 
+@@ -49,6 +51,8 @@ def parser():
+     r.add_argument("--preset", choices=PRESETS, help="smoke: quick end-to-end check; full: the samples ladder")
+     r.add_argument("--trials", type=positive, help="episodes per candidate count (default 3)")
+     r.add_argument("--seed", type=int, default=0, help="first task/planner seed; incremented for each trial")
++    r.add_argument("--planner-seed-offset", type=int, default=0,
++                   help="nonnegative offset added only to each planner RNG seed; task/environment seeds stay fixed")
+     r.add_argument("--scene", type=int, help="fixed kitchen seed (push: kitchen ID); default 0, push 4")
+     r.add_argument("--models-dir", type=Path, default=Path("models"))
+     r.add_argument("--checkpoint-step", help="e.g. 300k; defaults to the released final checkpoint")
+@@ -64,6 +68,19 @@ def parser():
+     r.add_argument("--later-cem-iterations", type=positive, help="CEM iterations for later decisions (default 10)")
+     r.add_argument("--elite-fraction", type=float, default=0.02, help="CEM elites as a fraction of the candidates")
+     r.add_argument("--min-elites", type=positive, default=4)
++    r.add_argument("--proposal-distribution", choices=("legacy", "gaussian"), default="legacy",
++                   help="legacy: bounded spherical translation noise; gaussian: normal noise with fitted std")
++    r.add_argument("--final-selection", choices=("mean", "best"), default="mean",
++                   help="execute the elite mean or the best sampled sequence of the final CEM iteration")
++    r.add_argument("--stage-cost-weight", type=float, default=0.0,
++                   help="blend mean rollout goal similarity with terminal similarity; in [0,1], default0 terminal-only")
++    r.add_argument("--maxnorm", type=float, default=0.3, help="maximum translation per planned action, metres")
++    r.add_argument("--robot-init-std", type=float, default=0.3, help="initial translation proposal scale")
++    r.add_argument("--momentum-std", type=float, default=0.70, help="old std weight in each CEM refit")
++    r.add_argument("--action-repeat", type=positive, default=2,
++                   help="predictor substeps per planned action (legacy default 2); independent of simulator substeps")
++    r.add_argument("--view-weights", type=float, nargs=2, metavar=("EXTERNAL", "WRIST"),
++                   help="nonnegative visual objective weights, normalized to sum to one (default .5 .5)")
+     r.add_argument("--success-distance", type=float, default=0.05,
+                    help="reach tasks: success = final end-effector distance to the goal <= this (metres; provisional)")
+     r.add_argument("--success-reference", choices=("goal_pose", "target"), default="goal_pose",
+@@ -73,9 +90,13 @@ def parser():
+     r.add_argument("--reach-min-distance", type=float, default=0.25, help="ObstacleReach start–goal minimum, metres")
+     r.add_argument("--reach-max-distance", type=float, default=0.50, help="ObstacleReach start–goal maximum, metres")
+     r.add_argument("--obstacle-clearance", type=float, default=0.03, help="metres")
+-    r.add_argument("--obstacle-class",
+-                   help="ObstacleReach: robocasa fixture class used as the obstacle (default CoffeeMachine; scene 0 "
+-                        "also has Toaster, StandMixer, Accessory)")
++    r.add_argument("--obstacle-direction", default="random",
++                   choices=("random", "left_to_right", "right_to_left"),
++                   help="task distribution: start on higher/lower robot-base Y side")
++    r.add_argument("--obstacle-endpoint-below-top", type=float, default=None,
++                   help="task variant: endpoint height below fixture top, metres")
++    r.add_argument("--obstacle-class", default="CoffeeMachine",
++                   help="fixture defining the obstacle; e.g. CoffeeMachine or Toaster")
+     r.add_argument("--gpu", default="0")
+     r.add_argument("--port", type=int, default=7300)
+     r.add_argument("--master-port", type=int, default=29531)
+@@ -87,16 +108,11 @@ def parser():
+                    help="predictor variant (experiments/quant.py): none = stock fp; w8a8_fused = int8 weights and "
+                         "activations with a fused int8 GEMM (the fast one); w8a8_smooth = the same after SmoothQuant "
+                         "scaling (experiments/smoothquant.py). int8 modes turn FLOP counting off")
++    r.add_argument("--quant-load-cpu", action="store_true",
++                   help="quantize eager predictor on CPU before GPU transfer (avoids temporary FP32 GPU weights)")
+     r.add_argument("--smooth-alpha", type=float, default=0.7, help="w8a8_smooth: migration strength (0-1)")
+     r.add_argument("--calib-stats", type=Path, default=None,
+                    help="w8a8_smooth: calibration stats (default experiments/calib/droid_<size>.pt)")
+-    r.add_argument("--maxnorm", type=float, help="CEM per-step translation bound, metres (default 0.3, the paper's "
+-                   "ObstacleReach/Push value; DROID per-step moves: median 0.03, 95th percentile 0.10)")
+-    r.add_argument("--init-std", type=float, help="CEM initial translation std per decision, metres (default 0.3)")
+-    r.add_argument("--view-weights", type=float, nargs=2, metavar=("LEFT", "WRIST"),
+-                   help="CEM elite-selection weights of the left (side) and wrist camera views (default 0.5 0.5)")
+-    r.add_argument("--running-cost", action="store_true",
+-                   help="CEM scores the goal distance after every rollout step (summed) instead of only the last")
+     r.add_argument("--attn", choices=("sdpa", "sage"), default="sdpa",
+                    help="predictor attention: sdpa = stock; sage = 8-bit SageAttention (experiments/sage_attn.py; "
+                         "needs pip install --no-deps sageattention==1.0.6)")
+@@ -104,7 +120,9 @@ def parser():
+                    help="skip the planner's per-batch gc.collect() and GPU->CPU state copy (same numerics)")
+     r.add_argument("--report", action=argparse.BooleanOptionalAction, default=True,
+                    help="refresh <output>/report after every trial")
+-    r.add_argument("--resume", action="store_true", help="reuse this exact configuration and skip completed trials")
++    r.add_argument("--raw-video-only", action="store_true",
++                   help="skip post-episode composite video rendering; retain raw camera videos and NPZ metrics")
++    r.add_argument("--resume", action="store_true", help="reuse this configuration and skip completed trials; only increasing --trials is allowed")
+     r.add_argument("--dry-run", action="store_true", help="print resolved configuration and commands without running")
+     b = sub.add_parser("bench", help="predictor speed, memory and DROID holdout error per variant (no simulator)",
+                        description=__import__("experiments.bench", fromlist=["x"]).__doc__,
+@@ -128,19 +146,6 @@ def parser():
+     b.add_argument("--clip-seed", type=int, default=2026)
+     b.add_argument("--holdout-batch-size", type=positive, default=16)
+     b.add_argument("--out", type=Path, help="write <out> (JSON) and <out>.md (table)")
+-    cal = sub.add_parser("calibrate", help="SmoothQuant calibration stats for --quant w8a8_smooth (no simulator)",
+-                         description=__import__("experiments.bench", fromlist=["x"]).calibrate.__doc__,
+-                         formatter_class=argparse.RawDescriptionHelpFormatter)
+-    cal.add_argument("--model-size", choices=STEPS, required=True)
+-    cal.add_argument("--models-dir", type=Path, default=Path("models"))
+-    cal.add_argument("--checkpoint-step", help="e.g. 300k; defaults to the released final checkpoint")
+-    cal.add_argument("--checkpoint-dir", type=Path, help="explicit directory with config.json and world_model.pth.tar")
+-    cal.add_argument("--holdout-data", type=Path, default=Path("data/droid"), help="converted DROID dataset")
+-    cal.add_argument("--n-clips", type=positive, default=64, help="calibration clips (64 = the shipped stats)")
+-    cal.add_argument("--clip-seed", type=int, default=7, help="7 = the shipped stats (the bench eval uses 2026)")
+-    cal.add_argument("--batch-size", type=positive, default=16)
+-    cal.add_argument("--out", type=Path, help="default experiments/calib/droid_<size>.pt")
+-    cal.add_argument("--force", action="store_true", help="overwrite an existing stats file")
+     s = sub.add_parser("summarize", help="rebuild aggregate JSON/CSV from completed trials")
+     s.add_argument("output", type=Path)
+     rep = sub.add_parser("report", help="tables, plots and per-episode videos for a run or a ladder")
+@@ -178,8 +183,27 @@ def resolve(a):
+     c = vars(a).copy()
+     for k in ("command", "resume", "dry_run", "preset", "report"):
+         c.pop(k, None)
++    if not c.get("raw_video_only"):
++        c.pop("raw_video_only", None)  # preserve historical default configs for resume
+     if not 0 < a.elite_fraction < 1:
+         raise ValueError("--elite-fraction must be in (0, 1)")
++    if not 0 <= a.momentum_std < 1 or not 0 < a.maxnorm < float("inf") or not 0 < a.robot_init_std < float("inf"):
++        raise ValueError("require positive finite maxnorm/init std and momentum std in [0, 1)")
++    # Omit unchanged defaults so historical configs still resume identically.
++    for key, default in PLANNER_DEFAULTS.items():
++        if c[key] == default:
++            c.pop(key)
++    weights = c.pop("view_weights", None)
++    if weights is not None:
++        if any(not 0 <= w < float("inf") for w in weights) or sum(weights) <= 0:
++            raise ValueError("view weights must be finite, nonnegative and have positive sum")
++        weights = [w / sum(weights) for w in weights]
++        if weights != [0.5, 0.5]:
++            c["view_weights"] = weights
++    if not 0 <= a.stage_cost_weight <= 1:
++        raise ValueError("--stage-cost-weight must be in [0, 1]")
++    if not c["stage_cost_weight"]:
++        c.pop("stage_cost_weight")
+     c["elites"] = elites(a.samples, a.elite_fraction, a.min_elites)
+     c["scene"] = a.scene if a.scene is not None else (4 if a.task == "push" else 0)
+     c["planning_steps"] = a.planning_steps or (18 if a.task in ("obstacle_reach", "push") else 5)
+@@ -190,8 +214,10 @@ def resolve(a):
+         raise ValueError("--samples must be at least 2 for CEM elite variance")
+     if a.samples % c["batch_size"]:
+         raise ValueError("--samples must be divisible by --batch-size")
+-    if a.seed < 0 or c["scene"] < 0:
+-        raise ValueError("seeds must be nonnegative")
++    if a.seed < 0 or c["scene"] < 0 or a.planner_seed_offset < 0:
++        raise ValueError("seeds and planner seed offset must be nonnegative")
++    if not c["planner_seed_offset"]:
++        c.pop("planner_seed_offset")
+     if not 0 <= a.reach_min_distance <= a.reach_max_distance or a.obstacle_clearance < 0:
+         raise ValueError("invalid distance/clearance range")
+     if a.port == a.master_port or not all(0 < p < 65536 for p in (a.port, a.master_port)):
+@@ -205,31 +231,28 @@ def resolve(a):
+         # are the same as for the fp model of the same size, so take FLOPs from that run.
+         print(f"--quant {c['quant']}: FLOP counting turned off (use the fp run's FLOPs)", flush=True)
+         c["flops"] = "off"
++    if not c["quant_load_cpu"]:
++        c.pop("quant_load_cpu")
++    elif c["quant"] == "none":
++        raise ValueError("--quant-load-cpu requires --quant other than none")
+     smooth_alpha, calib = c.pop("smooth_alpha"), c.pop("calib_stats")
+     if c["quant"] == "w8a8_smooth":  # only smooth runs record these, so older configs still --resume
+         calib = calib or ROOT / "experiments" / "calib" / f"droid_{a.model_size}.pt"
+         if not calib.exists():
+             raise ValueError(f"no calibration stats {calib}; available sizes: "
+-                             f"{sorted(p.stem[6:] for p in (ROOT / 'experiments' / 'calib').glob('droid_*.pt'))}; create it with "
+-                             f"python -m experiments calibrate --model-size {a.model_size}")
++                             f"{sorted(p.stem[6:] for p in (ROOT / 'experiments' / 'calib').glob('droid_*.pt'))}")
+         if not 0 <= smooth_alpha <= 1:
+             raise ValueError("--smooth-alpha must be in [0, 1]")
+         c["smooth_alpha"], c["calib_stats"] = smooth_alpha, str(calib.expanduser().resolve())
+     if c.pop("attn") == "sage":  # only sage runs record it, so older configs still --resume
+         c["attn"] = "sage"
+-    for k in ("obstacle_class", "view_weights"):  # only recorded when set, so older configs still --resume
+-        if c[k] is None:
+-            c.pop(k)
+-    for k in ("maxnorm", "init_std"):
+-        if c[k] is None:
+-            c.pop(k)
+-        elif c[k] <= 0:
+-            raise ValueError(f"--{k.replace('_', '-')} must be positive")
+-    if not c["running_cost"]:
+-        c.pop("running_cost")
+-    if "view_weights" in c and (min(c["view_weights"]) < 0 or sum(c["view_weights"]) <= 0):
+-        raise ValueError("--view-weights must be non-negative and not all zero")
+     c["embodiment_id"] = 3
++    if c["obstacle_direction"] == "random":
++        c.pop("obstacle_direction")
++    if c["obstacle_endpoint_below_top"] is None:
++        c.pop("obstacle_endpoint_below_top")
++    elif not 0 < c["obstacle_endpoint_below_top"] < float("inf"):
++        raise ValueError("--obstacle-endpoint-below-top must be finite and positive")
+     c["schema_version"] = 2
+     return c
+ 
+@@ -240,6 +263,10 @@ def commands(c, trial):
+               "--camera_width", "320", "--camera_height", "240", "--robot", "PandaOmron", "--chunk_size", "4",
+               "--wm_embodiment", "franka_omron_state_delta", "--seed", str(c["scene"] if c["task"] != "push" else 0),
+               "--blocking_control", "--blocking_pos_tol", "0.001", "--blocking_max_steps", "200"]
++    if "obstacle_endpoint_below_top" in c:
++        server += ["--obstacle-endpoint-below-top", str(c["obstacle_endpoint_below_top"])]
++    if "obstacle_direction" in c:
++        server += ["--obstacle-direction", c["obstacle_direction"]]
+     if c["task"] == "push":
+         server += ["--object_push_task", "--object_push_target_kitchen_id", str(c["scene"]),
+                    "--object_push_object_name", c["object"], "--object_push_forward_cone_deg", "60", "--object_push_clear_radius", "1.0"]
+@@ -252,7 +279,7 @@ def commands(c, trial):
+         if c["task"] == "obstacle_reach":
+             server += ["--obstacle_reach_task", "--reach_min_distance", str(c["reach_min_distance"]),
+                        "--reach_max_distance", str(c["reach_max_distance"]), "--obstacle_clearance_m", str(c["obstacle_clearance"]),
+-                       "--kitchen_split", "target", "--obstacle_classes", c.get("obstacle_class", "CoffeeMachine")]
++                       "--kitchen_split", "target", "--obstacle_classes", c["obstacle_class"]]
+         else:
+             server += ["--reach_task", "--reach_max_distance", "0.30"]
+     planner = [sys.executable, "-m", "experiments.instrument", "--checkpoint_path", str(Path(c["output"]) / "checkpoint"),
+@@ -263,13 +290,16 @@ def commands(c, trial):
+                "--cem", str(c["cem_iterations"]), "--step_cem", str(c["later_cem_iterations"]),
+                "--cutoff", str(c["elites"]),  # > 1: an absolute elite count in mpc_utils.cem
+                "--samples", str(c["batch_size"]), "--num_batches", str(c["samples"] // c["batch_size"]),
+-               "--maxnorm", str(c.get("maxnorm", 0.3)), "--maxgripper", "0.99",
+-               "--robot_init_std", str(c.get("init_std", 0.3)), "--gripper_init_std", "0.8",
+-               "--momentum_std", "0.70", "--momentum_mean_gripper", "0.15", "--momentum_std_gripper", "0.45",
++               "--maxnorm", str(c.get("maxnorm", 0.3)), "--maxgripper", "0.99", "--robot_init_std", str(c.get("robot_init_std", 0.3)), "--gripper_init_std", "0.8",
++               "--momentum_std", str(c.get("momentum_std", 0.70)), "--momentum_mean_gripper", "0.15", "--momentum_std_gripper", "0.45",
+                "--execution_prefix", "1", "--closed_loop_context_len", "2", "--gamma", "0.99",
+                "--translation_only", "--use_cache", "--load_compiled", "false", "--action_substeps", "1",
+-               "--bypass_input", "--view_weights", *map(str, c.get("view_weights", (0.5, 0.5))),
++               "--bypass_input", "--view_weights", *map(str, c.get("view_weights", [0.5, 0.5])),
+                "--output_filename", str(trial / "episode")]
++    if "action_repeat" in c:
++        planner += ["--action_repeat", str(c["action_repeat"])]
++    if c.get("raw_video_only"):
++        planner += ["--raw-video-only"]
+     return server, planner
+ 
+ 
+@@ -331,12 +361,16 @@ def run_trial(c, seed):
+     env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), str(ROOT / "scripts/deployment")]),
+                PYTHONNOUSERSITE="1", PYTHONUNBUFFERED="1", MUJOCO_GL="egl", PYOPENGL_PLATFORM="egl",
+                CUDA_VISIBLE_DEVICES=c["gpu"], LOCAL_RANK="0", RANK="0", WORLD_SIZE="1", MASTER_ADDR="localhost",
+-               MASTER_PORT=str(c["master_port"]), EXPERIMENT_TRIAL=str(trial), EXPERIMENT_SEED=str(seed),
++               MASTER_PORT=str(c["master_port"]), EXPERIMENT_TRIAL=str(trial), EXPERIMENT_TASK_SEED=str(seed),
++               EXPERIMENT_SEED=str(seed + c.get("planner_seed_offset", 0)),
+                EXPERIMENT_FLOPS=c["flops"], EXPERIMENT_FAST_PLANNER=str(int(c["fast_planner"])),
++               EXPERIMENT_QUANT_LOAD_CPU=str(int(c.get("quant_load_cpu", False))),
+                EXPERIMENT_QUANT=c.get("quant", "none"), EXPERIMENT_SMOOTH_ALPHA=str(c.get("smooth_alpha", "")),
+                EXPERIMENT_CALIB_STATS=c.get("calib_stats", ""),
+                EXPERIMENT_ATTN=c.get("attn", "sdpa"),
+-               EXPERIMENT_RUNNING_COST=str(int(c.get("running_cost", False))))
++               EXPERIMENT_PROPOSAL_DISTRIBUTION=c.get("proposal_distribution", "legacy"),
++               EXPERIMENT_FINAL_SELECTION=c.get("final_selection", "mean"),
++               EXPERIMENT_STAGE_COST_WEIGHT=str(c.get("stage_cost_weight", 0.0)))
+     # Fail before spawning if another experiment owns either port.
+     for port in (c["port"], c["master_port"]):
+         with socket.socket() as sock:
+@@ -371,15 +405,23 @@ def run_trial(c, seed):
+ 
+ 
+ def prepare(c, resume):
+-    """Create (or, with --resume, validate) one run directory and write its config and provenance."""
++    """Create or resume a run; resume may extend its contiguous seed range via more trials.
++
++    Seed, task, planner/model settings, and checkpoint identity must remain unchanged.
++    Existing completed trials are preserved and skipped by the main loop.
++    """
+     out = Path(c["output"])
+     if out.exists() and any(out.iterdir()):
+         if not resume or not (out / "config.json").exists():
+             raise ValueError(f"{out} is not empty; use a new directory or --resume")
+         old = json.loads((out / "config.json").read_text())
+         old.setdefault("quant", "none")  # runs from before --quant existed used the stock model
+-        if old != c:
+-            raise ValueError(f"--resume requires the identical experiment configuration ({out})")
++        comparable = dict(c)
++        if c["trials"] < old["trials"]:
++            raise ValueError(f"--resume cannot decrease --trials ({out})")
++        comparable["trials"] = old["trials"]
++        if old != comparable:
++            raise ValueError(f"--resume requires identical settings except an increased --trials ({out})")
+     out.mkdir(parents=True, exist_ok=True)
+     provenance = stage_checkpoint(c)
+     if resume and (out / "checkpoint_provenance.json").exists():
+@@ -410,10 +452,6 @@ def main():
+         from .bench import bench
+         bench(a, STEPS, QUANT_MODES)
+         return
+-    if a.command == "calibrate":
+-        from .bench import calibrate
+-        calibrate(a, STEPS)
+-        return
+     if a.command == "summarize":
+         from .metrics import summarize
+         summarize(a.output.resolve())
+diff --git a/scripts/deployment/agents/world_model/policy_client.py b/scripts/deployment/agents/world_model/policy_client.py
+index cf0d8f3..926bb24 100644
+--- a/scripts/deployment/agents/world_model/policy_client.py
++++ b/scripts/deployment/agents/world_model/policy_client.py
+@@ -466,6 +466,8 @@ if __name__ == "__main__":
+         help="how many how many resulting mpc steps to run on the robot (defaults to all steps)",
+     )
+     parser.add_argument("--output_filename", type=str, default="wm_deployment")
++    parser.add_argument("--raw-video-only", action="store_true",
++                        help="skip post-episode composite visualization; keep raw camera videos and NPZ metrics")
+     parser.add_argument("--cache_path", type=str, default="wm_rope/compute_cache.bin")
+     parser.add_argument("--force_recache", action="store_true", default=False)
+     parser.add_argument("--use_cache", action="store_true", default=False)
+@@ -1490,26 +1492,28 @@ if __name__ == "__main__":
+                 stats = pd.DataFrame(stats)
+                 emb_dists = np.stack(emb_dists)
+                 mpc_dists = np.stack(mpc_dists)
+-                buffer = process(
+-                    images,
+-                    stats,
+-                    start_frame=0,
+-                    episode=ep + 1,
+-                    total_eps=args.episodes,
+-                    goal=args.goal_name,
+-                    comment=args.model_name,
+-                    emb_dists=emb_dists,
+-                    mpc_dists=mpc_dists,
+-                    execution_prefix=args.execution_prefix,
+-                    l=0.15,
+-                )
+-                frames.append(buffer)
++                if not args.raw_video_only:
++                    buffer = process(
++                        images,
++                        stats,
++                        start_frame=0,
++                        episode=ep + 1,
++                        total_eps=args.episodes,
++                        goal=args.goal_name,
++                        comment=args.model_name,
++                        emb_dists=emb_dists,
++                        mpc_dists=mpc_dists,
++                        execution_prefix=args.execution_prefix,
++                        l=0.15,
++                    )
++                    frames.append(buffer)
+                 # frames.append(np.concatenate([frames[-1][-1:]] * 5))
+             if rank == 0:
+                 # final_action = np.zeros(7)
+                 # final_action[-1] = -1
+                 # obs, reward, done, info = env.step(final_action)
+-                frames = np.concatenate(frames)
++                if not args.raw_video_only:
++                    frames = np.concatenate(frames)
+                 for img_key in img_keys:
+                     raw_images[img_key] = np.stack(raw_images[img_key])
+                 poses = np.stack(poses)
+@@ -1539,7 +1543,8 @@ if __name__ == "__main__":
+                     if episode_step_infos
+                     else {},
+                 )
+-                mediapy.write_video(f"{save_prefix}.mp4", frames, fps=4)
++                if not args.raw_video_only:
++                    mediapy.write_video(f"{save_prefix}.mp4", frames, fps=4)
+                 for img_key in img_keys:
+                     mediapy.write_video(
+                         f"{save_prefix}_{img_key}_raw.mp4",
+diff --git a/scripts/deployment/robots/robocasa/blocking_robot_env.py b/scripts/deployment/robots/robocasa/blocking_robot_env.py
+index cd044a3..01c65c7 100644
+--- a/scripts/deployment/robots/robocasa/blocking_robot_env.py
++++ b/scripts/deployment/robots/robocasa/blocking_robot_env.py
+@@ -317,6 +317,10 @@ class BlockingRoboCasaEnv:
+         done = False
+         residual_m = float("nan")
+         converged = False
++        joint_guard_steps = workspace_clipped_steps = position_norm_clipped_steps = 0
++        joint_margin_min = None
++        target_workspace_clipped = False
++        target_workspace_clip_m = 0.0
+ 
+         # Per-sub-step EE orientation hold (REACH invariant #6) setup. The
+         # active hold lives in ``RoboCasaEnv.step`` via
+@@ -344,6 +348,8 @@ class BlockingRoboCasaEnv:
+             off = target_world - home_pos
+             off_n = float(np.linalg.norm(off))
+             if off_n > _REACH_WORKSPACE_R:
++                target_workspace_clipped = True
++                target_workspace_clip_m = off_n - _REACH_WORKSPACE_R
+                 target_world = home_pos + off * (_REACH_WORKSPACE_R / off_n)
+ 
+         for i in range(self._max_steps):
+@@ -368,7 +374,14 @@ class BlockingRoboCasaEnv:
+                 sub = np.zeros(ACTION_PER_STEP_DIM, dtype=np.float64)
+                 sub[5:8] = np.clip((R_bw @ err_world) / _GOAL_OSC_OUTPUT_MAX[:3], -1.0, 1.0)
+                 sub[11] = a7_base[6]
+-                sub = inner._reach_apply_orientation_hold(sub)
++                telemetry = {}
++                sub = inner._reach_apply_orientation_hold(sub, telemetry=telemetry)
++                joint_guard_steps += int(telemetry["joint_guard_active"])
++                workspace_clipped_steps += int(telemetry["workspace_clipped"])
++                position_norm_clipped_steps += int(telemetry["position_norm_clipped"])
++                if "joint_margin_rad" in telemetry:
++                    margin = telemetry["joint_margin_rad"]
++                    joint_margin_min = margin if joint_margin_min is None else min(joint_margin_min, margin)
+                 full = _layoutA_to_robosuite12(sub)
+             else:
+                 # Non-reach tasks: original goal-generator path.
+@@ -393,6 +406,15 @@ class BlockingRoboCasaEnv:
+             "control_modes": modes,
+             "blocking_converged": bool(converged),
+             "blocking_residual_m": residual_m,
++            # Counts cover every executed sub-step, not merely the final controller call.
++            "joint_guard_active": bool(joint_guard_steps),
++            "joint_guard_steps": joint_guard_steps,
++            "joint_margin_observed": joint_margin_min is not None,
++            "joint_margin_min_rad": joint_margin_min if joint_margin_min is not None else -1.0,
++            "target_workspace_clipped": target_workspace_clipped,
++            "target_workspace_clip_m": target_workspace_clip_m,
++            "workspace_clipped_steps": workspace_clipped_steps,
++            "position_norm_clipped_steps": position_norm_clipped_steps,
+         }
+         out_obs = self._env._build_obs()
+ 
+@@ -697,6 +719,8 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
+         "_obstacle_classes",
+         "_obstacle_clearance_m",
+         "_obstacle_lateral_jitter_std",
++        "_obstacle_endpoint_below_top_m",
++        "_obstacle_direction",
+         "_obstacle_meta",
+         "_obstacle_targets_cache",
+         "drive_axis_order",
+@@ -714,6 +738,8 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
+         obstacle_classes: tuple[str, ...] | None = None,
+         obstacle_clearance_m: float | None = None,
+         obstacle_lateral_jitter_std: float | None = None,
++        obstacle_endpoint_below_top_m: float | None = None,
++        obstacle_direction: str = "random",
+         pos_tol: float = _GOAL_BLOCKING_TOL,
+         max_steps: int = _GOAL_BLOCKING_MAX_STEPS,
+         apply_rotation_in_first_substep: bool = True,
+@@ -741,6 +767,14 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
+         )
+         assert self._obstacle_clearance_m >= 0.0
+         assert self._obstacle_lateral_jitter_std >= 0.0
++        if obstacle_endpoint_below_top_m is not None and (
++            not np.isfinite(obstacle_endpoint_below_top_m) or obstacle_endpoint_below_top_m <= 0
++        ):
++            raise ValueError("obstacle_endpoint_below_top_m must be finite and positive")
++        self._obstacle_endpoint_below_top_m = obstacle_endpoint_below_top_m
++        if obstacle_direction not in ("random", "left_to_right", "right_to_left"):
++            raise ValueError("unknown obstacle direction")
++        self._obstacle_direction = obstacle_direction
+         # Per-(effective_reach_seed) cache of validated (start, goal)
+         # pairs. Independent of the inner env's ``_reach_targets_cache``
+         # so a single env instance can switch between obstacle and
+@@ -1034,6 +1068,8 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
+             y_base_max = float(fixture_base[1]) + y_half
+         clearance = self._obstacle_clearance_m
+         anchor_world_z = float(fixture_world[2])
++        if self._obstacle_endpoint_below_top_m is not None:
++            anchor_world_z = float(obstacle_meta["world_top_z"]) - self._obstacle_endpoint_below_top_m
+         anchor_world = np.array([fixture_world[0], fixture_world[1], anchor_world_z], dtype=np.float64)
+         anchor_base = R_bw @ (anchor_world - base_pos_world)
+         sigma = self._obstacle_lateral_jitter_std
+@@ -1064,6 +1100,13 @@ class ObstacleReachBlockingRoboCasaEnv(ReachBlockingRoboCasaEnv):
+         validation_attempts = 0
+         for _attempt in range(_OBSTACLE_REACH_SAMPLE_MAX_TRIES):
+             start_is_left = rng.uniform() < 0.5
++            # Left/right mean higher/lower Y in robot-base coordinates. Consume
++            # the original draw even when constrained, preserving default RNG
++            # behavior. This changes the task distribution, not the controller.
++            if self._obstacle_direction == "left_to_right":
++                start_is_left = True
++            elif self._obstacle_direction == "right_to_left":
++                start_is_left = False
+             start_mid = left_mid_base if start_is_left else right_mid_base
+             goal_mid = right_mid_base if start_is_left else left_mid_base
+             start_base = start_mid + rng.normal(scale=sigma, size=3)
+diff --git a/scripts/deployment/robots/robocasa/robot_env.py b/scripts/deployment/robots/robocasa/robot_env.py
+index 5ea979a..5687412 100644
+--- a/scripts/deployment/robots/robocasa/robot_env.py
++++ b/scripts/deployment/robots/robocasa/robot_env.py
+@@ -425,6 +425,45 @@ def _layoutA_to_robosuite12(a12):
+     return out
+ 
+ 
++_ROBOCASA_NATIVE_PROPRIO_KEYS = (
++    "robot0_base_pos", "robot0_base_quat", "robot0_base_to_eef_pos", "robot0_base_to_eef_quat",
++)
++
++
++def _pack_robocasa_proprio(obs_dict, base_pos_world=None, R_wb=None, base_quat_xyzw=None):
++    """Pack the training 14-D state using robosuite's base-center site convention.
++
++    Native observables preserve the dataset quaternion sign convention and use EEF
++    body orientation (not the newer ``base_to_eef_quat_site`` observable). If native
++    sensors are unavailable, callers must supply the actual base-center site pose;
++    the floor-level mobile-base body is not an interchangeable origin.
++    """
++    if all(key in obs_dict for key in _ROBOCASA_NATIVE_PROPRIO_KEYS):
++        base_pos_world = np.asarray(obs_dict["robot0_base_pos"], dtype=np.float64).reshape(3)
++        base_quat_xyzw = np.asarray(obs_dict["robot0_base_quat"], dtype=np.float64).reshape(4)
++        ee_pos_rel = np.asarray(obs_dict["robot0_base_to_eef_pos"], dtype=np.float64).reshape(3)
++        ee_rot_rel_quat = np.asarray(obs_dict["robot0_base_to_eef_quat"], dtype=np.float64).reshape(4)
++    else:
++        if base_pos_world is None or R_wb is None or base_quat_xyzw is None:
++            raise ValueError("RoboCasa proprio requires native base-center observables or an explicit base-center site pose")
++        from robosuite.utils import transform_utils as T
++
++        base_pos_world = np.asarray(base_pos_world, dtype=np.float64).reshape(3)
++        base_quat_xyzw = np.asarray(base_quat_xyzw, dtype=np.float64).reshape(4)
++        R_wb = np.asarray(R_wb, dtype=np.float64).reshape(3, 3)
++        # Mirror MobileRobot._create_base_sensors, including the body quaternion
++        # and mat2quat's nonnegative-w convention, instead of scipy's free sign.
++        R_we = T.quat2mat(np.asarray(obs_dict["robot0_eef_quat"]))
++        T_WA = np.vstack((np.hstack((R_wb, base_pos_world[:, None])), [0, 0, 0, 1]))
++        eef_pos = np.asarray(obs_dict["robot0_eef_pos"], dtype=np.float64).reshape(3)
++        T_WB = np.vstack((np.hstack((R_we, eef_pos[:, None])), [0, 0, 0, 1]))
++        T_AB = np.linalg.inv(T_WA) @ T_WB
++        ee_pos_rel = T_AB[:3, 3]
++        ee_rot_rel_quat = T.mat2quat(T_AB[:3, :3])
++    gripper = np.asarray(obs_dict["robot0_gripper_qpos"], dtype=np.float64).reshape(-1)[:1]
++    return np.concatenate([base_pos_world, base_quat_xyzw, ee_pos_rel, ee_rot_rel_quat[:3], gripper])
++
++
+ class RoboCasaEnv:
+     """Thin RoboCasa wrapper that consumes WM-aligned action chunks."""
+ 
+@@ -879,6 +918,37 @@ class RoboCasaEnv:
+     # Observation
+     # ------------------------------------------------------------------
+ 
++    def _build_robocasa_proprio(self, obs_dict):
++        """Return native training-state packing, with an equivalent site-based fallback."""
++        if all(key in obs_dict for key in _ROBOCASA_NATIVE_PROPRIO_KEYS):
++            return _pack_robocasa_proprio(obs_dict)
++        from robosuite.utils import transform_utils as T
++
++        try:
++            robot = self._env.robots[0]
++            center = robot.robot_model.base.correct_naming("center")
++            sid = self._env.sim.model.site_name2id(center)
++            if sid < 0:
++                raise ValueError(f"missing site {center}")
++            if len(robot.arms) != 1:
++                raise ValueError("RoboCasa proprio packing requires a single arm")
++            arm = robot.arms[0]
++            data = self._env.sim.data
++            center_pos = np.asarray(data.site_xpos[sid], dtype=np.float64).copy()
++            center_R = np.asarray(data.get_site_xmat(center), dtype=np.float64).copy()
++            # Native base_to_eef_pos uses the grip site, while its quaternion
++            # uses the EEF body. Do not substitute the newer site quaternion.
++            fallback_obs = dict(obs_dict)
++            fallback_obs["robot0_eef_pos"] = np.asarray(data.site_xpos[robot.eef_site_id[arm]]).copy()
++            fallback_obs["robot0_eef_quat"] = T.convert_quat(
++                np.asarray(data.get_body_xquat(robot.robot_model.eef_name[arm])), to="xyzw"
++            )
++        except (AttributeError, IndexError, KeyError, ValueError) as exc:
++            raise RuntimeError(
++                "Cannot construct training-frame RoboCasa proprio: native sensors and base-center site are unavailable"
++            ) from exc
++        return _pack_robocasa_proprio(fallback_obs, center_pos, center_R, T.mat2quat(center_R))
++
+     def _build_obs(self):
+         """Build a unified observation dict with pose, joints, images, timestamps."""
+         time_begin = time.perf_counter() * 1000
+@@ -897,39 +967,9 @@ class RoboCasaEnv:
+         gripper_closure = gripper_qpos[0:1] - gripper_qpos[1:2]
+         proprio = np.concatenate([eef_pos, eef_euler, gripper_closure])
+ 
+-        # 14-D RoboCasa proprio (the same layout as the training data):
+-        #   [0:3]   base_pos          (m, world)
+-        #   [3:7]   base_quat (xyzw)
+-        #   [7:10]  ee_pos_rel        (m, base frame) = R_bw @ (eef_world - base_pos)
+-        #   [10:13] ee_rot_rel quat[xyz]              = first 3 of quat(R_bw @ R_we)
+-        #   [13]    gripper_qpos[0]   (sim m, raw)
+-        # Used by the franka_omron_state_delta WM variant.
+-        base_pos_world, R_wb = self._get_base_world_pose()  # R_wb := R_world_from_base
+-        R_bw = R_wb.T  # R_base_from_world
+-        # mujoco wxyz → scipy xyzw for the base quaternion.
+-        try:
+-            bid = self._env.sim.model.body_name2id("mobilebase0_base")
+-            base_quat_wxyz = self._env.sim.data.body_xquat[bid]
+-        except Exception:
+-            base_quat_wxyz = np.array([1.0, 0.0, 0.0, 0.0])
+-        base_quat_xyzw = np.array(
+-            [base_quat_wxyz[1], base_quat_wxyz[2], base_quat_wxyz[3], base_quat_wxyz[0]],
+-            dtype=np.float64,
+-        )
+-        ee_pos_rel = R_bw @ (np.asarray(eef_pos, dtype=np.float64) - base_pos_world)
+-        # Compose R_be = R_bw @ R_we, take first 3 components (xyz) of its quat.
+-        R_we = Rotation.from_quat(eef_quat).as_matrix()
+-        ee_rot_rel_quat = Rotation.from_matrix(R_bw @ R_we).as_quat()  # xyzw
+-        ee_rot_rel_quat3 = ee_rot_rel_quat[:3]
+-        proprio_robocasa = np.concatenate(
+-            [
+-                base_pos_world.astype(np.float64),
+-                base_quat_xyzw,
+-                ee_pos_rel.astype(np.float64),
+-                ee_rot_rel_quat3.astype(np.float64),
+-                np.asarray(gripper_qpos[0:1], dtype=np.float64),
+-            ]
+-        )
++        # Keep physical/control frames unchanged; only the WM state uses the
++        # training base-center site convention.
++        proprio_robocasa = self._build_robocasa_proprio(obs_dict)
+ 
+         joints = np.array(obs_dict.get("robot0_joint_pos", np.zeros(7)))
+ 
+@@ -1981,7 +2021,7 @@ class RoboCasaEnv:
+             if self._lock_base_in_arm_mode:
+                 self._restore_base_joints()
+ 
+-    def _reach_apply_orientation_hold(self, sub: np.ndarray) -> np.ndarray:
++    def _reach_apply_orientation_hold(self, sub: np.ndarray, telemetry: dict | None = None) -> np.ndarray:
+         """In-place rewrite one OSC sub-step's 12-D layout-A action so
+         the EE world rotation is driven back to
+         ``self._reach_home_eef_quat`` and the commanded position delta
+@@ -2006,6 +2046,8 @@ class RoboCasaEnv:
+             returned for convenience.
+         :returns: the modified sub-step.
+         """
++        if telemetry is not None:
++            telemetry.update(joint_guard_active=False, workspace_clipped=False, position_norm_clipped=False)
+         if self._reach_home_eef_quat is None:
+             return sub
+ 
+@@ -2056,6 +2098,8 @@ class RoboCasaEnv:
+                     scale = float(max(0.0, min(1.0, t_pos)))
+ 
+             if scale < 1.0:
++                if telemetry is not None:
++                    telemetry["workspace_clipped"] = True
+                 # Re-encode the projected delta back into the
+                 # normalised OSC action space.
+                 pos_meters_world_proj = d * scale
+@@ -2071,6 +2115,8 @@ class RoboCasaEnv:
+         pos = sub[5:8]
+         pos_norm = float(np.linalg.norm(pos))
+         if pos_norm > _REACH_STEP_MAX_POS_NORM:
++            if telemetry is not None:
++                telemetry["position_norm_clipped"] = True
+             sub[5:8] = pos * (_REACH_STEP_MAX_POS_NORM / pos_norm)
+ 
+         # 1b) Joint-singularity guard. If any arm joint is within
+@@ -2089,7 +2135,11 @@ class RoboCasaEnv:
+         #     almost never fire; it's kept as a defensive backstop.
+         qpos, j_lower, j_upper = self._get_arm_joint_pos_and_limits()
+         joint_margin = float(np.min(np.minimum(qpos - j_lower, j_upper - qpos)))
++        if telemetry is not None:
++            telemetry["joint_margin_rad"] = joint_margin
+         if joint_margin < _REACH_JOINT_LIMIT_MARGIN_RAD:
++            if telemetry is not None:
++                telemetry["joint_guard_active"] = True
+             sub[5:8] = 0.0
+ 
+         # 2) Override the rotation channel with a corrective toward
+diff --git a/scripts/deployment/robots/robocasa/robot_env_server.py b/scripts/deployment/robots/robocasa/robot_env_server.py
+index 48fd823..d80ee23 100644
+--- a/scripts/deployment/robots/robocasa/robot_env_server.py
++++ b/scripts/deployment/robots/robocasa/robot_env_server.py
+@@ -471,6 +471,11 @@ def main():
+             "_OBSTACLE_REACH_DEFAULT_JITTER_STD_M."
+         ),
+     )
++    parser.add_argument("--obstacle-endpoint-below-top", type=float, default=None,
++                        help="task variant: sample endpoint heights this many metres below fixture top")
++    parser.add_argument("--obstacle-direction", default="random",
++                        choices=("random", "left_to_right", "right_to_left"),
++                        help="constrain start/goal sides in robot-base Y; default samples both directions")
+     args = parser.parse_args()
+ 
+     # Resolve --task_name default based on the active task mode (kept
+@@ -616,6 +621,9 @@ def main():
+             )
+         elif args.obstacle_reach_task:
+             obstacle_kwargs: dict = {}
++            obstacle_kwargs["obstacle_direction"] = args.obstacle_direction
++            if args.obstacle_endpoint_below_top is not None:
++                obstacle_kwargs["obstacle_endpoint_below_top_m"] = args.obstacle_endpoint_below_top
+             if args.obstacle_classes is not None:
+                 obstacle_kwargs["obstacle_classes"] = tuple(args.obstacle_classes)
+             if args.obstacle_clearance_m is not None:

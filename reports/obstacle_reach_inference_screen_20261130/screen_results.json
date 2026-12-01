@@ -1,0 +1,1311 @@
+{
+  "rows": [
+    {
+      "plan": "plans_blocked_baseline_incumbent_seed1",
+      "anchor": "blocked",
+      "config": "baseline_incumbent",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 38.48375208499783,
+      "predicted_objective_l1": 0.13169147074222565,
+      "actual_l1_per_step_views": [
+        [
+          0.16228903830051422,
+          0.5375107526779175
+        ],
+        [
+          0.18857379257678986,
+          0.5529220700263977
+        ],
+        [
+          0.18161724507808685,
+          0.5407029390335083
+        ],
+        [
+          0.17710047960281372,
+          0.555584728717804
+        ],
+        [
+          0.20649459958076477,
+          0.5584267973899841
+        ]
+      ],
+      "actual_objective_l1": 0.19485481530427934,
+      "optimism_actual_minus_predicted": 0.06316334456205369,
+      "initial_distance_m": 0.4241534808073554,
+      "final_distance_m": 0.31438494309300236,
+      "physical_distances_m": [
+        0.4235130565946942,
+        0.37333605849041546,
+        0.3696033295289845,
+        0.37085343934304,
+        0.31438494309300236
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/screen_20261130/executions/plans_blocked_baseline_seed1",
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_blocked_baseline_incumbent_seed101",
+      "anchor": "blocked",
+      "config": "baseline_incumbent",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 40.57653602299979,
+      "predicted_objective_l1": 0.12855840474367142,
+      "actual_l1_per_step_views": [
+        [
+          0.17285218834877014,
+          0.5372771620750427
+        ],
+        [
+          0.162480890750885,
+          0.5473942756652832
+        ],
+        [
+          0.19872520864009857,
+          0.5352590680122375
+        ],
+        [
+          0.21083909273147583,
+          0.5186770558357239
+        ],
+        [
+          0.19744077324867249,
+          0.5385328531265259
+        ]
+      ],
+      "actual_objective_l1": 0.19295420199632646,
+      "optimism_actual_minus_predicted": 0.06439579725265504,
+      "initial_distance_m": 0.4241534808073554,
+      "final_distance_m": 0.2514264751792495,
+      "physical_distances_m": [
+        0.42286826428850277,
+        0.42266756835132946,
+        0.4301918918126416,
+        0.3522853131031793,
+        0.2514264751792495
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.002493157982826233,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_blocked_baseline_seed1",
+      "anchor": "blocked",
+      "config": "baseline",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 38.48375208499783,
+      "predicted_objective_l1": 0.13169147074222565,
+      "actual_l1_per_step_views": [
+        [
+          0.16228903830051422,
+          0.5375107526779175
+        ],
+        [
+          0.18857379257678986,
+          0.5529220700263977
+        ],
+        [
+          0.18161724507808685,
+          0.5407029390335083
+        ],
+        [
+          0.17710047960281372,
+          0.555584728717804
+        ],
+        [
+          0.20649459958076477,
+          0.5584267973899841
+        ]
+      ],
+      "actual_objective_l1": 0.19485481530427934,
+      "optimism_actual_minus_predicted": 0.06316334456205369,
+      "initial_distance_m": 0.4241534808073554,
+      "final_distance_m": 0.31438494309300236,
+      "physical_distances_m": [
+        0.4235130565946942,
+        0.37333605849041546,
+        0.3696033295289845,
+        0.37085343934304,
+        0.31438494309300236
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_blocked_baseline_seed101",
+      "anchor": "blocked",
+      "config": "baseline",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 40.57653602299979,
+      "predicted_objective_l1": 0.1310504764318466,
+      "actual_l1_per_step_views": [
+        [
+          0.16563129425048828,
+          0.5451849102973938
+        ],
+        [
+          0.16197513043880463,
+          0.5469648241996765
+        ],
+        [
+          0.1734360158443451,
+          0.5322677493095398
+        ],
+        [
+          0.1837332546710968,
+          0.526844322681427
+        ],
+        [
+          0.20226983726024628,
+          0.5260944962501526
+        ]
+      ],
+      "actual_objective_l1": 0.18983947187662126,
+      "optimism_actual_minus_predicted": 0.058788995444774644,
+      "initial_distance_m": 0.4241534808073554,
+      "final_distance_m": 0.32566867587681625,
+      "physical_distances_m": [
+        0.42413268961556166,
+        0.4247809329571879,
+        0.4272013597691658,
+        0.36784911391631425,
+        0.32566867587681625
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.002493157982826233,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_blocked_optimizer_seed1",
+      "anchor": "blocked",
+      "config": "optimizer",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 98.97682910900039,
+      "predicted_objective_l1": 0.11822993904352189,
+      "actual_l1_per_step_views": [
+        [
+          0.16663148999214172,
+          0.5430591702461243
+        ],
+        [
+          0.17059330642223358,
+          0.5513764023780823
+        ],
+        [
+          0.18801362812519073,
+          0.5591452717781067
+        ],
+        [
+          0.18990768492221832,
+          0.5418898463249207
+        ],
+        [
+          0.2030247449874878,
+          0.5438950061798096
+        ]
+      ],
+      "actual_objective_l1": 0.19332945793867112,
+      "optimism_actual_minus_predicted": 0.07509951889514924,
+      "initial_distance_m": 0.4241534808073554,
+      "final_distance_m": 0.3422946551479576,
+      "physical_distances_m": [
+        0.42270232787912,
+        0.42272105337814103,
+        0.37926088146339765,
+        0.3757108307074579,
+        0.3422946551479576
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_blocked_optimizer_seed101",
+      "anchor": "blocked",
+      "config": "optimizer",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 101.4480348789948,
+      "predicted_objective_l1": 0.1188768282532692,
+      "actual_l1_per_step_views": [
+        [
+          0.1616562306880951,
+          0.5376153588294983
+        ],
+        [
+          0.1741848587989807,
+          0.5434616804122925
+        ],
+        [
+          0.1935415416955948,
+          0.5548266768455505
+        ],
+        [
+          0.1957617849111557,
+          0.5441059470176697
+        ],
+        [
+          0.19622187316417694,
+          0.5620385408401489
+        ]
+      ],
+      "actual_objective_l1": 0.1902475655078888,
+      "optimism_actual_minus_predicted": 0.07137073725461959,
+      "initial_distance_m": 0.4241534808073554,
+      "final_distance_m": 0.3148378403290657,
+      "physical_distances_m": [
+        0.42439591309149194,
+        0.4230639288960918,
+        0.3744824638172543,
+        0.37064185132126687,
+        0.3148378403290657
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0006237030029296875,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_blocked_small_steps_seed1",
+      "anchor": "blocked",
+      "config": "small_steps",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 10,
+      "cem_wall_s": 84.51915080400067,
+      "predicted_objective_l1": 0.1388222761452198,
+      "actual_l1_per_step_views": [
+        [
+          0.1723041534423828,
+          0.5386079549789429
+        ],
+        [
+          0.16804710030555725,
+          0.5353022217750549
+        ],
+        [
+          0.15789641439914703,
+          0.5494666695594788
+        ],
+        [
+          0.16156738996505737,
+          0.5426977872848511
+        ],
+        [
+          0.16494879126548767,
+          0.5401637554168701
+        ],
+        [
+          0.17429779469966888,
+          0.5285212993621826
+        ],
+        [
+          0.18495258688926697,
+          0.5516761541366577
+        ],
+        [
+          0.190861776471138,
+          0.5420593619346619
+        ],
+        [
+          0.1903926581144333,
+          0.554608166217804
+        ],
+        [
+          0.1986856758594513,
+          0.5618786811828613
+        ]
+      ],
+      "actual_objective_l1": 0.18754055500030517,
+      "optimism_actual_minus_predicted": 0.04871827885508537,
+      "initial_distance_m": 0.4241534808073554,
+      "final_distance_m": 0.34961207329614413,
+      "physical_distances_m": [
+        0.42302289093703377,
+        0.4246805537677164,
+        0.4241705807704039,
+        0.42221420462474657,
+        0.42078106527102815,
+        0.4224886298592536,
+        0.3950160733495425,
+        0.3837383191457909,
+        0.3830687604748453,
+        0.34961207329614413
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_blocked_small_steps_seed101",
+      "anchor": "blocked",
+      "config": "small_steps",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 10,
+      "cem_wall_s": 87.59776603100181,
+      "predicted_objective_l1": 0.1329616464674473,
+      "actual_l1_per_step_views": [
+        [
+          0.17297804355621338,
+          0.5482602119445801
+        ],
+        [
+          0.1760348677635193,
+          0.5391077995300293
+        ],
+        [
+          0.1806194931268692,
+          0.5267331004142761
+        ],
+        [
+          0.18536970019340515,
+          0.5243171453475952
+        ],
+        [
+          0.1851397603750229,
+          0.5532144904136658
+        ],
+        [
+          0.19347618520259857,
+          0.5342604517936707
+        ],
+        [
+          0.19791832566261292,
+          0.538943886756897
+        ],
+        [
+          0.1829247772693634,
+          0.5367794036865234
+        ],
+        [
+          0.18400299549102783,
+          0.5416266918182373
+        ],
+        [
+          0.18122877180576324,
+          0.5464888215065002
+        ]
+      ],
+      "actual_objective_l1": 0.1825990319252014,
+      "optimism_actual_minus_predicted": 0.04963738545775412,
+      "initial_distance_m": 0.4241534808073554,
+      "final_distance_m": 0.22063821168945588,
+      "physical_distances_m": [
+        0.42321172799841245,
+        0.42293156347761374,
+        0.4154247397683595,
+        0.38293516518692755,
+        0.3622364224300797,
+        0.35019588113668837,
+        0.31396109600399774,
+        0.24749241116202755,
+        0.25180449155271356,
+        0.22063821168945588
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_free_baseline_incumbent_seed1",
+      "anchor": "free",
+      "config": "baseline_incumbent",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 39.36593036299746,
+      "predicted_objective_l1": 0.1348492607474327,
+      "actual_l1_per_step_views": [
+        [
+          0.18995945155620575,
+          0.5430116653442383
+        ],
+        [
+          0.15283635258674622,
+          0.5298020243644714
+        ],
+        [
+          0.11088115721940994,
+          0.5022945404052734
+        ],
+        [
+          0.07767467200756073,
+          0.4287963807582855
+        ],
+        [
+          0.09057273715734482,
+          0.4017677903175354
+        ]
+      ],
+      "actual_objective_l1": 0.10747880563139915,
+      "optimism_actual_minus_predicted": -0.027370455116033546,
+      "initial_distance_m": 0.40718438685414815,
+      "final_distance_m": 0.03791238853628853,
+      "physical_distances_m": [
+        0.3094987777196697,
+        0.1952341669525055,
+        0.1121295621700607,
+        0.06362036896308154,
+        0.03791238853628853
+      ],
+      "final_success_5cm": true,
+      "incumbent_gain_score": 0.006481587886810303,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_free_baseline_incumbent_seed101",
+      "anchor": "free",
+      "config": "baseline_incumbent",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 38.7257859090023,
+      "predicted_objective_l1": 0.14070356488227845,
+      "actual_l1_per_step_views": [
+        [
+          0.1859058439731598,
+          0.5284804105758667
+        ],
+        [
+          0.18271146714687347,
+          0.5319933891296387
+        ],
+        [
+          0.18648818135261536,
+          0.5205736756324768
+        ],
+        [
+          0.1809747815132141,
+          0.536768913269043
+        ],
+        [
+          0.18595421314239502,
+          0.5635280013084412
+        ]
+      ],
+      "actual_objective_l1": 0.18518055528402327,
+      "optimism_actual_minus_predicted": 0.044476990401744826,
+      "initial_distance_m": 0.40718438685414815,
+      "final_distance_m": 0.29195076631575323,
+      "physical_distances_m": [
+        0.37341257135969563,
+        0.37252898012783514,
+        0.39320442856723764,
+        0.36750512536837643,
+        0.29195076631575323
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.006671890616416931,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_free_baseline_seed1",
+      "anchor": "free",
+      "config": "baseline",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 39.36593036299746,
+      "predicted_objective_l1": 0.14134017676115035,
+      "actual_l1_per_step_views": [
+        [
+          0.18325963616371155,
+          0.5332907438278198
+        ],
+        [
+          0.1799073964357376,
+          0.5295149087905884
+        ],
+        [
+          0.1802024245262146,
+          0.5249548554420471
+        ],
+        [
+          0.20397281646728516,
+          0.5284761786460876
+        ],
+        [
+          0.15766169130802155,
+          0.543648898601532
+        ]
+      ],
+      "actual_objective_l1": 0.16933124214410783,
+      "optimism_actual_minus_predicted": 0.02799106538295748,
+      "initial_distance_m": 0.40718438685414815,
+      "final_distance_m": 0.22909733400554755,
+      "physical_distances_m": [
+        0.3766611831106554,
+        0.3746977144951612,
+        0.3741442687244947,
+        0.3499793132442299,
+        0.22909733400554755
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.006481587886810303,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_free_baseline_seed101",
+      "anchor": "free",
+      "config": "baseline",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 38.7257859090023,
+      "predicted_objective_l1": 0.1474532887339592,
+      "actual_l1_per_step_views": [
+        [
+          0.18373730778694153,
+          0.5372949242591858
+        ],
+        [
+          0.18882952630519867,
+          0.5229648351669312
+        ],
+        [
+          0.1648893803358078,
+          0.5374317169189453
+        ],
+        [
+          0.14335328340530396,
+          0.5357728600502014
+        ],
+        [
+          0.12637273967266083,
+          0.5349283218383789
+        ]
+      ],
+      "actual_objective_l1": 0.1439045935869217,
+      "optimism_actual_minus_predicted": -0.003548695147037484,
+      "initial_distance_m": 0.40718438685414815,
+      "final_distance_m": 0.16516969701929765,
+      "physical_distances_m": [
+        0.37677026601883,
+        0.32487123233852655,
+        0.2845200084060172,
+        0.21095292227958728,
+        0.16516969701929765
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.006671890616416931,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_free_optimizer_seed1",
+      "anchor": "free",
+      "config": "optimizer",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 95.80083311400085,
+      "predicted_objective_l1": 0.1282649368047714,
+      "actual_l1_per_step_views": [
+        [
+          0.18434210121631622,
+          0.5339072346687317
+        ],
+        [
+          0.17973168194293976,
+          0.5229459404945374
+        ],
+        [
+          0.18344782292842865,
+          0.5305824279785156
+        ],
+        [
+          0.16734744608402252,
+          0.5472192764282227
+        ],
+        [
+          0.14344137907028198,
+          0.5076484680175781
+        ]
+      ],
+      "actual_objective_l1": 0.15755173265933992,
+      "optimism_actual_minus_predicted": 0.029286795854568504,
+      "initial_distance_m": 0.40718438685414815,
+      "final_distance_m": 0.15703447615936428,
+      "physical_distances_m": [
+        0.3769561196569953,
+        0.3704500487826578,
+        0.30338257524724555,
+        0.2626353356779041,
+        0.15703447615936428
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_free_optimizer_seed101",
+      "anchor": "free",
+      "config": "optimizer",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 96.8291133879975,
+      "predicted_objective_l1": 0.12912094295024873,
+      "actual_l1_per_step_views": [
+        [
+          0.18269915878772736,
+          0.5263479948043823
+        ],
+        [
+          0.18263207376003265,
+          0.5516305565834045
+        ],
+        [
+          0.1531461477279663,
+          0.5377015471458435
+        ],
+        [
+          0.12950225174427032,
+          0.5020012855529785
+        ],
+        [
+          0.11346251517534256,
+          0.48836183547973633
+        ]
+      ],
+      "actual_objective_l1": 0.1328754723072052,
+      "optimism_actual_minus_predicted": 0.003754529356956471,
+      "initial_distance_m": 0.40718438685414815,
+      "final_distance_m": 0.13247157756893832,
+      "physical_distances_m": [
+        0.37711467328382864,
+        0.2710166311840313,
+        0.21333766354631603,
+        0.11906195622829946,
+        0.13247157756893832
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.002103075385093689,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_free_small_steps_seed1",
+      "anchor": "free",
+      "config": "small_steps",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 10,
+      "cem_wall_s": 85.18578211500426,
+      "predicted_objective_l1": 0.15266970321536064,
+      "actual_l1_per_step_views": [
+        [
+          0.18427428603172302,
+          0.5228322744369507
+        ],
+        [
+          0.18851031363010406,
+          0.5345648527145386
+        ],
+        [
+          0.18433743715286255,
+          0.5517386794090271
+        ],
+        [
+          0.1708863079547882,
+          0.5421611666679382
+        ],
+        [
+          0.1524338275194168,
+          0.5399658679962158
+        ],
+        [
+          0.1462305188179016,
+          0.5450242757797241
+        ],
+        [
+          0.1434268355369568,
+          0.5373057723045349
+        ],
+        [
+          0.12025760859251022,
+          0.5222066640853882
+        ],
+        [
+          0.11574800312519073,
+          0.5086347460746765
+        ],
+        [
+          0.11082581430673599,
+          0.4871162474155426
+        ]
+      ],
+      "actual_objective_l1": 0.1312594547867775,
+      "optimism_actual_minus_predicted": -0.021410248428583134,
+      "initial_distance_m": 0.40718438685414815,
+      "final_distance_m": 0.12977511848410386,
+      "physical_distances_m": [
+        0.37098797860383653,
+        0.3210938067143957,
+        0.27329095729037933,
+        0.25039100503975636,
+        0.2248003729614573,
+        0.208038957220389,
+        0.17861771116659567,
+        0.13360453369878558,
+        0.1501595698397728,
+        0.12977511848410386
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_free_small_steps_seed101",
+      "anchor": "free",
+      "config": "small_steps",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 10,
+      "cem_wall_s": 85.07828207900457,
+      "predicted_objective_l1": 0.14843040332198143,
+      "actual_l1_per_step_views": [
+        [
+          0.1838553249835968,
+          0.5285853743553162
+        ],
+        [
+          0.1843651682138443,
+          0.5352893471717834
+        ],
+        [
+          0.18012920022010803,
+          0.5252538919448853
+        ],
+        [
+          0.17957940697669983,
+          0.5352333784103394
+        ],
+        [
+          0.18015964329242706,
+          0.5364162921905518
+        ],
+        [
+          0.1865261346101761,
+          0.5019600987434387
+        ],
+        [
+          0.19473706185817719,
+          0.5275318622589111
+        ],
+        [
+          0.1814362108707428,
+          0.530852735042572
+        ],
+        [
+          0.1553383469581604,
+          0.5160285234451294
+        ],
+        [
+          0.1486065536737442,
+          0.5509109497070312
+        ]
+      ],
+      "actual_objective_l1": 0.16303992941975592,
+      "optimism_actual_minus_predicted": 0.014609526097774495,
+      "initial_distance_m": 0.40718438685414815,
+      "final_distance_m": 0.21073137860707944,
+      "physical_distances_m": [
+        0.37320919267622527,
+        0.3728547390792201,
+        0.37019171299425374,
+        0.3694711008871671,
+        0.3656384295434729,
+        0.3736177887322645,
+        0.35466986953187796,
+        0.31723350882247536,
+        0.2488881027884015,
+        0.21073137860707944
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_near_goal_baseline_incumbent_seed1",
+      "anchor": "near_goal",
+      "config": "baseline_incumbent",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 40.56082224700367,
+      "predicted_objective_l1": 0.07170263677835464,
+      "actual_l1_per_step_views": [
+        [
+          0.10173103213310242,
+          0.5123759508132935
+        ],
+        [
+          0.09906282275915146,
+          0.5053472518920898
+        ],
+        [
+          0.10330187529325485,
+          0.5167145729064941
+        ],
+        [
+          0.06831273436546326,
+          0.43498092889785767
+        ],
+        [
+          0.08743414282798767,
+          0.3713122606277466
+        ]
+      ],
+      "actual_objective_l1": 0.0897013321518898,
+      "optimism_actual_minus_predicted": 0.017998695373535156,
+      "initial_distance_m": 0.016775146102505897,
+      "final_distance_m": 0.038842977954008644,
+      "physical_distances_m": [
+        0.14206684000286837,
+        0.11065370090888316,
+        0.19060503161676284,
+        0.04156031871343277,
+        0.038842977954008644
+      ],
+      "final_success_5cm": true,
+      "incumbent_gain_score": 0.00837833434343338,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_near_goal_baseline_incumbent_seed101",
+      "anchor": "near_goal",
+      "config": "baseline_incumbent",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 40.57547259499552,
+      "predicted_objective_l1": 0.07586379945278168,
+      "actual_l1_per_step_views": [
+        [
+          0.09211236238479614,
+          0.4192172586917877
+        ],
+        [
+          0.10068923234939575,
+          0.42327621579170227
+        ],
+        [
+          0.11785659193992615,
+          0.4854646921157837
+        ],
+        [
+          0.1019047424197197,
+          0.4491939842700958
+        ],
+        [
+          0.08070951700210571,
+          0.48832181096076965
+        ]
+      ],
+      "actual_objective_l1": 0.0896820031106472,
+      "optimism_actual_minus_predicted": 0.013818203657865513,
+      "initial_distance_m": 0.016775146102505897,
+      "final_distance_m": 0.09815122593443039,
+      "physical_distances_m": [
+        0.0354562753550072,
+        0.07536253478656739,
+        0.12020922417989237,
+        0.10953550259576526,
+        0.09815122593443039
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.004247419536113739,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_near_goal_baseline_seed1",
+      "anchor": "near_goal",
+      "config": "baseline",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 40.56082224700367,
+      "predicted_objective_l1": 0.08005506619811058,
+      "actual_l1_per_step_views": [
+        [
+          0.07355165481567383,
+          0.3590778112411499
+        ],
+        [
+          0.13035789132118225,
+          0.4579421877861023
+        ],
+        [
+          0.046467605978250504,
+          0.3910676836967468
+        ],
+        [
+          0.10848802328109741,
+          0.47222208976745605
+        ],
+        [
+          0.11442586034536362,
+          0.47333502769470215
+        ]
+      ],
+      "actual_objective_l1": 0.10454203374683857,
+      "optimism_actual_minus_predicted": 0.024486967548727992,
+      "initial_distance_m": 0.016775146102505897,
+      "final_distance_m": 0.09849189476045138,
+      "physical_distances_m": [
+        0.017386234618373762,
+        0.08723288926348227,
+        0.027965494424909802,
+        0.09270084226165604,
+        0.09849189476045138
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.00837833434343338,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_near_goal_baseline_seed101",
+      "anchor": "near_goal",
+      "config": "baseline",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 40.57547259499552,
+      "predicted_objective_l1": 0.07996495515108108,
+      "actual_l1_per_step_views": [
+        [
+          0.08085108548402786,
+          0.4288063943386078
+        ],
+        [
+          0.09268676489591599,
+          0.44450926780700684
+        ],
+        [
+          0.10576465725898743,
+          0.38219717144966125
+        ],
+        [
+          0.09765879064798355,
+          0.3804369568824768
+        ],
+        [
+          0.0942341685295105,
+          0.4674611985683441
+        ]
+      ],
+      "actual_objective_l1": 0.09423663094639778,
+      "optimism_actual_minus_predicted": 0.014271675795316699,
+      "initial_distance_m": 0.016775146102505897,
+      "final_distance_m": 0.08981452903198799,
+      "physical_distances_m": [
+        0.03333756165924917,
+        0.07600332967625008,
+        0.047872707527578835,
+        0.04347719602784485,
+        0.08981452903198799
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.004247419536113739,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_near_goal_optimizer_seed1",
+      "anchor": "near_goal",
+      "config": "optimizer",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 101.8324352720083,
+      "predicted_objective_l1": 0.06620993353426456,
+      "actual_l1_per_step_views": [
+        [
+          0.06875056028366089,
+          0.4409306049346924
+        ],
+        [
+          0.09952481836080551,
+          0.3968711197376251
+        ],
+        [
+          0.1087573990225792,
+          0.4801160991191864
+        ],
+        [
+          0.08017352223396301,
+          0.4418449401855469
+        ],
+        [
+          0.0922166258096695,
+          0.4826771318912506
+        ]
+      ],
+      "actual_objective_l1": 0.09105060547590256,
+      "optimism_actual_minus_predicted": 0.024840671941638,
+      "initial_distance_m": 0.016775146102505897,
+      "final_distance_m": 0.08802754959540841,
+      "physical_distances_m": [
+        0.06199784527195087,
+        0.07091786433794196,
+        0.10299183919849488,
+        0.04341025050203623,
+        0.08802754959540841
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_near_goal_optimizer_seed101",
+      "anchor": "near_goal",
+      "config": "optimizer",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 5,
+      "cem_wall_s": 101.69639854799607,
+      "predicted_objective_l1": 0.06494217962026597,
+      "actual_l1_per_step_views": [
+        [
+          0.043651677668094635,
+          0.4074874222278595
+        ],
+        [
+          0.09046435356140137,
+          0.436729371547699
+        ],
+        [
+          0.07616308331489563,
+          0.42485901713371277
+        ],
+        [
+          0.07384127378463745,
+          0.3436782956123352
+        ],
+        [
+          0.10737067461013794,
+          0.44967636466026306
+        ]
+      ],
+      "actual_objective_l1": 0.09283444359898567,
+      "optimism_actual_minus_predicted": 0.027892263978719703,
+      "initial_distance_m": 0.016775146102505897,
+      "final_distance_m": 0.07896023551384684,
+      "physical_distances_m": [
+        0.021728868453586538,
+        0.03654065038496722,
+        0.020597207061891405,
+        0.02651578296492176,
+        0.07896023551384684
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_near_goal_small_steps_seed1",
+      "anchor": "near_goal",
+      "config": "small_steps",
+      "planner_seed": 1,
+      "batch_size": 16,
+      "horizon": 10,
+      "cem_wall_s": 87.5661676130112,
+      "predicted_objective_l1": 0.07042306046932936,
+      "actual_l1_per_step_views": [
+        [
+          0.09150674939155579,
+          0.3918950855731964
+        ],
+        [
+          0.05986138805747032,
+          0.38753238320350647
+        ],
+        [
+          0.05246671289205551,
+          0.4474294185638428
+        ],
+        [
+          0.08852255344390869,
+          0.4725431501865387
+        ],
+        [
+          0.09984368085861206,
+          0.4754291772842407
+        ],
+        [
+          0.10884254425764084,
+          0.4602992534637451
+        ],
+        [
+          0.08596783131361008,
+          0.47720423340797424
+        ],
+        [
+          0.0687774270772934,
+          0.4545374810695648
+        ],
+        [
+          0.08552902191877365,
+          0.4650307595729828
+        ],
+        [
+          0.05862906202673912,
+          0.4336548149585724
+        ]
+      ],
+      "actual_objective_l1": 0.06931187957525253,
+      "optimism_actual_minus_predicted": -0.0011111808940768297,
+      "initial_distance_m": 0.016775146102505897,
+      "final_distance_m": 0.05157328595810491,
+      "physical_distances_m": [
+        0.03208942549780576,
+        0.029374752356941102,
+        0.04291830685667548,
+        0.08303229131226826,
+        0.09201566240007467,
+        0.08170436102846718,
+        0.07471252136113554,
+        0.06272194109778957,
+        0.07906058964361166,
+        0.05157328595810491
+      ],
+      "final_success_5cm": false,
+      "incumbent_gain_score": 0.0,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    },
+    {
+      "plan": "plans_near_goal_small_steps_seed101",
+      "anchor": "near_goal",
+      "config": "small_steps",
+      "planner_seed": 101,
+      "batch_size": 16,
+      "horizon": 10,
+      "cem_wall_s": 87.34176595401368,
+      "predicted_objective_l1": 0.0741752952337265,
+      "actual_l1_per_step_views": [
+        [
+          0.060041990131139755,
+          0.42428505420684814
+        ],
+        [
+          0.09562193602323532,
+          0.45610830187797546
+        ],
+        [
+          0.11626503616571426,
+          0.49206140637397766
+        ],
+        [
+          0.08292555063962936,
+          0.4702005386352539
+        ],
+        [
+          0.10329413414001465,
+          0.46352797746658325
+        ],
+        [
+          0.09110794216394424,
+          0.450003445148468
+        ],
+        [
+          0.06523704528808594,
+          0.4364434480667114
+        ],
+        [
+          0.08392967283725739,
+          0.38954880833625793
+        ],
+        [
+          0.09839527308940887,
+          0.39468899369239807
+        ],
+        [
+          0.09245169162750244,
+          0.37012922763824463
+        ]
+      ],
+      "actual_objective_l1": 0.09068935941904784,
+      "optimism_actual_minus_predicted": 0.016514064185321337,
+      "initial_distance_m": 0.016775146102505897,
+      "final_distance_m": 0.03565016659691047,
+      "physical_distances_m": [
+        0.023894978173747392,
+        0.05022115527373335,
+        0.09408265381733959,
+        0.06342532085447523,
+        0.07827021661192654,
+        0.07362901366354008,
+        0.04193159347480342,
+        0.027918545566334423,
+        0.04538528489151496,
+        0.03565016659691047
+      ],
+      "final_success_5cm": true,
+      "incumbent_gain_score": 0.002757035195827484,
+      "reused_execution": null,
+      "pose_anchor_error": 0.0,
+      "joints_anchor_error": 0.0
+    }
+  ],
+  "missing": [],
+  "limitations": [
+    "Saved-state open-loop diagnostic, not closed-loop success rate.",
+    "DifferentH changesexecutionduration andmodelrolloutdepth; normalizedstageweightdoesnotremovebudgetdifference."
+  ]
+}

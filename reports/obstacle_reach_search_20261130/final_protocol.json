@@ -1,0 +1,71 @@
+{
+  "created_utc": "2026-11-30T09:31:49.951013+00:00",
+  "deadline_utc": "2026-11-30T13:30:00Z",
+  "confirmation_reserve_s": 3600,
+  "task": "unchanged obstacle_reach scene0, goal-image final distance<=.05m",
+  "proprio": "corrected native base-center site; no old-proprio trials reused",
+  "tuning_seeds": [
+    1,
+    2
+  ],
+  "tuning": "mean/E25% versus best+stage.5 only if mean not2/2; select success count then mean distance",
+  "grid_models": [
+    "100m",
+    "1b",
+    "4b"
+  ],
+  "grid_samples": [
+    16,
+    64
+  ],
+  "paired_seeds": [
+    0,
+    1,
+    2
+  ],
+  "common_arguments": [
+    "--models-dir",
+    "../models",
+    "--quant",
+    "fp16",
+    "--quant-load-cpu",
+    "--attn",
+    "sage",
+    "--batch-size",
+    "8",
+    "--cem-iterations",
+    "6",
+    "--later-cem-iterations",
+    "4",
+    "--action-repeat",
+    "1",
+    "--proposal-distribution",
+    "gaussian",
+    "--elite-fraction",
+    "0.25",
+    "--min-elites",
+    "4",
+    "--maxnorm",
+    "0.15",
+    "--robot-init-std",
+    "0.08",
+    "--momentum-std",
+    "0.3",
+    "--view-weights",
+    "1",
+    "0",
+    "--flops",
+    "off",
+    "--no-report",
+    "--raw-video-only"
+  ],
+  "precision": "same fp16+sage,batch8 across model sizes",
+  "elite_fraction": 0.25,
+  "grid_budget": "admit only whole paired seed rows leaving60min confirmation",
+  "validation": "rank cells on matched completed grid seeds; extend winner toward taskseeds0..9 incrementally as budget allows",
+  "reuse": "selected corrected-pilot seeds1/2 may be symlinked into identical grid1b/N64 with explicit provenance",
+  "limitations": [
+    "Tuning seeds1/2 overlap grid. Grid three-seed SR has coarse33-point resolution.",
+    "Selection followed by extension is not independent held-out validation. No monotonicity assumed."
+  ]
+}

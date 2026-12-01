@@ -1,0 +1,60 @@
+{
+  "grid": {
+    "episodes": 18,
+    "failures": 11,
+    "failed_after_reaching": 2,
+    "episodes_with_guard": 4,
+    "episodes_with_workspace_clipping": 12
+  },
+  "samples": {
+    "episodes": 4,
+    "failures": 4,
+    "failed_after_reaching": 0,
+    "episodes_with_guard": 1,
+    "episodes_with_workspace_clipping": 2
+  },
+  "sample_seed1_same_goal_images": true,
+  "sample_seed1_directional_execution": [
+    {
+      "samples": 64,
+      "mean_command_base_y_m": 0.09587027442951997,
+      "mean_realized_base_y_m": 0.004626809116347275,
+      "final_world_position_m": [
+        2.5115463796818496,
+        -0.49109599506217727,
+        0.9264684564405274
+      ]
+    },
+    {
+      "samples": 256,
+      "mean_command_base_y_m": 0.11405517864558432,
+      "mean_realized_base_y_m": 0.002093624405758258,
+      "final_world_position_m": [
+        2.557143682398094,
+        -0.38064211154995975,
+        1.1488562893515648
+      ]
+    },
+    {
+      "samples": 1024,
+      "mean_command_base_y_m": 0.0996591266658571,
+      "mean_realized_base_y_m": 0.01941333177769929,
+      "final_world_position_m": [
+        2.245388936324703,
+        -0.313700130797262,
+        1.2874711920928685
+      ]
+    },
+    {
+      "samples": 2048,
+      "mean_command_base_y_m": 0.10195551357335514,
+      "mean_realized_base_y_m": 0.005999872623179482,
+      "final_world_position_m": [
+        2.4868312326004154,
+        -0.47128900372698596,
+        1.1265592889695422
+      ]
+    }
+  ],
+  "caveat": "Correlational closed-loop trajectories; same seed and action index is not the same state after differing commands. Contact inferred, not directly logged."
+}

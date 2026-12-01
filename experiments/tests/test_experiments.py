@@ -11,7 +11,7 @@ from experiments.metrics import module_metrics, summarize, trial_metrics
 
 
 def configs(*args):
-    return ladder(parser().parse_args(["run", "--output", "/tmp/test-experiment", *args]))
+    return ladder(parser().parse_args(["run", "--preset", "legacy", "--output", "/tmp/test-experiment", *args]))
 
 
 def config(*args):
@@ -25,6 +25,19 @@ def call(decision=1):
 
 
 class ExperimentsTest(unittest.TestCase):
+    def test_deferred_cameras_preserve_default_config_and_planner_command(self):
+        default = config()
+        deferred = config("--defer-camera-rendering")
+        self.assertNotIn("defer_camera_rendering", default)
+        self.assertTrue(deferred.pop("defer_camera_rendering"))
+        self.assertEqual(default, deferred)
+        server, planner = commands(default, Path("/tmp/trial"))
+        fast_server, fast_planner = commands(config("--defer-camera-rendering"), Path("/tmp/trial"))
+        self.assertEqual(planner, fast_planner)
+        self.assertIn("--defer-camera-rendering", fast_server)
+        fast_server.remove("--defer-camera-rendering")
+        self.assertEqual(server, fast_server)
+
     def test_obstacle_adjustments_and_budget(self):
         c = config()
         self.assertEqual((c["planning_steps"], c["horizon"], c["embodiment_id"]), (18, 5, 3))

@@ -1,0 +1,109 @@
+{
+  "findings": [
+    {
+      "id": "legacy_scale_collapse",
+      "classification": "distribution/refit mismatch in original implementation",
+      "source": [
+        "app/robo_jepa/mpc/mpc_utils.py:35",
+        "app/robo_jepa/mpc/mpc_utils.py:325",
+        "app/robo_jepa/mpc/mpc_utils.py:333"
+      ],
+      "mechanism": "Legacy noise variance=(1/12,1/12,1/6), yet empirical elite std becomes its next scale without variance correction. Axis-dependent collapse occurs even under uninformative ranking. Uniform polar angle also is not isotropic.",
+      "evidence": "200k draws std(.2882,.2887,.4086); with momentum.3 expected flat-rank scale shrinks(.502,.502,.586) periteration; initial.08 becomes(.00128,.00128,.00324) after6. Exact-dynamics simple-goal toy legacy0/12 successes for everyN16..2048.",
+      "applies_to_current_gaussian": false,
+      "action": "Use Gaussian or variance-correct legacy distribution; mark legacy semantic change explicitly."
+    },
+    {
+      "id": "multimodal_mean_collision",
+      "classification": "CEM single-Gaussian final-mean design limitation",
+      "source": [
+        "app/robo_jepa/mpc/mpc_utils.py:48",
+        "app/robo_jepa/mpc/mpc_utils.py:324"
+      ],
+      "mechanism": "Averaging safe left/right routes yields an unevaluated colliding path. Larger populations preserve symmetry more faithfully and can therefore worsen physical success.",
+      "evidence": "Deterministic two safe candidate routes each reachgoal, theirmean remains30cm away. Perfectdynamics obstacletoy mean6iters N64=4/12 successes, N256/1024/2048=0/12; bestN2048=12/12.",
+      "applies_to_current_gaussian": false,
+      "action": "Current best selection already addresses final averaging; multimodal distribution refits still exist internally."
+    },
+    {
+      "id": "no_incumbent_retention",
+      "classification": "best-final semantics, not best-ever guarantee",
+      "source": [
+        "app/robo_jepa/mpc/mpc_utils.py:51",
+        "app/robo_jepa/mpc/mpc_utils.py:393"
+      ],
+      "mechanism": "Best mode returns only final-iteration population winner. Earlier better sampled plans are discarded; current mean and warm-start plan are not explicitly evaluated candidates.",
+      "evidence": "Deterministic actualCEM regression returns11cm plan aftersampling1cm plan earlier. Perfectcollisiontoy Gaussian25% N2048 sixiters finalobjectiveworsethanbesteversample in9/12 seeds.",
+      "applies_to_current_gaussian": true,
+      "action": "Track best scored incumbent acrossiterations and optionally inject it intoeachpopulation; this guarantees nondecreasing predictedobjective withinoneplanningcall, not real-worldSR."
+    },
+    {
+      "id": "elite_fraction_search_pressure",
+      "classification": "controlled optimizer choice, not sorting bug",
+      "source": [
+        "app/robo_jepa/mpc/mpc_utils.py:306",
+        "experiments/runner.py:274"
+      ],
+      "mechanism": "25% elites means4/16/64/256/512 atN16/64/256/1024/2048. MoreN improves quantile estimation but not selectionpressure. Four/six refits retain broad or multimodal distribution.",
+      "evidence": "Perfectobstacletoy N2048 sixiters meanfinaldistance3.04cm at25% vs1.65cm fixed20; meanstd4.65cm vs3.01cm. Fixed20 atN16 necessarilymeansall16 and fails toselect, so cannot blindlyuse20 forsmallN.",
+      "applies_to_current_gaussian": true,
+      "action": "Separate fixed-elitecount search-pressure ablation from pure sample-count comparison; do not claim it guarantees robotimprovement."
+    },
+    {
+      "id": "rng_batch_dependence",
+      "classification": "reproducibility confound, not biased Gaussian draw",
+      "source": [
+        "app/robo_jepa/mpc/mpc_utils.py:201",
+        "app/robo_jepa/mpc/mpc_utils.py:209"
+      ],
+      "mechanism": "Loop order batch\u2192horizon draws translation thenrotation evenwhenrotationdisabled. Batchsizechangeswhichrandomnumbersformeachtrajectory. FixedbatchfirstiterationpopulationsarenestedwithN; lateriterationsarenot andrefitsdiffer.",
+      "evidence": "Assertions in sampler_rng_regression.json. SameperfectobstacleN64 seed1 gives3.27/6.60/2.38/1.45cm forB8/16/32/64.",
+      "applies_to_current_gaussian": true,
+      "action": "Freezebatch(aslatestladderdoes); forstrictnestedcomparisons use explicitseed periteration/candidate/timestep orpre-generatedpopulation. Multiplepairedseedsstillrequired."
+    },
+    {
+      "id": "std_reset_clipping_horizon",
+      "classification": "known exploration/execution design",
+      "source": [
+        "app/robo_jepa/mpc/mpc_utils.py:175",
+        "app/robo_jepa/mpc/mpc_utils.py:218",
+        "scripts/deployment/agents/world_model/policy_client.py:1143",
+        "scripts/deployment/agents/world_model/policy_client.py:1213"
+      ],
+      "mechanism": "Warmstart mean shifts byoneexecutedaction and zero-pads laststep; prev_stds ignored, std resets. MaxnormL2projection clips32% initialGaussian draws at.08std/.15max. H5 shrinks toward18stepdeadline; repeat1 maps one action toonepredictorstep; onlyfirstactionexecutedbeforefreshobservation.",
+      "evidence": "Initialclippedstd~.0694 vsnominal.08. ToyobstacleN64 best25% successes1/12 at4refits vs8/12 at6, demonstratingbudget-sensitiveconvergenceevenperfectdynamics.",
+      "applies_to_current_gaussian": true,
+      "action": "Teststdcarry/floor andincumbent/zerocandidate separately; resettingexplorationcanlosegoal, butfullstdcarrycanprematurelylockanincorrectroute."
+    },
+    {
+      "id": "zero_reward_mask",
+      "classification": "general correctness bug, unlikelycurrentfailurecause",
+      "source": [
+        "app/robo_jepa/mpc/mpc_utils.py:329"
+      ],
+      "mechanism": "Update mask infersrewardpresencefromnumericalnonzero(sumoverviews), sozerooptimalrewards orcancellingviews can suppressrefit despitevalid weightedranking.",
+      "evidence": "Deterministictwo-view(+x,-x),weights(1,0) leavesmeanzero despitepositiveexternalelites. NegativeL1currentobjective normallyavoidsviewcancellation.",
+      "applies_to_current_gaussian": "onlyzero/cancellationedgecase",
+      "action": "Use structuralrewardavailability mask (whichstepsarescored), not scorevalue."
+    },
+    {
+      "id": "score_telemetry_semantics",
+      "classification": "diagnostic interpretation limitation",
+      "source": [
+        "app/robo_jepa/mpc/mpc_utils.py:391",
+        "scripts/deployment/agents/world_model/policy_client.py:1179"
+      ],
+      "mechanism": "Returned rewards/logged mpc distance is elite-average per-view score, evenwhenexecutedplanisbestcandidate orunevaluatedmean. It is not automaticallythechosenplanpredictionerror.",
+      "action": "Record chosenplan per-step predictedfeatures/score and actualnextobservation separately for model-errorcausaldiagnosis."
+    }
+  ],
+  "toy_runs": 960,
+  "toy_scope": "Actual production CEM, CPU, perfectsynthetic dynamics; one H5 plan each; not fullclosed-looprobotSR. Twelvefixedseeds, noGPU orcriticalcodechanges.",
+  "evidence_files": [
+    "sampler_toy_results.json",
+    "sampler_controls.json",
+    "sampler_regression_results.json",
+    "sampler_rng_regression.json"
+  ],
+  "conclusion": "Legacy sampler has a real scale/refit defect; current Gaussianbest removes that and finalmean failure, yet finite refits, elite fraction, discarded incumbent and model/objective error remain. More samples cannot guarantee realSR. Perfectdynamics tests show currentGaussianbest can improve withN, so robotfailure alone doesnotprove samplermalformed."
+}

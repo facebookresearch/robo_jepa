@@ -466,6 +466,8 @@ if __name__ == "__main__":
         help="how many how many resulting mpc steps to run on the robot (defaults to all steps)",
     )
     parser.add_argument("--output_filename", type=str, default="wm_deployment")
+    parser.add_argument("--raw-video-only", action="store_true",
+                        help="skip post-episode composite visualization; keep raw camera videos and NPZ metrics")
     parser.add_argument("--cache_path", type=str, default="wm_rope/compute_cache.bin")
     parser.add_argument("--force_recache", action="store_true", default=False)
     parser.add_argument("--use_cache", action="store_true", default=False)
@@ -1490,26 +1492,28 @@ if __name__ == "__main__":
                 stats = pd.DataFrame(stats)
                 emb_dists = np.stack(emb_dists)
                 mpc_dists = np.stack(mpc_dists)
-                buffer = process(
-                    images,
-                    stats,
-                    start_frame=0,
-                    episode=ep + 1,
-                    total_eps=args.episodes,
-                    goal=args.goal_name,
-                    comment=args.model_name,
-                    emb_dists=emb_dists,
-                    mpc_dists=mpc_dists,
-                    execution_prefix=args.execution_prefix,
-                    l=0.15,
-                )
-                frames.append(buffer)
+                if not args.raw_video_only:
+                    buffer = process(
+                        images,
+                        stats,
+                        start_frame=0,
+                        episode=ep + 1,
+                        total_eps=args.episodes,
+                        goal=args.goal_name,
+                        comment=args.model_name,
+                        emb_dists=emb_dists,
+                        mpc_dists=mpc_dists,
+                        execution_prefix=args.execution_prefix,
+                        l=0.15,
+                    )
+                    frames.append(buffer)
                 # frames.append(np.concatenate([frames[-1][-1:]] * 5))
             if rank == 0:
                 # final_action = np.zeros(7)
                 # final_action[-1] = -1
                 # obs, reward, done, info = env.step(final_action)
-                frames = np.concatenate(frames)
+                if not args.raw_video_only:
+                    frames = np.concatenate(frames)
                 for img_key in img_keys:
                     raw_images[img_key] = np.stack(raw_images[img_key])
                 poses = np.stack(poses)
@@ -1539,7 +1543,8 @@ if __name__ == "__main__":
                     if episode_step_infos
                     else {},
                 )
-                mediapy.write_video(f"{save_prefix}.mp4", frames, fps=4)
+                if not args.raw_video_only:
+                    mediapy.write_video(f"{save_prefix}.mp4", frames, fps=4)
                 for img_key in img_keys:
                     mediapy.write_video(
                         f"{save_prefix}_{img_key}_raw.mp4",

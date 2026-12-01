@@ -47,6 +47,8 @@ import robots.robocasa.object_push_kitchen  # noqa: F401
 
 def main():
     parser = ArgumentParser(description="RoboCasa simulation environment server for robo_jepa")
+    parser.add_argument("--defer-camera-rendering", action="store_true",
+                        help="Render cameras only for returned planner observations")
     parser.add_argument("--host", type=str, default="0.0.0.0")
     parser.add_argument("--port", type=int, default=4754)
     parser.add_argument(
@@ -471,6 +473,11 @@ def main():
             "_OBSTACLE_REACH_DEFAULT_JITTER_STD_M."
         ),
     )
+    parser.add_argument("--obstacle-endpoint-below-top", type=float, default=None,
+                        help="task variant: sample endpoint heights this many metres below fixture top")
+    parser.add_argument("--obstacle-direction", default="random",
+                        choices=("random", "left_to_right", "right_to_left"),
+                        help="constrain start/goal sides in robot-base Y; default samples both directions")
     args = parser.parse_args()
 
     # Resolve --task_name default based on the active task mode (kept
@@ -544,6 +551,7 @@ def main():
         )
 
     env = RoboCasaEnv(
+        defer_camera_rendering=args.defer_camera_rendering,
         task_name=args.task_name,
         camera_names=args.camera_names,
         camera_width=args.camera_width,
@@ -616,6 +624,9 @@ def main():
             )
         elif args.obstacle_reach_task:
             obstacle_kwargs: dict = {}
+            obstacle_kwargs["obstacle_direction"] = args.obstacle_direction
+            if args.obstacle_endpoint_below_top is not None:
+                obstacle_kwargs["obstacle_endpoint_below_top_m"] = args.obstacle_endpoint_below_top
             if args.obstacle_classes is not None:
                 obstacle_kwargs["obstacle_classes"] = tuple(args.obstacle_classes)
             if args.obstacle_clearance_m is not None:

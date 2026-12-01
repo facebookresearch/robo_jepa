@@ -1,0 +1,66 @@
+{
+  "objective": "Measure model and sample scaling without forcing a positive curve; separate numerical fidelity, predictive accuracy, action ranking, runtime, and closed-loop success.",
+  "immediate_90min_plan": {
+    "first": "Complete authorized three-episode screen unchanged; do not mix numerical variants within its comparison.",
+    "performance_probe": "Fixed cached actual inputs,1BFP16Sage,N64,H5,B8/B32,3repeats; report synchronized whole-window wall, GPUpeak, fullfeaturemaxabs, scoremaxabs, complete ranking/top1 equality. No claimed improvement before result.",
+    "prediction_panel": "Use identical predeclared frame indices1,8,14 for every alreadyavailable seed0,1,2 trajectory; ifmissing, reportmissing ratherthan substitute favorable states. Include both stalls and progressing trajectories by fixedtime sampling, not outcome selection.",
+    "numerical_control": "FP16common baseline across100m/1b/4b; Sage versusSDPA andquant separate fidelity controls. Encoderfeatures sharedonly after encodercheckpoint/config identityverified."
+  },
+  "proposed_scaling_study": {
+    "models": [
+      "100m",
+      "1b",
+      "4b"
+    ],
+    "samples": [
+      16,
+      64,
+      256,
+      1024,
+      2048
+    ],
+    "states": "Predeclare fixedframes acrossall available taskseeds; reserve disjoint taskseeds for controlSR. Initial,midcourse,late strata chosen bytime, notpolicyoutcome.",
+    "candidate_bank": "Generate one immutable2048xH5x7 Gaussianbank withfixedseed andsavedhash. Allmodels scoreidentical actions; N usesrandom-bankprefix. Keepzero/axis/structureddiagnosticprobes inaseparatelyreportedfixedbank, soN16 isnotmostlyprobeswhileN2048 ismostlyrandom. Savefeature/proprio/context hashes; do notresample/refit acrossN withinthiscontrolledbankstudy.",
+    "optimizer_separation": "Nestedfixedbank measures candidatecoverage/ranking; separately run adaptiveCEM with samebudget and report elitecount/iterations. CEM is not nested afterfirstiteration; do notconflatebankmonotonicmaxpredictedscore with actualrobotimprovement.",
+    "groundtruth": "For finite counterfactualbranchbank, restore same simulator state and executethe samecandidate actions; compare predictedversusactualnextfeatures andgoalprogress. Cannot call predictionbank rankingcorrect/regret withoutactualbranchoutcomes. Forunexecuted2048banks reportpredictedobjective only.",
+    "metrics": [
+      "Teacher-forced full14D action prediction error versus persistence; dynamic/staticpatch scores explicitlydefined.",
+      "Intendedcommand versusrealizeddelta error gap and commandrealization fraction.",
+      "On executedbranchbank: Spearman/Kendall ranking, top1 actualregret versus bestavailablebranch, calibration of predictedgoalprogress.",
+      "Wall seconds, candidates/sec, peakGPU/hostmemory, model-load andencoder costs separately.",
+      "Heldouttaskseed SR with exactsuccessreference, Wilson/binomial interval, episodecount; no tuning/selectionepisodes concealed."
+    ],
+    "minimal_control_validation": "Three heldoutpairedtaskseeds perchosenrecipe is screening only (33-pointresolution), not evidenceof80%reliability. Extendpredeclaredseeds ratherthanstopatfavorableinterimrate.",
+    "budget": "ScoremaxNbankonce permodel/state and reuseprefixresults; loadmodelonce, cacheimmutableencoderfeatures once, serializeGPU. For90min prioritize3realcontroltrials+teacherforcedpanel+smallcounterfactualrankingbank; full3modelx2048xmany-state study canbe stagedaftertimingprobe.",
+    "efficient_branch_groundtruth": "Execute deduplicated union of plans selected by all model\u00d7N cells from the same simulator state. Report regret versus this selected union only; do not imply oracle regret over all2048 candidates."
+  },
+  "performance_opportunities": [
+    {
+      "name": "torch-native additiveproprio",
+      "evidence": "Source compute_new_pose makespose/action/ID CPUcopies andreturnGPUcopy perstep; new helper48CPUbitwiseparitycasespassed.",
+      "status": "GPUthroughput/paritynotyetmeasured"
+    },
+    {
+      "name": "deferredCUDAevents",
+      "evidence": "Recorder synchronizesbeforeandaftereachforward and resetspeakstats percall. Eventhelper keepsasync stream andflushes once.",
+      "limit": "EventGPUtime andhostelapsed have differentsemantics; usewholewindow synchronizedwall forspeedup."
+    },
+    {
+      "name": "persistentmodel/sharedencoder",
+      "evidence": "PreviousN64walloverhead~100\u2013150s beyondplanning; sequentialrunner reloadsmodel andregeneratesfeatures pertrial.",
+      "limit": "Wholetrialpersistentservice requires strictcache reset, RNG reset, environmentfreshreset andcheckpoint identity; notimplementedinproduction."
+    },
+    {
+      "name": "avoidperstepstaticmetadataGPUreads",
+      "evidence": "resolve_embodiment_name performs2GPUscalar reads;7Dtranslationpreprocess checksrotation with.item().",
+      "limit": "Prevalidatedhomogeneousspecialization possible; do notsilentlyskipvalidation forarbitraryinputs."
+    }
+  ],
+  "cost_arithmetic": {
+    "separate_banks_samples": 3408,
+    "shared_max_bank_samples": 2048,
+    "separate_over_shared": 1.6640625,
+    "candidate_batch_forwards_closed_loop_over_single_bank": 66,
+    "qualification": "Arithmetic model-call ratios, not measured end-to-end speedup and not controlSR equivalence. GPU timing probe will supply actualseconds forfixedbank."
+  }
+}

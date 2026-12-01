@@ -1,0 +1,32 @@
+{
+  "context": "exact lossless initial observation; no physical rollout; CEM6,N64,B32,E16,best,Gaussian,stage.5,FP16Sage; seed1",
+  "score_replay_max_abs": 1.4901161193847656e-08,
+  "spearman": 0.9944139194139194,
+  "top1_fp16": 3,
+  "top1_quant": 3,
+  "top16_overlap": 15,
+  "score_mae": 0.00538009125739336,
+  "centered_score_mae": 0.00031549553386867046,
+  "fp16_score_std": 0.006261992268264294,
+  "fp16_top1_top2_margin": 0.0057942867279052734,
+  "pair_order_flip_fraction": 0.022817460317460316,
+  "fp16_regret_quant_choice": 0.0,
+  "first_action_fp16": [
+    0.04455038532614708,
+    0.07497755438089371,
+    -0.0893007293343544,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "first_action_quant": [
+    0.04455038532614708,
+    0.07497755438089371,
+    -0.0893007293343544,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

@@ -1,0 +1,3208 @@
+{
+  "aggregates": {
+    "blocked": {
+      "plans": 8,
+      "steps": 50,
+      "mean_optimism": 0.06179217528551817,
+      "mean_command_error_cm": 5.226177937978481,
+      "error_over5cm": 21,
+      "timeout200": 39,
+      "nonconverged": 39,
+      "poststep_robot_contact": 40,
+      "joint_guard_steps": 0,
+      "workspace_clipped_steps": 0
+    },
+    "free": {
+      "plans": 8,
+      "steps": 50,
+      "mean_optimism": 0.008473688550293451,
+      "mean_command_error_cm": 3.2862022609179973,
+      "error_over5cm": 10,
+      "timeout200": 32,
+      "nonconverged": 32,
+      "poststep_robot_contact": 32,
+      "joint_guard_steps": 0,
+      "workspace_clipped_steps": 0
+    },
+    "near_goal": {
+      "plans": 8,
+      "steps": 50,
+      "mean_optimism": 0.017338920198380944,
+      "mean_command_error_cm": 0.5933336533731385,
+      "error_over5cm": 4,
+      "timeout200": 5,
+      "nonconverged": 5,
+      "poststep_robot_contact": 5,
+      "joint_guard_steps": 0,
+      "workspace_clipped_steps": 22
+    }
+  },
+  "plans": [
+    {
+      "plan": "plans_blocked_baseline_incumbent_seed1",
+      "anchor": "blocked",
+      "config": "baseline_incumbent",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.06316334456205369,
+      "predicted_objective_l1": 0.13169147074222565,
+      "actual_objective_l1": 0.19485481530427934,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 13.683410720776124,
+          "realized_norm_cm": 0.6650257799784215,
+          "command_error_cm": 13.490137686368838,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004364027060106373
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00035633785079842376
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005229952770239095
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005229952770239095
+            }
+          ],
+          "distance_cm": 42.35130565946942
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 11.401769730212804,
+          "realized_norm_cm": 7.30720628895183,
+          "command_error_cm": 4.816696302655669,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005048079437950001
+            }
+          ],
+          "distance_cm": 37.33360584904155
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 4.278645703247079,
+          "realized_norm_cm": 1.8262303099925676,
+          "command_error_cm": 3.363780530049713,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00042134034386381874
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.000375227916111795
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0003606297996576833
+            }
+          ],
+          "distance_cm": 36.96033295289845
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 10.408003330275731,
+          "realized_norm_cm": 1.3256264338757469,
+          "command_error_cm": 9.450055012917995,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004776779585142777
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.000398462762965766
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0007766540584198973
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.00034725242448960096
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0009628416614435398
+            }
+          ],
+          "distance_cm": 37.085343934304
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 15.000000642335381,
+          "realized_norm_cm": 14.978149365660665,
+          "command_error_cm": 0.09852745213250354,
+          "sim_steps": 51,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 38,
+          "robot_contacts": [],
+          "distance_cm": 31.438494309300236
+        }
+      ]
+    },
+    {
+      "plan": "plans_blocked_baseline_incumbent_seed101",
+      "anchor": "blocked",
+      "config": "baseline_incumbent",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.06439579725265504,
+      "predicted_objective_l1": 0.12855840474367142,
+      "actual_objective_l1": 0.19295420199632646,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 11.207556331554105,
+          "realized_norm_cm": 0.20755106490381348,
+          "command_error_cm": 11.053109939183022,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00035318436212749014
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005575428904054785
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0006530054408554938
+            }
+          ],
+          "distance_cm": 42.286826428850276
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 15.00000093211496,
+          "realized_norm_cm": 0.6518929301683476,
+          "command_error_cm": 15.014740412014424,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004255249580666016
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004196385759842866
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0006949258060486232
+            }
+          ],
+          "distance_cm": 42.266756835132945
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 7.4387506877038225,
+          "realized_norm_cm": 7.438828906366954,
+          "command_error_cm": 0.09863615227211676,
+          "sim_steps": 28,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 12,
+          "robot_contacts": [],
+          "distance_cm": 43.01918918126416
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 14.999999728085475,
+          "realized_norm_cm": 14.91754924992026,
+          "command_error_cm": 0.0959505138975204,
+          "sim_steps": 33,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 28,
+          "robot_contacts": [],
+          "distance_cm": 35.228531310317926
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 15.000000144441234,
+          "realized_norm_cm": 14.932118138682874,
+          "command_error_cm": 0.09375448851918006,
+          "sim_steps": 34,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 27,
+          "robot_contacts": [],
+          "distance_cm": 25.14264751792495
+        }
+      ]
+    },
+    {
+      "plan": "plans_blocked_baseline_seed1",
+      "anchor": "blocked",
+      "config": "baseline",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.06316334456205369,
+      "predicted_objective_l1": 0.13169147074222565,
+      "actual_objective_l1": 0.19485481530427934,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 13.683410720776124,
+          "realized_norm_cm": 0.6650257799784215,
+          "command_error_cm": 13.490137686368838,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004364027060106373
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00035633785079842376
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005229952770239095
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005229952770239095
+            }
+          ],
+          "distance_cm": 42.35130565946942
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 11.401769730212804,
+          "realized_norm_cm": 7.30720628895183,
+          "command_error_cm": 4.816696302655669,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005048079437950001
+            }
+          ],
+          "distance_cm": 37.33360584904155
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 4.278645703247079,
+          "realized_norm_cm": 1.8262303099925676,
+          "command_error_cm": 3.363780530049713,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00042134034386381874
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.000375227916111795
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0003606297996576833
+            }
+          ],
+          "distance_cm": 36.96033295289845
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 10.408003330275731,
+          "realized_norm_cm": 1.3256264338757469,
+          "command_error_cm": 9.450055012917995,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004776779585142777
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.000398462762965766
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0007766540584198973
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.00034725242448960096
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0009628416614435398
+            }
+          ],
+          "distance_cm": 37.085343934304
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 15.000000642335381,
+          "realized_norm_cm": 14.978149365660665,
+          "command_error_cm": 0.09852745213250354,
+          "sim_steps": 51,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 38,
+          "robot_contacts": [],
+          "distance_cm": 31.438494309300236
+        }
+      ]
+    },
+    {
+      "plan": "plans_blocked_baseline_seed101",
+      "anchor": "blocked",
+      "config": "baseline",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.058788995444774644,
+      "predicted_objective_l1": 0.1310504764318466,
+      "actual_objective_l1": 0.18983947187662126,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 9.349209213684311,
+          "realized_norm_cm": 0.6707380532020059,
+          "command_error_cm": 9.036317467538108,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00042281462629812055
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.000612086441854848
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0007107801504095584
+            }
+          ],
+          "distance_cm": 42.41326896155616
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 14.649135017101528,
+          "realized_norm_cm": 0.4220802797711806,
+          "command_error_cm": 14.45547459131954,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00037368431446827384
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004376881125725196
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005622768132099665
+            }
+          ],
+          "distance_cm": 42.478093295718786
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 6.077741877990481,
+          "realized_norm_cm": 0.4489933666508145,
+          "command_error_cm": 6.509524227104145,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -3.2133703195722035e-05
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.000518208497986075
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00016167754025722648
+            }
+          ],
+          "distance_cm": 42.72013597691658
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 13.436354067643677,
+          "realized_norm_cm": 10.328940760511832,
+          "command_error_cm": 3.5845965233296613,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.000382637937303147
+            }
+          ],
+          "distance_cm": 36.784911391631425
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 11.382311005136085,
+          "realized_norm_cm": 11.37535502455713,
+          "command_error_cm": 0.08161118553638484,
+          "sim_steps": 27,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 21,
+          "robot_contacts": [],
+          "distance_cm": 32.56686758768163
+        }
+      ]
+    },
+    {
+      "plan": "plans_blocked_optimizer_seed1",
+      "anchor": "blocked",
+      "config": "optimizer",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.07509951889514924,
+      "predicted_objective_l1": 0.11822993904352189,
+      "actual_objective_l1": 0.19332945793867112,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 12.755372616309845,
+          "realized_norm_cm": 0.1988313044913307,
+          "command_error_cm": 12.585573717370327,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00043807492820361894
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005410801048334262
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0007169920103579204
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0007169920103579204
+            }
+          ],
+          "distance_cm": 42.270232787912
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 10.490929653066281,
+          "realized_norm_cm": 0.1639890886786632,
+          "command_error_cm": 10.484043841127834,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00043914781608298534
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005533226357354506
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0007257388722934832
+            }
+          ],
+          "distance_cm": 42.272105337814104
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 8.30810142667181,
+          "realized_norm_cm": 6.9743322717515,
+          "command_error_cm": 1.7241979770939837,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 20,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00045108831391454544
+            }
+          ],
+          "distance_cm": 37.926088146339765
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 10.306525024816224,
+          "realized_norm_cm": 1.7619231729219067,
+          "command_error_cm": 9.559739235098185,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00044841319572441144
+            }
+          ],
+          "distance_cm": 37.57108307074579
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 6.6964889445958535,
+          "realized_norm_cm": 6.629996165089507,
+          "command_error_cm": 0.07501062370845277,
+          "sim_steps": 32,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 25,
+          "robot_contacts": [],
+          "distance_cm": 34.22946551479576
+        }
+      ]
+    },
+    {
+      "plan": "plans_blocked_optimizer_seed101",
+      "anchor": "blocked",
+      "config": "optimizer",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.07137073725461959,
+      "predicted_objective_l1": 0.1188768282532692,
+      "actual_objective_l1": 0.1902475655078888,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 15.000001014761654,
+          "realized_norm_cm": 0.9217797032159414,
+          "command_error_cm": 14.511894135191419,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00045058955761496716
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00033252354205187446
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004379806484149168
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004379806484149168
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004379806484149168
+            }
+          ],
+          "distance_cm": 42.43959130914919
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 14.999999709539184,
+          "realized_norm_cm": 1.2126768845058942,
+          "command_error_cm": 14.288402278330853,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0001511954921189986
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004784261137021896
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004898058460103257
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004898058460103257
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004898058460103257
+            }
+          ],
+          "distance_cm": 42.30639288960918
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 13.625743176489587,
+          "realized_norm_cm": 8.847363351389413,
+          "command_error_cm": 5.804295732168209,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005049701481331938
+            }
+          ],
+          "distance_cm": 37.44824638172543
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 7.410236706296063,
+          "realized_norm_cm": 1.3809053169053205,
+          "command_error_cm": 6.296599033282445,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0003349676343361393
+            }
+          ],
+          "distance_cm": 37.06418513212669
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 8.831266016241246,
+          "realized_norm_cm": 8.850734785553742,
+          "command_error_cm": 0.08051610059091949,
+          "sim_steps": 42,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 26,
+          "robot_contacts": [],
+          "distance_cm": 31.48378403290657
+        }
+      ]
+    },
+    {
+      "plan": "plans_blocked_small_steps_seed1",
+      "anchor": "blocked",
+      "config": "small_steps",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.04871827885508537,
+      "predicted_objective_l1": 0.1388222761452198,
+      "actual_objective_l1": 0.18754055500030517,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 6.161776256784847,
+          "realized_norm_cm": 0.14870981404287298,
+          "command_error_cm": 6.067801620030525,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00028997311966153357
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0006573586214541614
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0006573586214541614
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0007082546209031105
+            }
+          ],
+          "distance_cm": 42.30228909370338
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 7.500000864574158,
+          "realized_norm_cm": 0.8078891935702808,
+          "command_error_cm": 7.192443823297055,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004472702001388652
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0006820039257941943
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0007062690111440307
+            }
+          ],
+          "distance_cm": 42.46805537677164
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 2.3997689407650045,
+          "realized_norm_cm": 0.4440851048669985,
+          "command_error_cm": 2.5056881333062,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0003569334384459347
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0003569334384459347
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00033067856718920114
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005569179857686451
+            }
+          ],
+          "distance_cm": 42.417058077040394
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 3.685799361699914,
+          "realized_norm_cm": 0.6734578525312339,
+          "command_error_cm": 3.6140646568835852,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.000397697823572772
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0002585195103059889
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005987735578916129
+            }
+          ],
+          "distance_cm": 42.221420462474654
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 7.041304517757781,
+          "realized_norm_cm": 0.482385146678389,
+          "command_error_cm": 6.903995787600839,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004414754599334525
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0002986549245452139
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0007062778255421239
+            }
+          ],
+          "distance_cm": 42.07810652710282
+        },
+        {
+          "step": 6,
+          "command_norm_cm": 4.425512248036691,
+          "realized_norm_cm": 0.18706545574435873,
+          "command_error_cm": 4.547816154537385,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00022869446146042515
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.000598096097908991
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0006391440899569587
+            }
+          ],
+          "distance_cm": 42.24886298592536
+        },
+        {
+          "step": 7,
+          "command_norm_cm": 4.6666047215981745,
+          "realized_norm_cm": 4.68206217054265,
+          "command_error_cm": 0.08270166681726623,
+          "sim_steps": 29,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 11,
+          "robot_contacts": [],
+          "distance_cm": 39.501607334954244
+        },
+        {
+          "step": 8,
+          "command_norm_cm": 5.702438077474138,
+          "realized_norm_cm": 2.761327521060809,
+          "command_error_cm": 3.530357465008903,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0005060936543947307
+            }
+          ],
+          "distance_cm": 38.373831914579085
+        },
+        {
+          "step": 9,
+          "command_norm_cm": 2.0044438001060767,
+          "realized_norm_cm": 0.15843991995849885,
+          "command_error_cm": 2.030039507094115,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004768828950319814
+            }
+          ],
+          "distance_cm": 38.30687604748453
+        },
+        {
+          "step": 10,
+          "command_norm_cm": 7.500000391440633,
+          "realized_norm_cm": 7.518125496334889,
+          "command_error_cm": 0.06537378098753807,
+          "sim_steps": 39,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 21,
+          "robot_contacts": [],
+          "distance_cm": 34.96120732961441
+        }
+      ]
+    },
+    {
+      "plan": "plans_blocked_small_steps_seed101",
+      "anchor": "blocked",
+      "config": "small_steps",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.04963738545775412,
+      "predicted_objective_l1": 0.1329616464674473,
+      "actual_objective_l1": 0.1825990319252014,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 6.753666938079822,
+          "realized_norm_cm": 0.09949623357209988,
+          "command_error_cm": 6.671909263572571,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00030340949897144753
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0006685960541170592
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0007146518501148036
+            }
+          ],
+          "distance_cm": 42.32117279984124
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 2.1998110989222046,
+          "realized_norm_cm": 0.2891831043486806,
+          "command_error_cm": 2.253020283856535,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -7.15519260722996e-05
+            },
+            {
+              "geom1": "coffee_machine_main_group_g26",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0006480053699030248
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.000609418738519034
+            }
+          ],
+          "distance_cm": 42.293156347761375
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 4.7786124309375495,
+          "realized_norm_cm": 6.7485146463878944,
+          "command_error_cm": 9.13544572137455,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0002362999960974091
+            }
+          ],
+          "distance_cm": 41.54247397683595
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 5.753884677742753,
+          "realized_norm_cm": 3.4305711094556055,
+          "command_error_cm": 3.5048245461190377,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00016689738144410267
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0001855011267251629
+            }
+          ],
+          "distance_cm": 38.293516518692755
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 4.979761754802721,
+          "realized_norm_cm": 3.3062198250197996,
+          "command_error_cm": 1.6902706332261854,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 10,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0004270288150552293
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -4.3006534327774295e-05
+            },
+            {
+              "geom1": "coffee_machine_main_group_g27",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.00025379771065245176
+            }
+          ],
+          "distance_cm": 36.22364224300797
+        },
+        {
+          "step": 6,
+          "command_norm_cm": 3.9643364247991024,
+          "realized_norm_cm": 3.99495379169298,
+          "command_error_cm": 0.099827202579236,
+          "sim_steps": 79,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 6,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -4.169126852009888e-06
+            }
+          ],
+          "distance_cm": 35.01958811366884
+        },
+        {
+          "step": 7,
+          "command_norm_cm": 4.910923076309113,
+          "realized_norm_cm": 4.803280177211203,
+          "command_error_cm": 0.14132614411484853,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 7,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -6.624266100075036e-05
+            }
+          ],
+          "distance_cm": 31.396109600399775
+        },
+        {
+          "step": 8,
+          "command_norm_cm": 7.500000499376195,
+          "realized_norm_cm": 6.6618914927515425,
+          "command_error_cm": 1.5049684178292233,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 19,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0001412453615460279
+            },
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.000374119924098748
+            }
+          ],
+          "distance_cm": 24.749241116202754
+        },
+        {
+          "step": 9,
+          "command_norm_cm": 2.0940502238667724,
+          "realized_norm_cm": 1.4742729826400915,
+          "command_error_cm": 0.7341371797592913,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 2,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.00018935816306120398
+            }
+          ],
+          "distance_cm": 25.180449155271354
+        },
+        {
+          "step": 10,
+          "command_norm_cm": 3.7943899737489004,
+          "realized_norm_cm": 3.4909901523518667,
+          "command_error_cm": 1.160502768003026,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 19,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0005614262449011935
+            }
+          ],
+          "distance_cm": 22.063821168945587
+        }
+      ]
+    },
+    {
+      "plan": "plans_free_baseline_incumbent_seed1",
+      "anchor": "free",
+      "config": "baseline_incumbent",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": -0.027370455116033546,
+      "predicted_objective_l1": 0.1348492607474327,
+      "actual_objective_l1": 0.10747880563139915,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 11.972112707801355,
+          "realized_norm_cm": 11.904187628185085,
+          "command_error_cm": 0.266959890363593,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 33,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.00011344928876610981
+            }
+          ],
+          "distance_cm": 30.94987777196697
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 15.000000868659125,
+          "realized_norm_cm": 14.94678126023192,
+          "command_error_cm": 0.05361812019549234,
+          "sim_steps": 34,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 27,
+          "robot_contacts": [],
+          "distance_cm": 19.52341669525055
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 14.999999837299228,
+          "realized_norm_cm": 12.31229737438685,
+          "command_error_cm": 3.3851131814682254,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_right_door_g1",
+              "geom2": "robot0_link7_collision",
+              "distance_m": -0.0025392232259828463
+            }
+          ],
+          "distance_cm": 11.21295621700607
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 6.395977648052736,
+          "realized_norm_cm": 6.343266908652782,
+          "command_error_cm": 0.06805700942165503,
+          "sim_steps": 17,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 10,
+          "robot_contacts": [],
+          "distance_cm": 6.362036896308155
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 7.922012890269869,
+          "realized_norm_cm": 7.860430632326654,
+          "command_error_cm": 0.09878610712721651,
+          "sim_steps": 26,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 20,
+          "robot_contacts": [],
+          "distance_cm": 3.7912388536288533
+        }
+      ]
+    },
+    {
+      "plan": "plans_free_baseline_incumbent_seed101",
+      "anchor": "free",
+      "config": "baseline_incumbent",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.044476990401744826,
+      "predicted_objective_l1": 0.14070356488227845,
+      "actual_objective_l1": 0.18518055528402327,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 14.999999222422252,
+          "realized_norm_cm": 3.3782983096758152,
+          "command_error_cm": 11.728256230172876,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -1.0094167382396228e-07
+            },
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -2.9693182439383657e-05
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0006213443337298117
+            }
+          ],
+          "distance_cm": 37.34125713596956
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 15.000000732291058,
+          "realized_norm_cm": 1.5837937748769408,
+          "command_error_cm": 14.508477866694852,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.0021567547836382904
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.000675678279320292
+            }
+          ],
+          "distance_cm": 37.25289801278351
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 7.224858749571833,
+          "realized_norm_cm": 4.417860067161614,
+          "command_error_cm": 3.027718673597082,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.0010203351774453774
+            },
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.0013982101029268454
+            },
+            {
+              "geom1": "cab_main_main_group_left_door_g1",
+              "geom2": "robot0_link7_collision",
+              "distance_m": -0.005043963992186196
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.000316922891509958
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0003325521243599337
+            }
+          ],
+          "distance_cm": 39.320442856723766
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 8.977092486053758,
+          "realized_norm_cm": 5.285656107603502,
+          "command_error_cm": 5.340981294057546,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.003985497913519567
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0007566413343735736
+            }
+          ],
+          "distance_cm": 36.75051253683764
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 14.752787732569358,
+          "realized_norm_cm": 14.419813971035808,
+          "command_error_cm": 0.512544437091023,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 57,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g5",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.00011520950936350083
+            }
+          ],
+          "distance_cm": 29.195076631575322
+        }
+      ]
+    },
+    {
+      "plan": "plans_free_baseline_seed1",
+      "anchor": "free",
+      "config": "baseline",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.02799106538295748,
+      "predicted_objective_l1": 0.14134017676115035,
+      "actual_objective_l1": 0.16933124214410783,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 9.616812611358977,
+          "realized_norm_cm": 5.569852475421292,
+          "command_error_cm": 4.494400794439533,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.008402325246904803
+            },
+            {
+              "geom1": "cab_main_main_group_left_door_g1",
+              "geom2": "robot0_link7_collision",
+              "distance_m": -0.002299280137141686
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00031175501437476043
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0005645785251288189
+            }
+          ],
+          "distance_cm": 37.66611831106554
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 12.237830508147693,
+          "realized_norm_cm": 1.82570137568358,
+          "command_error_cm": 12.005359241609382,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.00507573236629747
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -2.7149754908513522e-05
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0007620892170278228
+            }
+          ],
+          "distance_cm": 37.469771449516124
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 10.116910461369992,
+          "realized_norm_cm": 1.1305911065869516,
+          "command_error_cm": 10.033862596994949,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.001912996554352437
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0007267548369924046
+            }
+          ],
+          "distance_cm": 37.41442687244947
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 12.286203013113333,
+          "realized_norm_cm": 12.29869684478507,
+          "command_error_cm": 0.09491405522255454,
+          "sim_steps": 45,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 28,
+          "robot_contacts": [],
+          "distance_cm": 34.997931324422986
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 14.008934639558998,
+          "realized_norm_cm": 13.435228298000638,
+          "command_error_cm": 2.4999286355692787,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0002627595600381838
+            },
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0003004790320715323
+            }
+          ],
+          "distance_cm": 22.909733400554757
+        }
+      ]
+    },
+    {
+      "plan": "plans_free_baseline_seed101",
+      "anchor": "free",
+      "config": "baseline",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": -0.003548695147037484,
+      "predicted_objective_l1": 0.1474532887339592,
+      "actual_objective_l1": 0.1439045935869217,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 15.00000084578602,
+          "realized_norm_cm": 3.1759500922220028,
+          "command_error_cm": 12.27885516318213,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00012114848028425488
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0004792097171776033
+            }
+          ],
+          "distance_cm": 37.677026601883
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 9.07547498754352,
+          "realized_norm_cm": 9.036699329994434,
+          "command_error_cm": 0.09122224245921277,
+          "sim_steps": 43,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 37,
+          "robot_contacts": [],
+          "distance_cm": 32.48712323385266
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 13.222659209169352,
+          "realized_norm_cm": 13.285431034598139,
+          "command_error_cm": 0.07792132864955123,
+          "sim_steps": 110,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 91,
+          "robot_contacts": [],
+          "distance_cm": 28.45200084060172
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 8.182141675915581,
+          "realized_norm_cm": 8.13702615191608,
+          "command_error_cm": 0.04538460392988434,
+          "sim_steps": 20,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 13,
+          "robot_contacts": [],
+          "distance_cm": 21.09529222795873
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 10.567746738412167,
+          "realized_norm_cm": 10.505944665564881,
+          "command_error_cm": 0.09193104572797299,
+          "sim_steps": 24,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 18,
+          "robot_contacts": [],
+          "distance_cm": 16.516969701929764
+        }
+      ]
+    },
+    {
+      "plan": "plans_free_optimizer_seed1",
+      "anchor": "free",
+      "config": "optimizer",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.029286795854568504,
+      "predicted_objective_l1": 0.1282649368047714,
+      "actual_objective_l1": 0.15755173265933992,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 14.999999955216484,
+          "realized_norm_cm": 3.20065741542582,
+          "command_error_cm": 12.992120423460268,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00012454453734366816
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0004766939461560216
+            }
+          ],
+          "distance_cm": 37.695611965699534
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 12.602777641846718,
+          "realized_norm_cm": 2.059753429018922,
+          "command_error_cm": 11.068593395761669,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.004292003602248535
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0006178750667465361
+            }
+          ],
+          "distance_cm": 37.04500487826578
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 10.142533786053937,
+          "realized_norm_cm": 10.154445263560394,
+          "command_error_cm": 0.08375836067384455,
+          "sim_steps": 41,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 25,
+          "robot_contacts": [],
+          "distance_cm": 30.338257524724554
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 6.399344386534452,
+          "realized_norm_cm": 6.331853144360563,
+          "command_error_cm": 0.08070395119618501,
+          "sim_steps": 16,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 10,
+          "robot_contacts": [],
+          "distance_cm": 26.26353356779041
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 11.408811903952676,
+          "realized_norm_cm": 11.372952475366946,
+          "command_error_cm": 0.08538959174995053,
+          "sim_steps": 27,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 20,
+          "robot_contacts": [],
+          "distance_cm": 15.703447615936428
+        }
+      ]
+    },
+    {
+      "plan": "plans_free_optimizer_seed101",
+      "anchor": "free",
+      "config": "optimizer",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.003754529356956471,
+      "predicted_objective_l1": 0.12912094295024873,
+      "actual_objective_l1": 0.1328754723072052,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 15.000001236957164,
+          "realized_norm_cm": 3.3419276742447406,
+          "command_error_cm": 12.481348656628674,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.0009990685129503676
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00014871471327218775
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0004679222338196631
+            }
+          ],
+          "distance_cm": 37.71146732838287
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 13.170811480551862,
+          "realized_norm_cm": 12.98609127934744,
+          "command_error_cm": 0.7192848243327724,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 78,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.00027866092416795046
+            }
+          ],
+          "distance_cm": 27.10166311840313
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 10.596398051493843,
+          "realized_norm_cm": 10.551048922985522,
+          "command_error_cm": 0.09023156671713761,
+          "sim_steps": 25,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 19,
+          "robot_contacts": [],
+          "distance_cm": 21.333766354631603
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 13.21811498480811,
+          "realized_norm_cm": 9.489189276981296,
+          "command_error_cm": 4.497293602584991,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.00045826368035495275
+            }
+          ],
+          "distance_cm": 11.906195622829946
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 6.3927920941775085,
+          "realized_norm_cm": 6.393464886162459,
+          "command_error_cm": 0.07539219754925086,
+          "sim_steps": 17,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 11,
+          "robot_contacts": [],
+          "distance_cm": 13.247157756893833
+        }
+      ]
+    },
+    {
+      "plan": "plans_free_small_steps_seed1",
+      "anchor": "free",
+      "config": "small_steps",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": -0.021410248428583134,
+      "predicted_objective_l1": 0.15266970321536064,
+      "actual_objective_l1": 0.1312594547867775,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 6.036595678015263,
+          "realized_norm_cm": 4.478391938621875,
+          "command_error_cm": 2.0648610421487255,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -4.317916534287203e-05
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0007619190835401392
+            }
+          ],
+          "distance_cm": 37.098797860383655
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 6.392342920896381,
+          "realized_norm_cm": 5.950202308686588,
+          "command_error_cm": 1.473916907623012,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 62,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0005716764918231368
+            }
+          ],
+          "distance_cm": 32.10938067143957
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 7.095093798483923,
+          "realized_norm_cm": 7.053295981135471,
+          "command_error_cm": 0.045889671111612594,
+          "sim_steps": 20,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 13,
+          "robot_contacts": [],
+          "distance_cm": 27.329095729037935
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 2.786605362337135,
+          "realized_norm_cm": 2.656421991025791,
+          "command_error_cm": 0.22114328223992377,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 3,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -6.026105605849708e-05
+            }
+          ],
+          "distance_cm": 25.039100503975636
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 3.8105290238153713,
+          "realized_norm_cm": 3.7608270582783607,
+          "command_error_cm": 0.09255272541336429,
+          "sim_steps": 12,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 5,
+          "robot_contacts": [],
+          "distance_cm": 22.48003729614573
+        },
+        {
+          "step": 6,
+          "command_norm_cm": 6.366027984732373,
+          "realized_norm_cm": 3.5487115037779753,
+          "command_error_cm": 3.106296698764036,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_right_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.0005207157370673649
+            },
+            {
+              "geom1": "cab_main_main_group_right_door_g1",
+              "geom2": "robot0_link7_collision",
+              "distance_m": -0.0010624734487122167
+            },
+            {
+              "geom1": "coffee_machine_main_group_g32",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.000518050746735943
+            }
+          ],
+          "distance_cm": 20.803895722038902
+        },
+        {
+          "step": 7,
+          "command_norm_cm": 7.500000535041745,
+          "realized_norm_cm": 3.6957331209263837,
+          "command_error_cm": 4.411995068289399,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g9",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.00043950854035403167
+            },
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.0005310687929516907
+            }
+          ],
+          "distance_cm": 17.86177111665957
+        },
+        {
+          "step": 8,
+          "command_norm_cm": 7.500000256916775,
+          "realized_norm_cm": 6.284150886514414,
+          "command_error_cm": 1.5127954532785073,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 179,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_right_door_g1",
+              "geom2": "robot0_link7_collision",
+              "distance_m": -0.0019109886256639982
+            }
+          ],
+          "distance_cm": 13.360453369878558
+        },
+        {
+          "step": 9,
+          "command_norm_cm": 5.660066244489678,
+          "realized_norm_cm": 5.598816762858304,
+          "command_error_cm": 0.07008957363533501,
+          "sim_steps": 16,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 8,
+          "robot_contacts": [],
+          "distance_cm": 15.01595698397728
+        },
+        {
+          "step": 10,
+          "command_norm_cm": 2.3000773210988443,
+          "realized_norm_cm": 2.245440641771829,
+          "command_error_cm": 0.06619787451199824,
+          "sim_steps": 9,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 2,
+          "robot_contacts": [],
+          "distance_cm": 12.977511848410387
+        }
+      ]
+    },
+    {
+      "plan": "plans_free_small_steps_seed101",
+      "anchor": "free",
+      "config": "small_steps",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.014609526097774495,
+      "predicted_objective_l1": 0.14843040332198143,
+      "actual_objective_l1": 0.16303992941975592,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 7.499999843304235,
+          "realized_norm_cm": 3.4024577830493237,
+          "command_error_cm": 4.654947622758179,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -1.7647341523017585e-05
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0006739657191449053
+            }
+          ],
+          "distance_cm": 37.32091926762253
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 3.8453202810755496,
+          "realized_norm_cm": 0.5986006521116723,
+          "command_error_cm": 3.8079241211726873,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0006461600092143564
+            }
+          ],
+          "distance_cm": 37.28547390792201
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 2.213888444040836,
+          "realized_norm_cm": 1.8582821173882853,
+          "command_error_cm": 1.4717159578156487,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 5,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.003203803157568113
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0005888252062449694
+            }
+          ],
+          "distance_cm": 37.01917129942537
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 7.50000039573218,
+          "realized_norm_cm": 0.5949989631408793,
+          "command_error_cm": 7.550778540407051,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.005083742151827722
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0006249207942388963
+            }
+          ],
+          "distance_cm": 36.94711008871671
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 4.14025378068479,
+          "realized_norm_cm": 1.2767045493547386,
+          "command_error_cm": 4.164923663605995,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.004479946991768526
+            },
+            {
+              "geom1": "coffee_machine_main_group_g8",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0007264150794819934
+            }
+          ],
+          "distance_cm": 36.563842954347294
+        },
+        {
+          "step": 6,
+          "command_norm_cm": 3.374815275895795,
+          "realized_norm_cm": 3.1165441587718004,
+          "command_error_cm": 0.776489706177445,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 8,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.0019798226786033875
+            }
+          ],
+          "distance_cm": 37.36177887322645
+        },
+        {
+          "step": 7,
+          "command_norm_cm": 3.6282772301308426,
+          "realized_norm_cm": 3.533715186376316,
+          "command_error_cm": 0.09547557383820227,
+          "sim_steps": 11,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 5,
+          "robot_contacts": [],
+          "distance_cm": 35.4669869531878
+        },
+        {
+          "step": 8,
+          "command_norm_cm": 5.075858448021778,
+          "realized_norm_cm": 4.732304608909605,
+          "command_error_cm": 0.8952476332429848,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 9,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.0009909611993232526
+            },
+            {
+              "geom1": "cab_main_main_group_left_door_handle_g1",
+              "geom2": "robot0_link7_collision",
+              "distance_m": -0.0020922684758574754
+            }
+          ],
+          "distance_cm": 31.723350882247537
+        },
+        {
+          "step": 9,
+          "command_norm_cm": 7.500000168007309,
+          "realized_norm_cm": 6.952004527146481,
+          "command_error_cm": 1.101322055551217,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 124,
+          "robot_contacts": [
+            {
+              "geom1": "cab_main_main_group_right_door_handle_g1",
+              "geom2": "robot0_link6_collision",
+              "distance_m": -0.004099938551058546
+            },
+            {
+              "geom1": "cab_main_main_group_right_door_handle_g1",
+              "geom2": "robot0_link7_collision",
+              "distance_m": -0.0002758331502807909
+            }
+          ],
+          "distance_cm": 24.88881027884015
+        },
+        {
+          "step": 10,
+          "command_norm_cm": 7.500001131337839,
+          "realized_norm_cm": 4.192620744844879,
+          "command_error_cm": 3.8471407856857804,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g31",
+              "geom2": "gripper0_right_finger1_collision",
+              "distance_m": -0.0002483122469731925
+            },
+            {
+              "geom1": "coffee_machine_main_group_g10",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -9.241606537483775e-06
+            },
+            {
+              "geom1": "coffee_machine_main_group_g31",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.00030647928676004926
+            }
+          ],
+          "distance_cm": 21.073137860707945
+        }
+      ]
+    },
+    {
+      "plan": "plans_near_goal_baseline_incumbent_seed1",
+      "anchor": "near_goal",
+      "config": "baseline_incumbent",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.017998695373535156,
+      "predicted_objective_l1": 0.07170263677835464,
+      "actual_objective_l1": 0.0897013321518898,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 12.637941179844173,
+          "realized_norm_cm": 12.606631426304205,
+          "command_error_cm": 0.03989264107223217,
+          "sim_steps": 29,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 22,
+          "robot_contacts": [],
+          "distance_cm": 14.206684000286836
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 4.264777187417841,
+          "realized_norm_cm": 4.225220129110269,
+          "command_error_cm": 0.05122403268180305,
+          "sim_steps": 12,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 6,
+          "robot_contacts": [],
+          "distance_cm": 11.065370090888315
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 15.000000719133357,
+          "realized_norm_cm": 11.231161584133691,
+          "command_error_cm": 5.750674989146249,
+          "sim_steps": 37,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 22,
+          "position_norm_clipped_steps": 20,
+          "robot_contacts": [],
+          "distance_cm": 19.060503161676284
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 15.000001003279802,
+          "realized_norm_cm": 14.91531581037489,
+          "command_error_cm": 0.0904265638552047,
+          "sim_steps": 33,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 27,
+          "robot_contacts": [],
+          "distance_cm": 4.156031871343277
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 5.909876329877481,
+          "realized_norm_cm": 5.899505963055747,
+          "command_error_cm": 0.09564939284178292,
+          "sim_steps": 25,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 9,
+          "robot_contacts": [],
+          "distance_cm": 3.8842977954008644
+        }
+      ]
+    },
+    {
+      "plan": "plans_near_goal_baseline_incumbent_seed101",
+      "anchor": "near_goal",
+      "config": "baseline_incumbent",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.013818203657865513,
+      "predicted_objective_l1": 0.07586379945278168,
+      "actual_objective_l1": 0.0896820031106472,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 2.683782421141487,
+          "realized_norm_cm": 2.6018791243465444,
+          "command_error_cm": 0.08666770809042143,
+          "sim_steps": 10,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 3,
+          "robot_contacts": [],
+          "distance_cm": 3.54562753550072
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 5.958389101770919,
+          "realized_norm_cm": 5.98081473158059,
+          "command_error_cm": 0.09106584318414059,
+          "sim_steps": 17,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 8,
+          "robot_contacts": [],
+          "distance_cm": 7.536253478656739
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 9.190185446381559,
+          "realized_norm_cm": 9.23529066645788,
+          "command_error_cm": 0.07304554674435208,
+          "sim_steps": 37,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 17,
+          "robot_contacts": [],
+          "distance_cm": 12.020922417989237
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 10.379585220152498,
+          "realized_norm_cm": 10.439050443491187,
+          "command_error_cm": 0.06694171484004034,
+          "sim_steps": 37,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 19,
+          "robot_contacts": [],
+          "distance_cm": 10.953550259576526
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 6.132072964769725,
+          "realized_norm_cm": 6.1341164858971595,
+          "command_error_cm": 0.05659069549761746,
+          "sim_steps": 16,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 10,
+          "robot_contacts": [],
+          "distance_cm": 9.81512259344304
+        }
+      ]
+    },
+    {
+      "plan": "plans_near_goal_baseline_seed1",
+      "anchor": "near_goal",
+      "config": "baseline",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.024486967548727992,
+      "predicted_objective_l1": 0.08005506619811058,
+      "actual_objective_l1": 0.10454203374683857,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 6.949235602132103,
+          "realized_norm_cm": 2.8610528957122083,
+          "command_error_cm": 5.5176930955462185,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00011033882537888346
+            }
+          ],
+          "distance_cm": 1.7386234618373761
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 7.8224022276116285,
+          "realized_norm_cm": 7.849272201849779,
+          "command_error_cm": 0.08188976720910607,
+          "sim_steps": 47,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 42,
+          "robot_contacts": [],
+          "distance_cm": 8.723288926348227
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 11.04398761662362,
+          "realized_norm_cm": 10.976643891743338,
+          "command_error_cm": 0.068064206638363,
+          "sim_steps": 32,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 26,
+          "robot_contacts": [],
+          "distance_cm": 2.79654944249098
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 6.9881362763640835,
+          "realized_norm_cm": 6.970562489157397,
+          "command_error_cm": 0.04407243554967319,
+          "sim_steps": 17,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 11,
+          "robot_contacts": [],
+          "distance_cm": 9.270084226165604
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 6.175563392698584,
+          "realized_norm_cm": 6.130635946606535,
+          "command_error_cm": 0.09777834197054545,
+          "sim_steps": 16,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 10,
+          "robot_contacts": [],
+          "distance_cm": 9.849189476045138
+        }
+      ]
+    },
+    {
+      "plan": "plans_near_goal_baseline_seed101",
+      "anchor": "near_goal",
+      "config": "baseline",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.014271675795316699,
+      "predicted_objective_l1": 0.07996495515108108,
+      "actual_objective_l1": 0.09423663094639778,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 4.231527795223186,
+          "realized_norm_cm": 4.198573115673696,
+          "command_error_cm": 0.03912754998774262,
+          "sim_steps": 13,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 7,
+          "robot_contacts": [],
+          "distance_cm": 3.333756165924917
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 10.314366495381064,
+          "realized_norm_cm": 10.365444033671501,
+          "command_error_cm": 0.08426632657880752,
+          "sim_steps": 37,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 20,
+          "robot_contacts": [],
+          "distance_cm": 7.6003329676250075
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 5.480516017463522,
+          "realized_norm_cm": 5.392067508755582,
+          "command_error_cm": 0.09058679723330124,
+          "sim_steps": 14,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 8,
+          "robot_contacts": [],
+          "distance_cm": 4.787270752757884
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 1.29133796324287,
+          "realized_norm_cm": 1.228914323400066,
+          "command_error_cm": 0.09189198463437273,
+          "sim_steps": 10,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 0,
+          "robot_contacts": [],
+          "distance_cm": 4.347719602784485
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 6.336373938860039,
+          "realized_norm_cm": 6.2778442088652175,
+          "command_error_cm": 0.061607067152951965,
+          "sim_steps": 16,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 10,
+          "robot_contacts": [],
+          "distance_cm": 8.981452903198798
+        }
+      ]
+    },
+    {
+      "plan": "plans_near_goal_optimizer_seed1",
+      "anchor": "near_goal",
+      "config": "optimizer",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": 0.024840671941638,
+      "predicted_objective_l1": 0.06620993353426456,
+      "actual_objective_l1": 0.09105060547590256,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 4.788732947202138,
+          "realized_norm_cm": 4.71429621067929,
+          "command_error_cm": 0.0861267528111699,
+          "sim_steps": 13,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 7,
+          "robot_contacts": [],
+          "distance_cm": 6.199784527195087
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 11.09516226328575,
+          "realized_norm_cm": 5.5998945645050435,
+          "command_error_cm": 5.981995941517887,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g3",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00028003368380439284
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.0003342975140414312
+            }
+          ],
+          "distance_cm": 7.091786433794196
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 7.420496117633101,
+          "realized_norm_cm": 7.437221836323629,
+          "command_error_cm": 0.08513038611687374,
+          "sim_steps": 19,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 13,
+          "robot_contacts": [],
+          "distance_cm": 10.299183919849488
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 6.972064340670982,
+          "realized_norm_cm": 6.958560561976459,
+          "command_error_cm": 0.09491233881586207,
+          "sim_steps": 30,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 11,
+          "robot_contacts": [],
+          "distance_cm": 4.341025050203623
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 5.70652770803212,
+          "realized_norm_cm": 5.637507000270006,
+          "command_error_cm": 0.07849443428031552,
+          "sim_steps": 15,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 8,
+          "robot_contacts": [],
+          "distance_cm": 8.802754959540842
+        }
+      ]
+    },
+    {
+      "plan": "plans_near_goal_optimizer_seed101",
+      "anchor": "near_goal",
+      "config": "optimizer",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.027892263978719703,
+      "predicted_objective_l1": 0.06494217962026597,
+      "actual_objective_l1": 0.09283444359898567,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 1.6052957319915542,
+          "realized_norm_cm": 1.53718375005919,
+          "command_error_cm": 0.06981801609222457,
+          "sim_steps": 9,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 0,
+          "robot_contacts": [],
+          "distance_cm": 2.172886845358654
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 3.0769867874349948,
+          "realized_norm_cm": 3.055377614717076,
+          "command_error_cm": 0.034950965458576476,
+          "sim_steps": 11,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 4,
+          "robot_contacts": [],
+          "distance_cm": 3.654065038496722
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 2.0745425813152267,
+          "realized_norm_cm": 1.6026500238311578,
+          "command_error_cm": 0.6717855490030691,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 1,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -4.976671754564874e-05
+            }
+          ],
+          "distance_cm": 2.0597207061891405
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 9.720833174545696,
+          "realized_norm_cm": 4.431087919612289,
+          "command_error_cm": 7.5948949368073695,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 200,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -0.00011590681001369193
+            },
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_finger2_collision",
+              "distance_m": -0.000163294941284809
+            }
+          ],
+          "distance_cm": 2.651578296492176
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 9.001463125575443,
+          "realized_norm_cm": 8.915986155603152,
+          "command_error_cm": 0.09437791871362004,
+          "sim_steps": 22,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 17,
+          "robot_contacts": [],
+          "distance_cm": 7.896023551384684
+        }
+      ]
+    },
+    {
+      "plan": "plans_near_goal_small_steps_seed1",
+      "anchor": "near_goal",
+      "config": "small_steps",
+      "planner_seed": 1,
+      "optimism_actual_minus_predicted": -0.0011111808940768297,
+      "predicted_objective_l1": 0.07042306046932936,
+      "actual_objective_l1": 0.06931187957525253,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 2.7375306155032866,
+          "realized_norm_cm": 2.677062530862374,
+          "command_error_cm": 0.064592323556697,
+          "sim_steps": 12,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 5,
+          "robot_contacts": [],
+          "distance_cm": 3.208942549780576
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 5.238675726148201,
+          "realized_norm_cm": 5.187131426541123,
+          "command_error_cm": 0.06575950526734023,
+          "sim_steps": 31,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 24,
+          "robot_contacts": [],
+          "distance_cm": 2.93747523569411
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 5.925546906470645,
+          "realized_norm_cm": 5.85587852461729,
+          "command_error_cm": 0.08962426499025522,
+          "sim_steps": 15,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 9,
+          "robot_contacts": [],
+          "distance_cm": 4.291830685667548
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 5.6768663867633915,
+          "realized_norm_cm": 5.621600612115127,
+          "command_error_cm": 0.069803471014228,
+          "sim_steps": 15,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 8,
+          "robot_contacts": [],
+          "distance_cm": 8.303229131226827
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 4.743284935328935,
+          "realized_norm_cm": 4.6502776291631465,
+          "command_error_cm": 0.09648676073946112,
+          "sim_steps": 13,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 6,
+          "robot_contacts": [],
+          "distance_cm": 9.201566240007466
+        },
+        {
+          "step": 6,
+          "command_norm_cm": 4.211688576162953,
+          "realized_norm_cm": 4.178957592010148,
+          "command_error_cm": 0.07932064438428597,
+          "sim_steps": 15,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 6,
+          "robot_contacts": [],
+          "distance_cm": 8.170436102846718
+        },
+        {
+          "step": 7,
+          "command_norm_cm": 5.365741005522199,
+          "realized_norm_cm": 5.371790387577579,
+          "command_error_cm": 0.08379091841276357,
+          "sim_steps": 29,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 8,
+          "robot_contacts": [],
+          "distance_cm": 7.471252136113554
+        },
+        {
+          "step": 8,
+          "command_norm_cm": 1.771717198095728,
+          "realized_norm_cm": 1.7595057951399353,
+          "command_error_cm": 0.013779129439882895,
+          "sim_steps": 10,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 0,
+          "robot_contacts": [],
+          "distance_cm": 6.272194109778957
+        },
+        {
+          "step": 9,
+          "command_norm_cm": 3.789491354027307,
+          "realized_norm_cm": 3.806432555648853,
+          "command_error_cm": 0.07699803140769983,
+          "sim_steps": 14,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 4,
+          "robot_contacts": [],
+          "distance_cm": 7.906058964361167
+        },
+        {
+          "step": 10,
+          "command_norm_cm": 3.443710725513626,
+          "realized_norm_cm": 3.4295659289258955,
+          "command_error_cm": 0.02739397936943865,
+          "sim_steps": 12,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 5,
+          "robot_contacts": [],
+          "distance_cm": 5.157328595810491
+        }
+      ]
+    },
+    {
+      "plan": "plans_near_goal_small_steps_seed101",
+      "anchor": "near_goal",
+      "config": "small_steps",
+      "planner_seed": 101,
+      "optimism_actual_minus_predicted": 0.016514064185321337,
+      "predicted_objective_l1": 0.0741752952337265,
+      "actual_objective_l1": 0.09068935941904784,
+      "steps": [
+        {
+          "step": 1,
+          "command_norm_cm": 2.38996806086054,
+          "realized_norm_cm": 2.308732410346191,
+          "command_error_cm": 0.0907916062241733,
+          "sim_steps": 10,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 2,
+          "robot_contacts": [],
+          "distance_cm": 2.3894978173747394
+        },
+        {
+          "step": 2,
+          "command_norm_cm": 3.9781504282821447,
+          "realized_norm_cm": 3.9753908967744813,
+          "command_error_cm": 0.0989660851438193,
+          "sim_steps": 22,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 5,
+          "robot_contacts": [],
+          "distance_cm": 5.0221155273733356
+        },
+        {
+          "step": 3,
+          "command_norm_cm": 7.500000322938007,
+          "realized_norm_cm": 7.400817734697114,
+          "command_error_cm": 0.09967656810573869,
+          "sim_steps": 19,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 13,
+          "robot_contacts": [],
+          "distance_cm": 9.408265381733958
+        },
+        {
+          "step": 4,
+          "command_norm_cm": 7.494022468897993,
+          "realized_norm_cm": 7.514692990554109,
+          "command_error_cm": 0.0693791338169247,
+          "sim_steps": 21,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 17,
+          "robot_contacts": [],
+          "distance_cm": 6.342532085447523
+        },
+        {
+          "step": 5,
+          "command_norm_cm": 6.473661584357868,
+          "realized_norm_cm": 6.51813565880973,
+          "command_error_cm": 0.05713746457148981,
+          "sim_steps": 36,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 15,
+          "robot_contacts": [],
+          "distance_cm": 7.827021661192654
+        },
+        {
+          "step": 6,
+          "command_norm_cm": 5.954325291370439,
+          "realized_norm_cm": 5.896037425018949,
+          "command_error_cm": 0.0926570192453584,
+          "sim_steps": 15,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 9,
+          "robot_contacts": [],
+          "distance_cm": 7.3629013663540075
+        },
+        {
+          "step": 7,
+          "command_norm_cm": 4.364566970412549,
+          "realized_norm_cm": 4.29891058247255,
+          "command_error_cm": 0.06833097153582662,
+          "sim_steps": 12,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 7,
+          "robot_contacts": [],
+          "distance_cm": 4.193159347480342
+        },
+        {
+          "step": 8,
+          "command_norm_cm": 3.5109172461736553,
+          "realized_norm_cm": 3.527808539347361,
+          "command_error_cm": 0.09465407823939384,
+          "sim_steps": 19,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 4,
+          "robot_contacts": [],
+          "distance_cm": 2.7918545566334423
+        },
+        {
+          "step": 9,
+          "command_norm_cm": 2.4681489804035244,
+          "realized_norm_cm": 2.3798761674614495,
+          "command_error_cm": 0.09183533922525629,
+          "sim_steps": 10,
+          "converged": true,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 2,
+          "robot_contacts": [],
+          "distance_cm": 4.538528489151496
+        },
+        {
+          "step": 10,
+          "command_norm_cm": 2.7066457966741395,
+          "realized_norm_cm": 2.0416676566096217,
+          "command_error_cm": 0.8640614338949958,
+          "sim_steps": 200,
+          "converged": false,
+          "joint_guard_steps": 0,
+          "workspace_clipped_steps": 0,
+          "position_norm_clipped_steps": 3,
+          "robot_contacts": [
+            {
+              "geom1": "coffee_machine_main_group_g11",
+              "geom2": "gripper0_right_hand_collision",
+              "distance_m": -8.743351148615303e-05
+            }
+          ],
+          "distance_cm": 3.565016659691047
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Aggregate includes duplicate baseline/incumbent plan when identical; descriptive only.",
+    "Contacts sampled after each action; absence does not exclude contact during execution.",
+    "Position norm clipping is low-level command step magnitude limiting, distinct from workspace clipping."
+  ]
+}

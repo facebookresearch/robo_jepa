@@ -1,0 +1,165 @@
+{
+  "paired_seeds": [
+    0,
+    1,
+    2
+  ],
+  "cells": [
+    {
+      "run": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/corrected_grid_100m_n0016",
+      "model_size": "100m",
+      "samples": 16,
+      "completed": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_final_distance_m": 0.12870430443661718,
+      "episodes": [
+        {
+          "seed": 0,
+          "success": false,
+          "final_distance_m": 0.051937425136275486
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "final_distance_m": 0.19421530923385674
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "final_distance_m": 0.13996017893971932
+        }
+      ]
+    },
+    {
+      "run": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/corrected_grid_1b_n0016",
+      "model_size": "1b",
+      "samples": 16,
+      "completed": 3,
+      "successes": 2,
+      "success_rate": 0.6666666666666666,
+      "mean_final_distance_m": 0.1912894492964694,
+      "episodes": [
+        {
+          "seed": 0,
+          "success": true,
+          "final_distance_m": 0.020946967807263767
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "final_distance_m": 0.5195563777147776
+        },
+        {
+          "seed": 2,
+          "success": true,
+          "final_distance_m": 0.03336500236736682
+        }
+      ]
+    },
+    {
+      "run": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/corrected_grid_4b_n0016",
+      "model_size": "4b",
+      "samples": 16,
+      "completed": 3,
+      "successes": 0,
+      "success_rate": 0.0,
+      "mean_final_distance_m": 0.20397736818639234,
+      "episodes": [
+        {
+          "seed": 0,
+          "success": false,
+          "final_distance_m": 0.11496368731761188
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "final_distance_m": 0.38566271240213
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "final_distance_m": 0.11130570483943517
+        }
+      ]
+    },
+    {
+      "run": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/corrected_grid_100m_n0064",
+      "model_size": "100m",
+      "samples": 64,
+      "completed": 3,
+      "successes": 2,
+      "success_rate": 0.6666666666666666,
+      "mean_final_distance_m": 0.061498109333712976,
+      "episodes": [
+        {
+          "seed": 0,
+          "success": true,
+          "final_distance_m": 0.023373108855072423
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "final_distance_m": 0.13786987320379382
+        },
+        {
+          "seed": 2,
+          "success": true,
+          "final_distance_m": 0.023251345942272676
+        }
+      ]
+    },
+    {
+      "run": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/corrected_grid_1b_n0064",
+      "model_size": "1b",
+      "samples": 64,
+      "completed": 3,
+      "successes": 1,
+      "success_rate": 0.3333333333333333,
+      "mean_final_distance_m": 0.09605030717530089,
+      "episodes": [
+        {
+          "seed": 0,
+          "success": true,
+          "final_distance_m": 0.026879217222203725
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "final_distance_m": 0.14398132212879283
+        },
+        {
+          "seed": 2,
+          "success": false,
+          "final_distance_m": 0.11729038217490612
+        }
+      ]
+    },
+    {
+      "run": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/corrected_grid_4b_n0064",
+      "model_size": "4b",
+      "samples": 64,
+      "completed": 3,
+      "successes": 2,
+      "success_rate": 0.6666666666666666,
+      "mean_final_distance_m": 0.05775038236076018,
+      "episodes": [
+        {
+          "seed": 0,
+          "success": true,
+          "final_distance_m": 0.015642419659589478
+        },
+        {
+          "seed": 1,
+          "success": false,
+          "final_distance_m": 0.13552650132743405
+        },
+        {
+          "seed": 2,
+          "success": true,
+          "final_distance_m": 0.022082226095257
+        }
+      ]
+    }
+  ]
+}

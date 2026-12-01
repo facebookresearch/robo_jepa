@@ -1,0 +1,51 @@
+{
+  "run": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/corrected_grid_4b_n0064",
+  "model_size": "4b",
+  "samples": 64,
+  "completed": 8,
+  "successes": 5,
+  "success_rate": 0.625,
+  "mean_final_distance_m": 0.12189368395168082,
+  "episodes": [
+    {
+      "seed": 0,
+      "success": true,
+      "final_distance_m": 0.015642419659589478
+    },
+    {
+      "seed": 1,
+      "success": false,
+      "final_distance_m": 0.13552650132743405
+    },
+    {
+      "seed": 2,
+      "success": true,
+      "final_distance_m": 0.022082226095257
+    },
+    {
+      "seed": 3,
+      "success": true,
+      "final_distance_m": 0.021832648303395926
+    },
+    {
+      "seed": 4,
+      "success": true,
+      "final_distance_m": 0.022062967233018052
+    },
+    {
+      "seed": 5,
+      "success": true,
+      "final_distance_m": 0.014124420144481977
+    },
+    {
+      "seed": 6,
+      "success": false,
+      "final_distance_m": 0.4437378378799207
+    },
+    {
+      "seed": 7,
+      "success": false,
+      "final_distance_m": 0.3001404509703493
+    }
+  ]
+}

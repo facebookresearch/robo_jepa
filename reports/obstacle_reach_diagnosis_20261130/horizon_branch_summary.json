@@ -1,0 +1,61 @@
+{
+  "branches": [
+    {
+      "candidate": "up_forward",
+      "anchor_max_xyz_error_m": 0.0,
+      "distance_by_step_m": [
+        0.3529732300910987,
+        0.33131042278283657,
+        0.2047882349792438,
+        0.1856924176176179,
+        0.20268762765365497
+      ],
+      "guard_substeps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "workspace_clipped_substeps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_distance_m": 0.20268762765365497,
+      "wall_s": 24.77990328099986,
+      "contacts_after": []
+    },
+    {
+      "candidate": "executed",
+      "anchor_max_xyz_error_m": 0.0,
+      "distance_by_step_m": [
+        0.42345667670866544,
+        0.4229175344213391,
+        0.37457662837402833,
+        0.3681000978212158,
+        0.3601475484909624
+      ],
+      "guard_substeps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "workspace_clipped_substeps": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_distance_m": 0.3601475484909624,
+      "wall_s": 38.24324431899004,
+      "contacts_after": []
+    }
+  ],
+  "suffix_caveat": "Same four logged suffix actions rounded to4decimals; exactfirstaction fromoriginalbranch."
+}

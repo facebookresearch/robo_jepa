@@ -31,6 +31,28 @@ def l1(a, b):
     return -torch.mean(torch.abs(a - b), dim=-1)
 
 
+def sample_translation_noise(samples, distribution="legacy"):
+    """Unit-scale translation proposals; legacy preserves the original RNG calls exactly."""
+    if distribution == "gaussian":
+        return np.random.normal(size=(samples, 3))
+    if distribution != "legacy":
+        raise ValueError(f"unknown proposal distribution: {distribution}")
+    r = np.random.uniform(size=samples)
+    th1 = np.random.uniform(size=samples) * 2 * np.pi
+    th2 = np.random.uniform(size=samples) * 2 * np.pi
+    return np.stack([r * np.cos(th1) * np.cos(th2),
+                     r * np.cos(th1) * np.sin(th2), r * np.sin(th1)], axis=1)
+
+
+def select_final_plan(mean, actions, scores, selection="mean"):
+    """Select a plan without averaging distinct obstacle-avoiding modes in best mode."""
+    if selection == "mean":
+        return mean
+    if selection == "best":
+        return actions[scores.argmax()].clone()
+    raise ValueError(f"unknown final selection: {selection}")
+
+
 def cem(
     world_model,
     wm_state,
@@ -65,6 +87,9 @@ def cem(
     use_cache=True,
     global_step=0,
     total_steps=100,
+    proposal_distribution="legacy",
+    final_selection="mean",
+    stage_cost_weight=0.0,
 ):
     """Plan an action sequence with the cross-entropy method (CEM) in the world model's latent space.
 
@@ -117,6 +142,13 @@ def cem(
         use_cache: roll out through the world model's KV cache.
         global_step: index of the current env step within the episode.
         total_steps: episode length in env steps (bounds the horizon and indexes sub-goals).
+        proposal_distribution: legacy spherical noise or Gaussian noise with unit per-axis std.
+        final_selection: mean (legacy) or best sampled plan from the final iteration. In best mode
+            the final returned means entry is that plan; the fitted std is still returned unchanged.
+        stage_cost_weight: blend w * mean per-step goal similarity + (1-w) * terminal similarity,
+            independently per view before view weighting. Scores each planned action's endpoint (after
+            action_repeat predictor substeps). Default zero preserves terminal-only scoring. Unsupported
+            for goal_features dictionaries, whose sparse subgoal semantics remain unchanged.
 
     Returns:
         (rewards, means, stds), one entry per CEM iteration:
@@ -127,6 +159,10 @@ def cem(
 
         The mean/std of a rollout step is only updated when that step or a later one received a non-zero reward.
     """
+    if not 0 <= stage_cost_weight <= 1:
+        raise ValueError("stage_cost_weight must be in [0, 1]")
+    if stage_cost_weight and isinstance(goal_features, dict):
+        raise ValueError("stage_cost_weight requires a single goal image, not subgoal dictionaries")
     if step_func is None:
         step_func = world_model.step
     rollout = min(rollout, total_steps - global_step)
@@ -170,15 +206,7 @@ def cem(
             for h in range(rollout):
                 if verbose and rank == 0:
                     logger.debug(f"rank {rank}/{world_size}:: running step {h}")
-                r = np.random.uniform(
-                    size=samples,
-                )
-                th1 = np.random.uniform(size=samples) * 2 * np.pi
-                th2 = np.random.uniform(size=samples) * 2 * np.pi
-                x = r * np.cos(th1) * np.cos(th2)
-                y = r * np.cos(th1) * np.sin(th2)
-                z = r * np.sin(th1)
-                action_samples = np.stack([x, y, z], axis=1)
+                action_samples = sample_translation_noise(samples, proposal_distribution)
                 rotation_samples = np.random.normal(size=(samples, 3))
                 action_samples = torch.from_numpy(action_samples).float()
                 rotation_samples = torch.from_numpy(rotation_samples).float()
@@ -221,6 +249,12 @@ def cem(
                             state.reshape(samples, -1).to(device),
                         ).cpu()
                         rewards_sequence[:, h] = sims
+                elif stage_cost_weight:
+                    sims = objective(goal_features.flatten(3, 5), state.flatten(3, 5).to(device))
+                    weight = stage_cost_weight / rollout
+                    if h == rollout - 1:
+                        weight += 1 - stage_cost_weight
+                    rewards_sequence[:, h : h + 1] = sims.cpu() * weight
             d = time.time() - t
             if verbose and rank == 0:
                 logger.debug(f"rank {rank}/{world_size}:: rollout time : {d:.2f}sec; per step : {d / rollout:.3f}sec")
@@ -238,7 +272,7 @@ def cem(
             reward_batches.append(rewards_sequence)
             if verbose and rank == 0:
                 logger.debug(f"rank {rank}/{world_size}:: action stats: {action_stats.sum(0).sum(0)}")
-            if not isinstance(goal_features, dict):
+            if not isinstance(goal_features, dict) and not stage_cost_weight:
                 sims = objective(goal_features.flatten(3, 5), state.flatten(3, 5).to(device))
                 rewards_sequence[:, h : h + 1] = sims.cpu()
         reward_batches = torch.cat(reward_batches, dim=0).to(device)
@@ -344,5 +378,6 @@ def cem(
         # rewards.append(top_sims.values.mean())
         rewards.append(sims[top_sims.indices].mean(0))
         log_rss(f"cem:end_iter[gs={global_step},step={step}]")
+    mean_list[-1] = select_final_plan(mean_list[-1], action_stats, returns.sum(1), final_selection)
     log_rss(f"cem:return[gs={global_step}]")
     return rewards, mean_list, std_list

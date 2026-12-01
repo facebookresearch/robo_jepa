@@ -1,0 +1,33 @@
+{
+  "source_sha256": {
+    "app/robo_jepa/world_model.py": "6c6b76c72c0c26ac0aa5e7f6bc792c2ed3a41d0f39ef82e80ef43237a7b4fb49",
+    "app/robo_jepa/embodiment_preprocessing.py": "66ccce0c02642021ff528d94e7c45f35cb108dbd185b442397c3683467f82e48",
+    "app/robo_jepa/mpc/mpc_utils.py": "b37dc79ca361516bbeb5d2b10f22a9abaf9970346509dd6e68f69487e2529faa",
+    "experiments/fast_planner.py": "da90b0c33d9555d9ab773849eb5455898c22b82804faa81080027bd9283ae790",
+    "experiments/quant.py": "8f121197f7366ecd9d29375e1ab8c3d17a6c7098cb2acc825bd48aad52bba9d5",
+    "experiments/smoothquant.py": "6468838fbd7e12ece1844e55076ba90cade4ac28f4e73c0648367b3c8d7ec160",
+    "experiments/sage_attn.py": "e593f7ec7700bc16a13a23c39c0ebc83158f5e3ce0005534dfcc80c2f7298c97"
+  },
+  "scripts": [
+    "prediction_audit.py",
+    "branch_horizon_audit.py",
+    "near_tie_audit.py",
+    "actual_horizon_score.py",
+    "summarize_prediction.py"
+  ],
+  "teacher_transitions": 54,
+  "teacher_episode_count": 3,
+  "branch_context1_candidates": 5,
+  "branch_context2_candidates": 8,
+  "physical_horizon_comparisons": 2,
+  "quant_calibration": "experiments/calib/droid_1b.pt; alpha0.7",
+  "invalid_control": "invalid_smoothing_control contents excluded; correct control rerun from fresh FP32 weights, smooth on CPU, FP16 linears only",
+  "limits": [
+    "Diagnostic transitions are selected existing trajectories, not independent random evaluation episodes.",
+    "Recorded MP4 teacher-forcing features are lossy; main contact/ranking proof uses fresh lossless PNGs.",
+    "Reconstructed state assumes fixed base and symmetric fingers; validation JSON quantifies endpoint error.",
+    "H5 alternate first action uses fixed suffix rounded to4 decimals; no separateCEMreoptimization of alternative.",
+    "Fixedbank and one CEMpopulation do not establish quantization harmlessness across all states.",
+    "Actual simulation states from branches exactly reproduce anchor pose/joints; root/envagent reports contact evidence."
+  ]
+}

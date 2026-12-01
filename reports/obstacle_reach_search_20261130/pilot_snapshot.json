@@ -1,0 +1,1136 @@
+{
+  "status": "Pre-correction pilots retained as historical diagnostic evidence. First benchmark pruned at 1/4; corrected-input evaluation pending.",
+  "selected_config": {
+    "task": "obstacle_reach",
+    "model_size": "1b",
+    "trials": 10,
+    "seed": 0,
+    "scene": 0,
+    "models_dir": "/home/aryannav/mit/courses/fall2026/robojepa/models",
+    "checkpoint_step": "300k",
+    "checkpoint_dir": null,
+    "output": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/benchmark_1b_external",
+    "samples": 64,
+    "batch_size": 16,
+    "planning_steps": 18,
+    "horizon": 5,
+    "cem_iterations": 6,
+    "later_cem_iterations": 4,
+    "elite_fraction": 0.02,
+    "min_elites": 4,
+    "proposal_distribution": "gaussian",
+    "final_selection": "best",
+    "maxnorm": 0.15,
+    "robot_init_std": 0.08,
+    "momentum_std": 0.3,
+    "action_repeat": 1,
+    "success_distance": 0.05,
+    "success_reference": "goal_pose",
+    "object": "banana",
+    "reach_min_distance": 0.25,
+    "reach_max_distance": 0.5,
+    "obstacle_clearance": 0.03,
+    "gpu": "0",
+    "port": 7300,
+    "master_port": 29531,
+    "startup_timeout": 600,
+    "trial_timeout": 14400,
+    "flops": "off",
+    "quant": "w8a8_smooth",
+    "fast_planner": true,
+    "view_weights": [
+      1.0,
+      0.0
+    ],
+    "elites": 4,
+    "smooth_alpha": 0.7,
+    "calib_stats": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/experiments/calib/droid_1b.pt",
+    "attn": "sage",
+    "embodiment_id": 3,
+    "schema_version": 2
+  },
+  "pilots": [
+    {
+      "run": "fast_1b_legacy",
+      "seed": 0,
+      "success": false,
+      "final_distance_goal_pose_m": 0.27201974132704815,
+      "final_distance_target_m": 0.3853985923031883,
+      "planning_latency_total_s": 192.12924625300366,
+      "planning_steps": 18,
+      "predictor_peak_allocated_bytes": 9605786112
+    },
+    {
+      "run": "fast_1b_legacy",
+      "seed": 1,
+      "success": false,
+      "final_distance_goal_pose_m": 0.27597068467829156,
+      "final_distance_target_m": 0.2831690643798372,
+      "planning_latency_total_s": 190.4039774199955,
+      "planning_steps": 18,
+      "predictor_peak_allocated_bytes": 9605786112
+    },
+    {
+      "run": "fast_1b_legacy",
+      "seed": 2,
+      "success": false,
+      "final_distance_goal_pose_m": 0.19677242538286108,
+      "final_distance_target_m": 0.19737708924825975,
+      "planning_latency_total_s": 191.06311557601293,
+      "planning_steps": 18,
+      "predictor_peak_allocated_bytes": 9605786112
+    },
+    {
+      "run": "fast_1b_gaussian",
+      "seed": 0,
+      "success": true,
+      "final_distance_goal_pose_m": 0.0239309440488139,
+      "final_distance_target_m": 0.12526285490076156,
+      "planning_latency_total_s": 251.7292775080059,
+      "planning_steps": 18,
+      "predictor_peak_allocated_bytes": 9605786112
+    },
+    {
+      "run": "fast_1b_gaussian",
+      "seed": 1,
+      "success": false,
+      "final_distance_goal_pose_m": 0.5188789523783583,
+      "final_distance_target_m": 0.4387602489376699,
+      "planning_latency_total_s": 251.7891874410052,
+      "planning_steps": 18,
+      "predictor_peak_allocated_bytes": 9605786112
+    },
+    {
+      "run": "fast_1b_gaussian",
+      "seed": 2,
+      "success": true,
+      "final_distance_goal_pose_m": 0.01387464715935335,
+      "final_distance_target_m": 0.014516786949647047,
+      "planning_latency_total_s": 252.04158896498848,
+      "planning_steps": 18,
+      "predictor_peak_allocated_bytes": 9605786112
+    },
+    {
+      "run": "gaussian_1b_balanced_s1",
+      "seed": 1,
+      "success": false,
+      "final_distance_goal_pose_m": 0.0684593595806479,
+      "final_distance_target_m": 0.18619057340390419,
+      "planning_latency_total_s": 252.14289043999088,
+      "planning_steps": 18,
+      "predictor_peak_allocated_bytes": 9605786112
+    },
+    {
+      "run": "gaussian_1b_external_s1",
+      "seed": 1,
+      "success": true,
+      "final_distance_goal_pose_m": 0.025218064868876223,
+      "final_distance_target_m": 0.18031650971947089,
+      "planning_latency_total_s": 251.30761352101035,
+      "planning_steps": 18,
+      "predictor_peak_allocated_bytes": 9605786112
+    }
+  ],
+  "paired_first_plan_analysis": {
+    "schema_version": 1,
+    "episode_seed": 1,
+    "reference": "goal_image_pose",
+    "goal_delta_base_m": [
+      0.07579082670220383,
+      0.4466964974615592,
+      0.18937667256057744
+    ],
+    "comparison_scope": "Same episode, checkpoint metadata, hardware and planner settings except camera weights. Run-level seed/trial counts differ to select the paired episode.",
+    "runs": {
+      "fast_1b_gaussian": {
+        "view_weights": [
+          0.5,
+          0.5
+        ],
+        "complete": true,
+        "recorded_steps": 18,
+        "success": false,
+        "final_distance_goal_pose_m": 0.5188789523783583,
+        "latest_distance_goal_pose_m": 0.5188789523783583,
+        "initial_distance_goal_pose_m": 0.4910657128804091,
+        "first_plan_xyz_base_m": [
+          [
+            -0.0051,
+            0.008,
+            -0.0803
+          ],
+          [
+            0.1123,
+            0.0066,
+            0.0047
+          ],
+          [
+            0.0698,
+            -0.0736,
+            0.034
+          ],
+          [
+            0.0112,
+            -0.0186,
+            -0.0275
+          ],
+          [
+            0.1345,
+            -0.0238,
+            0.0285
+          ]
+        ],
+        "first_plan_sum_xyz_base_m": [
+          0.3227,
+          -0.1014,
+          -0.04059999999999999
+        ],
+        "first_plan_alignment_with_goal_cosine": -0.170509963101714,
+        "first_action_alignment_with_goal_cosine": -0.30271626326121276,
+        "first_cem_initial_population_scores": {
+          "external_mean_negative_l1": -0.1748,
+          "external_std": 0.0156,
+          "wrist_mean_negative_l1": -0.4168,
+          "wrist_std": 0.0264
+        },
+        "first_cem_final_population_scores": {
+          "external_mean_negative_l1": -0.1658,
+          "external_std": 0.0033,
+          "wrist_mean_negative_l1": -0.3645,
+          "wrist_std": 0.0211
+        },
+        "first_cem_initial_elite_scores": {
+          "external_mean_negative_l1": -0.1655,
+          "external_std": 0.001,
+          "wrist_mean_negative_l1": -0.3619,
+          "wrist_std": 0.0121
+        },
+        "first_cem_final_elite_scores": {
+          "external_mean_negative_l1": -0.1673,
+          "external_std": 0.002,
+          "wrist_mean_negative_l1": -0.3384,
+          "wrist_std": 0.0046
+        },
+        "actual_first_four_actions_sum_base_m": [
+          -0.019019874471431775,
+          0.0877928157271892,
+          -0.10893164062055871
+        ],
+        "distance_after_four_actions_m": 0.47622344706292774,
+        "actual_all_actions_sum_base_m": [
+          -0.08599724624515204,
+          0.06423087692183047,
+          -0.12171822578782687
+        ],
+        "mean_command_error_m": 0.08388961918481995,
+        "median_command_error_m": 0.09576436292299842,
+        "joint_guard_total_substeps": 1173,
+        "workspace_projection_expected_count": 14,
+        "distance_by_step_m": [
+          0.5082138818059493,
+          0.48688612070299775,
+          0.4657418970400384,
+          0.47622344706292774,
+          0.4388003393170917,
+          0.4595472049499031,
+          0.46552598785754373,
+          0.4591391824075344,
+          0.4637706231053379,
+          0.48526148699639565,
+          0.4870930624830773,
+          0.44276645625529487,
+          0.5188810601710933,
+          0.518889021969482,
+          0.5188870208520338,
+          0.5188841981514094,
+          0.5188814814218392,
+          0.5188789523783583
+        ]
+      },
+      "gaussian_1b_external_s1": {
+        "view_weights": [
+          1.0,
+          0.0
+        ],
+        "complete": true,
+        "recorded_steps": 18,
+        "success": true,
+        "final_distance_goal_pose_m": 0.025218064868876223,
+        "latest_distance_goal_pose_m": 0.025218064868876223,
+        "initial_distance_goal_pose_m": 0.4910657128804091,
+        "first_plan_xyz_base_m": [
+          [
+            0.0359,
+            0.1057,
+            0.0681
+          ],
+          [
+            0.0397,
+            0.0564,
+            -0.0888
+          ],
+          [
+            -0.0179,
+            0.0644,
+            0.0889
+          ],
+          [
+            0.0207,
+            0.1184,
+            0.0717
+          ],
+          [
+            -0.033,
+            0.0566,
+            0.0122
+          ]
+        ],
+        "first_plan_sum_xyz_base_m": [
+          0.045399999999999996,
+          0.4015,
+          0.15209999999999999
+        ],
+        "first_plan_alignment_with_goal_cosine": 0.998028140540496,
+        "first_action_alignment_with_goal_cosine": 0.9785111543338818,
+        "first_cem_initial_population_scores": {
+          "external_mean_negative_l1": -0.1749,
+          "external_std": 0.0156,
+          "wrist_mean_negative_l1": -0.4168,
+          "wrist_std": 0.0264
+        },
+        "first_cem_final_population_scores": {
+          "external_mean_negative_l1": -0.143,
+          "external_std": 0.014,
+          "wrist_mean_negative_l1": -0.3705,
+          "wrist_std": 0.0168
+        },
+        "first_cem_initial_elite_scores": {
+          "external_mean_negative_l1": -0.1521,
+          "external_std": 0.0024,
+          "wrist_mean_negative_l1": -0.4198,
+          "wrist_std": 0.0229
+        },
+        "first_cem_final_elite_scores": {
+          "external_mean_negative_l1": -0.1208,
+          "external_std": 0.0044,
+          "wrist_mean_negative_l1": -0.3752,
+          "wrist_std": 0.0108
+        },
+        "actual_first_four_actions_sum_base_m": [
+          0.008562218479672812,
+          0.11245010984017315,
+          0.11543164827505681
+        ],
+        "distance_after_four_actions_m": 0.34886702340300185,
+        "actual_all_actions_sum_base_m": [
+          0.06730425999052314,
+          0.43587048886933555,
+          0.21051257848249483
+        ],
+        "mean_command_error_m": 0.05368793228898483,
+        "median_command_error_m": 0.04469209085575053,
+        "joint_guard_total_substeps": 0,
+        "workspace_projection_expected_count": 0,
+        "distance_by_step_m": [
+          0.38212660230662737,
+          0.3736038688291152,
+          0.36640542878792776,
+          0.34886702340300185,
+          0.29463488108659297,
+          0.2476969892727585,
+          0.20619076247631485,
+          0.2115577734179708,
+          0.1714823122344518,
+          0.2442876242427464,
+          0.17393723708893938,
+          0.09086582033027693,
+          0.0563399757806659,
+          0.13939400996992585,
+          0.10683850321345913,
+          0.044401556245642314,
+          0.07032937690984416,
+          0.025218064868876223
+        ]
+      },
+      "gaussian_1b_balanced_s1": {
+        "view_weights": [
+          0.8,
+          0.2
+        ],
+        "complete": true,
+        "recorded_steps": 18,
+        "success": false,
+        "final_distance_goal_pose_m": 0.0684593595806479,
+        "latest_distance_goal_pose_m": 0.0684593595806479,
+        "initial_distance_goal_pose_m": 0.4910657128804091,
+        "first_plan_xyz_base_m": [
+          [
+            0.059,
+            0.0853,
+            -0.0043
+          ],
+          [
+            0.0078,
+            0.1043,
+            -0.0617
+          ],
+          [
+            -0.0051,
+            0.0259,
+            0.0951
+          ],
+          [
+            -0.0256,
+            0.1173,
+            0.0899
+          ],
+          [
+            0.0567,
+            0.1027,
+            0.0489
+          ]
+        ],
+        "first_plan_sum_xyz_base_m": [
+          0.0928,
+          0.4355,
+          0.1679
+        ],
+        "first_plan_alignment_with_goal_cosine": 0.9986192353270859,
+        "first_action_alignment_with_goal_cosine": 0.819230803082256,
+        "first_cem_initial_population_scores": {
+          "external_mean_negative_l1": -0.1749,
+          "external_std": 0.0156,
+          "wrist_mean_negative_l1": -0.4168,
+          "wrist_std": 0.0264
+        },
+        "first_cem_final_population_scores": {
+          "external_mean_negative_l1": -0.1474,
+          "external_std": 0.0177,
+          "wrist_mean_negative_l1": -0.3672,
+          "wrist_std": 0.0183
+        },
+        "first_cem_initial_elite_scores": {
+          "external_mean_negative_l1": -0.1555,
+          "external_std": 0.0074,
+          "wrist_mean_negative_l1": -0.3855,
+          "wrist_std": 0.0306
+        },
+        "first_cem_final_elite_scores": {
+          "external_mean_negative_l1": -0.1184,
+          "external_std": 0.0025,
+          "wrist_mean_negative_l1": -0.3543,
+          "wrist_std": 0.0158
+        },
+        "actual_first_four_actions_sum_base_m": [
+          -0.005369032063025303,
+          0.12343173598324136,
+          0.22352694109504445
+        ],
+        "distance_after_four_actions_m": 0.33504219067067037,
+        "actual_all_actions_sum_base_m": [
+          -0.03667496578091889,
+          0.2610881664636814,
+          0.15710372156231944
+        ],
+        "mean_command_error_m": 0.025740445723912247,
+        "median_command_error_m": 0.008347644405663737,
+        "joint_guard_total_substeps": 0,
+        "workspace_projection_expected_count": 0,
+        "distance_by_step_m": [
+          0.45220416756018555,
+          0.45339312836306167,
+          0.41857064428352375,
+          0.33504219067067037,
+          0.23818392030951743,
+          0.21940954942939592,
+          0.22191262185726282,
+          0.18781248236602519,
+          0.18883475116241974,
+          0.22276078278726696,
+          0.19263151962237432,
+          0.12323861065274717,
+          0.1491850033950677,
+          0.1533354779254387,
+          0.14973069835820965,
+          0.10491196171899757,
+          0.10625236296334843,
+          0.0684593595806479
+        ]
+      }
+    },
+    "comparability": {
+      "gaussian_1b_external_s1": {
+        "config_differences": {
+          "trials": {
+            "baseline": 3,
+            "comparison": 1
+          },
+          "seed": {
+            "baseline": 0,
+            "comparison": 1
+          },
+          "output": {
+            "baseline": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/fast_1b_gaussian",
+            "comparison": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/gaussian_1b_external_s1"
+          },
+          "view_weights": {
+            "baseline": null,
+            "comparison": [
+              1.0,
+              0.0
+            ]
+          }
+        },
+        "only_weights_differ_after_run_selection_fields": true,
+        "checkpoint_metadata_equal": true,
+        "revision_metadata_equal": true,
+        "scene_exact_equal": true,
+        "hardware_exact_equal": true,
+        "goal_image_sha256_equal": {
+          "goal_img_0.png": true,
+          "goal_img_1.png": true
+        },
+        "first_candidate_population_scores_equal": false,
+        "server_command_exact_equal": true,
+        "planner_flag_differences": {
+          "--view_weights": {
+            "baseline": [
+              "0.5",
+              "0.5"
+            ],
+            "comparison": [
+              "1.0",
+              "0.0"
+            ]
+          },
+          "--output_filename": {
+            "baseline": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/fast_1b_gaussian/trial_00001/episode"
+            ],
+            "comparison": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/gaussian_1b_external_s1/trial_00001/episode"
+            ]
+          },
+          "--checkpoint_path": {
+            "baseline": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/fast_1b_gaussian/checkpoint"
+            ],
+            "comparison": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/gaussian_1b_external_s1/checkpoint"
+            ]
+          },
+          "--task_path": {
+            "baseline": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/fast_1b_gaussian/trial_00001/tasks"
+            ],
+            "comparison": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/gaussian_1b_external_s1/trial_00001/tasks"
+            ]
+          }
+        },
+        "only_view_weights_differ_after_planner_path_flags": true,
+        "first_candidate_population_scores_max_absolute_difference_rounded_log": 9.999999999998899e-05
+      },
+      "gaussian_1b_balanced_s1": {
+        "config_differences": {
+          "trials": {
+            "baseline": 3,
+            "comparison": 1
+          },
+          "seed": {
+            "baseline": 0,
+            "comparison": 1
+          },
+          "output": {
+            "baseline": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/fast_1b_gaussian",
+            "comparison": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/gaussian_1b_balanced_s1"
+          },
+          "view_weights": {
+            "baseline": null,
+            "comparison": [
+              0.8,
+              0.2
+            ]
+          }
+        },
+        "only_weights_differ_after_run_selection_fields": true,
+        "checkpoint_metadata_equal": true,
+        "revision_metadata_equal": true,
+        "scene_exact_equal": true,
+        "hardware_exact_equal": true,
+        "goal_image_sha256_equal": {
+          "goal_img_0.png": true,
+          "goal_img_1.png": true
+        },
+        "first_candidate_population_scores_equal": false,
+        "server_command_exact_equal": true,
+        "planner_flag_differences": {
+          "--view_weights": {
+            "baseline": [
+              "0.5",
+              "0.5"
+            ],
+            "comparison": [
+              "0.8",
+              "0.2"
+            ]
+          },
+          "--output_filename": {
+            "baseline": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/fast_1b_gaussian/trial_00001/episode"
+            ],
+            "comparison": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/gaussian_1b_balanced_s1/trial_00001/episode"
+            ]
+          },
+          "--checkpoint_path": {
+            "baseline": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/fast_1b_gaussian/checkpoint"
+            ],
+            "comparison": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/gaussian_1b_balanced_s1/checkpoint"
+            ]
+          },
+          "--task_path": {
+            "baseline": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/fast_1b_gaussian/trial_00001/tasks"
+            ],
+            "comparison": [
+              "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/search_20261130/gaussian_1b_balanced_s1/trial_00001/tasks"
+            ]
+          }
+        },
+        "only_view_weights_differ_after_planner_path_flags": true,
+        "first_candidate_population_scores_max_absolute_difference_rounded_log": 9.999999999998899e-05
+      }
+    },
+    "limitations": [
+      "Single paired episode; does not establish general success rate.",
+      "Checkpoint identity uses recorded path/size/mtime and configuration, not a full weight hash.",
+      "Revision metadata records a dirty checkout without a per-run source hash; matching metadata alone does not prove identical source.",
+      "Logged elite view scores are averages over selected candidates, not the selected best trajectory score.",
+      "Initial candidate population logs differ by 0.0001 in external mean score despite matching recorded settings; exact numerical replay is not established."
+    ],
+    "external_minus_equal": {
+      "final_distance_reduction_m": 0.4936608875094821,
+      "mean_command_error_reduction_m": 0.03020168689583512,
+      "first_plan_alignment_cosine_change": 1.16853810364221
+    },
+    "first_plan_note": "Plan coordinates parsed from four-decimal printed tensors; summed displacements and cosines are approximate. Executed deltas use full-precision diagnostic records.",
+    "snapshot_note": "Final metrics refreshed from completed metrics.json; other aggregate diagnostics retain original capture values, including partial balanced diagnostics."
+  },
+  "historical_joint_summary": {
+    "joint_limits_xml": "/home/aryannav/mit/envs/envs/robo_jepa/lib/python3.11/site-packages/robosuite/models/assets/robots/panda/robot.xml",
+    "robot_class_evidence": "robosuite.models.robots.compositional.PandaOmron inherits Panda; panda_robot.py loads robots/panda/robot.xml",
+    "joint_order": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6",
+      "joint7"
+    ],
+    "joint_ranges_rad": [
+      [
+        -2.8973,
+        2.8973
+      ],
+      [
+        -1.7628,
+        1.7628
+      ],
+      [
+        -2.8973,
+        2.8973
+      ],
+      [
+        -3.0718,
+        -0.0698
+      ],
+      [
+        -2.8973,
+        2.8973
+      ],
+      [
+        -0.0175,
+        3.7525
+      ],
+      [
+        -2.8973,
+        2.8973
+      ]
+    ],
+    "guard_threshold_rad": 0.15,
+    "definitions": {
+      "near_guard": "Observed arm minimum joint-limit margin <0.15 rad.",
+      "stalled": "Executed-action endpoint displacement <1cm, blocking_converged false and blocking_residual >2cm.",
+      "terminal_trapped_proxy": "At least 3 consecutive terminal actions both near_guard and stalled.",
+      "limitations": "Only action endpoints are recorded; a guard may activate and clear within an action. Joint proximity is evidence of guard eligibility, not direct activation counts. Old paths/configurations differ and pooled rates are descriptive."
+    },
+    "all_episodes": {
+      "episodes": 63,
+      "successes": 16,
+      "endpoint_near_guard_any": 3,
+      "final_near_guard": 3,
+      "terminal_trapped_proxy": 0,
+      "success_by_any_near_guard_at_observed_endpoint": {
+        "true": {
+          "episodes": 3,
+          "successes": 0,
+          "sr": 0.0
+        },
+        "false": {
+          "episodes": 60,
+          "successes": 16,
+          "sr": 0.26666666666666666
+        }
+      },
+      "success_by_final_near_guard": {
+        "true": {
+          "episodes": 3,
+          "successes": 0,
+          "sr": 0.0
+        },
+        "false": {
+          "episodes": 60,
+          "successes": 16,
+          "sr": 0.26666666666666666
+        }
+      },
+      "success_by_terminal_trapped_proxy": {
+        "true": {
+          "episodes": 0,
+          "successes": 0,
+          "sr": null
+        },
+        "false": {
+          "episodes": 63,
+          "successes": 16,
+          "sr": 0.25396825396825395
+        }
+      },
+      "final_limiting_joints": {
+        "4": 62,
+        "6": 1
+      },
+      "terminal_near_guard_at_least_3_actions": 2,
+      "terminal_near_guard_and_stalled_at_least_2_actions": 2,
+      "success_by_terminal_near_guard_at_least_3_actions": {
+        "true": {
+          "episodes": 2,
+          "successes": 0
+        },
+        "false": {
+          "episodes": 61,
+          "successes": 16
+        }
+      }
+    },
+    "band25": {
+      "episodes": 26,
+      "successes": 15,
+      "endpoint_near_guard_any": 2,
+      "final_near_guard": 2,
+      "terminal_trapped_proxy": 0,
+      "success_by_any_near_guard_at_observed_endpoint": {
+        "true": {
+          "episodes": 2,
+          "successes": 0,
+          "sr": 0.0
+        },
+        "false": {
+          "episodes": 24,
+          "successes": 15,
+          "sr": 0.625
+        }
+      },
+      "success_by_final_near_guard": {
+        "true": {
+          "episodes": 2,
+          "successes": 0,
+          "sr": 0.0
+        },
+        "false": {
+          "episodes": 24,
+          "successes": 15,
+          "sr": 0.625
+        }
+      },
+      "success_by_terminal_trapped_proxy": {
+        "true": {
+          "episodes": 0,
+          "successes": 0,
+          "sr": null
+        },
+        "false": {
+          "episodes": 26,
+          "successes": 15,
+          "sr": 0.5769230769230769
+        }
+      },
+      "final_limiting_joints": {
+        "4": 25,
+        "6": 1
+      },
+      "terminal_near_guard_at_least_3_actions": 1,
+      "terminal_near_guard_and_stalled_at_least_2_actions": 1,
+      "success_by_terminal_near_guard_at_least_3_actions": {
+        "true": {
+          "episodes": 1,
+          "successes": 0
+        },
+        "false": {
+          "episodes": 25,
+          "successes": 15
+        }
+      }
+    },
+    "current_run_crosscheck": [
+      {
+        "path": "outputs/search_20261130/fast_1b_legacy/trial_00000/episode_task_0.npz",
+        "min_execution_margin_rad": -7.179260534811993e-07,
+        "final_margin_rad": -1.4519099367227284e-08,
+        "near_guard_endpoint_steps": 13
+      },
+      {
+        "path": "outputs/search_20261130/fast_1b_legacy/trial_00001/episode_task_0.npz",
+        "min_execution_margin_rad": 0.5468440692544192,
+        "final_margin_rad": 0.6893786001192916,
+        "near_guard_endpoint_steps": 0
+      },
+      {
+        "path": "outputs/search_20261130/fast_1b_legacy/trial_00002/episode_task_0.npz",
+        "min_execution_margin_rad": 0.13884466187324795,
+        "final_margin_rad": 0.13884953062811434,
+        "near_guard_endpoint_steps": 15
+      }
+    ]
+  },
+  "proprio_live_comparison": {
+    "old_run": "outputs/search_20261130/scaling_recipe_pilot_1b/trial_00001",
+    "new_run": "outputs/search_20261130/corrected_1b_mean/trial_00001",
+    "modes": {
+      "goal": {
+        "old_proprio": [
+          2.325918707350893,
+          -0.8499699641250362,
+          0.0,
+          0.0,
+          0.0,
+          0.7071068518446704,
+          0.7071067105284174,
+          0.4438783681142538,
+          0.1777861893149043,
+          1.2606109870723852,
+          0.9887002971612784,
+          0.03220976273526946,
+          0.14532033137862924,
+          0.02002796303357449
+        ],
+        "new_proprio": [
+          2.325918707350893,
+          -0.8499699641250362,
+          0.70000002475724,
+          0.0,
+          0.0,
+          0.7071068286895752,
+          0.7071066498756409,
+          0.44387836811425385,
+          0.17778618931490398,
+          0.5606109623151453,
+          -0.988700270652771,
+          -0.03220975399017334,
+          -0.145320326089859,
+          0.02002796303357449
+        ],
+        "proprio_difference": [
+          0.0,
+          0.0,
+          0.70000002475724,
+          0.0,
+          0.0,
+          -2.315509517458736e-08,
+          -6.065277657896218e-08,
+          5.551115123125783e-17,
+          -3.3306690738754696e-16,
+          -0.7000000247572399,
+          -1.9774005678140494,
+          -0.0644195167254428,
+          -0.2906406574684882,
+          0.0
+        ],
+        "physical_pose_exact_equal": true,
+        "changed_scene_keys": {
+          "proprio_robocasa": {
+            "old": [
+              2.325918707350893,
+              -0.8499699641250362,
+              0.0,
+              0.0,
+              0.0,
+              0.7071068518446704,
+              0.7071067105284174,
+              0.4438783681142538,
+              0.1777861893149043,
+              1.2606109870723852,
+              0.9887002971612784,
+              0.03220976273526946,
+              0.14532033137862924,
+              0.02002796303357449
+            ],
+            "new": [
+              2.325918707350893,
+              -0.8499699641250362,
+              0.70000002475724,
+              0.0,
+              0.0,
+              0.7071068286895752,
+              0.7071066498756409,
+              0.44387836811425385,
+              0.17778618931490398,
+              0.5606109623151453,
+              -0.988700270652771,
+              -0.03220975399017334,
+              -0.145320326089859,
+              0.02002796303357449
+            ]
+          }
+        }
+      },
+      "init": {
+        "old_proprio": [
+          2.325918707350893,
+          -0.8499699641250362,
+          0.0,
+          0.0,
+          0.0,
+          0.7071068518446704,
+          0.7071067105284174,
+          0.36808754141204997,
+          -0.2689103081466549,
+          1.0712343145118077,
+          0.989310289980338,
+          0.032143730897312386,
+          0.14086708409892162,
+          0.020041588713791553
+        ],
+        "new_proprio": [
+          2.325918707350893,
+          -0.8499699641250362,
+          0.70000002475724,
+          0.0,
+          0.0,
+          0.7071068286895752,
+          0.7071066498756409,
+          0.36808754141205,
+          -0.2689103081466553,
+          0.37123428975456785,
+          -0.9893103241920471,
+          -0.03214371204376221,
+          -0.14086709916591644,
+          0.020041588713791553
+        ],
+        "proprio_difference": [
+          0.0,
+          0.0,
+          0.70000002475724,
+          0.0,
+          0.0,
+          -2.315509517458736e-08,
+          -6.065277657896218e-08,
+          5.551115123125783e-17,
+          -3.885780586188048e-16,
+          -0.7000000247572399,
+          -1.9786206141723852,
+          -0.0642874429410746,
+          -0.28173418326483807,
+          0.0
+        ],
+        "physical_pose_exact_equal": true,
+        "changed_scene_keys": {
+          "proprio_robocasa": {
+            "old": [
+              2.325918707350893,
+              -0.8499699641250362,
+              0.0,
+              0.0,
+              0.0,
+              0.7071068518446704,
+              0.7071067105284174,
+              0.36808754141204997,
+              -0.2689103081466549,
+              1.0712343145118077,
+              0.989310289980338,
+              0.032143730897312386,
+              0.14086708409892162,
+              0.020041588713791553
+            ],
+            "new": [
+              2.325918707350893,
+              -0.8499699641250362,
+              0.70000002475724,
+              0.0,
+              0.0,
+              0.7071068286895752,
+              0.7071066498756409,
+              0.36808754141205,
+              -0.2689103081466553,
+              0.37123428975456785,
+              -0.9893103241920471,
+              -0.03214371204376221,
+              -0.14086709916591644,
+              0.020041588713791553
+            ]
+          }
+        }
+      }
+    },
+    "goal_image_hashes": {
+      "goal_img_0.png": {
+        "old": "7fc11b2cb5351418fbe23211215502947aef8869ea6193cfce6b62dd11d104a8",
+        "new": "7fc11b2cb5351418fbe23211215502947aef8869ea6193cfce6b62dd11d104a8",
+        "identical": true
+      },
+      "goal_img_1.png": {
+        "old": "1f87117561a44e841fc0f7f3b2f2a9737f5b2db3db0bf04b5a3a92f29bb44a40",
+        "new": "1f87117561a44e841fc0f7f3b2f2a9737f5b2db3db0bf04b5a3a92f29bb44a40",
+        "identical": true
+      }
+    }
+  },
+  "queue_delay_audit": {
+    "issue": "Scaling queue waited for a readiness gate after the 4B pilot instead of continuing experiments.",
+    "ready_gate_mtime_utc": "2026-11-30T05:49:54.582063+00:00",
+    "corrected_restart_commands_mtime_utc": "2026-11-30T09:28:57.565370+00:00",
+    "interval_seconds": 13142.983307123184,
+    "interpretation": "Approximately 3h39 elapsed between completed pilot readiness and next trial launch; this is workflow delay, not model evaluation time. File modification timestamps are the evidence.",
+    "recovery": "Corrected-input evaluation restarted; autonomous serial sweep takes over with deadline-aware choices."
+  },
+  "old4b_pilot": {
+    "seed": 1,
+    "success": false,
+    "final_distance_m": 0.42683571524933006,
+    "planning_latency_total_s": 938.6167103390144,
+    "trial_wall_s": 1095.3010991160008
+  },
+  "corrected_mean_comparison": {
+    "episodes": [
+      {
+        "seed": 1,
+        "old": {
+          "success": false,
+          "success_any_step": false,
+          "final_distance_m": 0.4328959543179992,
+          "planning_latency_total_s": 390.3601812380002,
+          "trial_wall_s": 524.7950853269977,
+          "distance_by_step": [
+            0.4490762328960318,
+            0.44319279146585694,
+            0.4364180298762081,
+            0.43499196011700925,
+            0.4352350845106168,
+            0.4344510453324176,
+            0.43257960089422537,
+            0.43152709412033485,
+            0.4323529921665682,
+            0.43120244714772904,
+            0.42769387318682156,
+            0.4312619955295946,
+            0.4305458165229326,
+            0.43134909171551555,
+            0.4336910355861291,
+            0.4334296620795066,
+            0.4333959298818511,
+            0.4328959543179992
+          ]
+        },
+        "corrected": {
+          "success": false,
+          "success_any_step": false,
+          "final_distance_m": 0.43285236026885315,
+          "planning_latency_total_s": 389.951850174999,
+          "trial_wall_s": 523.8050672770041,
+          "distance_by_step": [
+            0.4494482813560289,
+            0.4448163193386056,
+            0.44103148005826653,
+            0.4389560192991719,
+            0.43878975755607935,
+            0.44099681660166634,
+            0.433541340784239,
+            0.43121958248910486,
+            0.43193557657407483,
+            0.43137784275585095,
+            0.4252011363494632,
+            0.4261834756875866,
+            0.4242488933281214,
+            0.4259608581636568,
+            0.4296618161870808,
+            0.43197520160976516,
+            0.4331495845659671,
+            0.43285236026885315
+          ]
+        }
+      },
+      {
+        "seed": 2,
+        "old": {
+          "success": true,
+          "success_any_step": true,
+          "final_distance_m": 0.031621844079969916,
+          "planning_latency_total_s": 390.9238614740134,
+          "trial_wall_s": 522.2460344850006,
+          "distance_by_step": [
+            0.44565820621211716,
+            0.4243691769011512,
+            0.42207207590099993,
+            0.4169334130884713,
+            0.4192339600798016,
+            0.4214399902180114,
+            0.4170452042340062,
+            0.4155519038290893,
+            0.41439992915419427,
+            0.41373786487439607,
+            0.32165545257975037,
+            0.2912356550864853,
+            0.26625538759589346,
+            0.24024148800006412,
+            0.21592352741133777,
+            0.19636301186258293,
+            0.1690657853886338,
+            0.031621844079969916
+          ]
+        },
+        "corrected": {
+          "success": false,
+          "success_any_step": true,
+          "final_distance_m": 0.12749575437861788,
+          "planning_latency_total_s": 389.19162576100643,
+          "trial_wall_s": 504.612640526997,
+          "distance_by_step": [
+            0.4291923151435816,
+            0.4220851784062299,
+            0.42225181138395584,
+            0.34658441974696874,
+            0.3213293899607811,
+            0.2614502845652851,
+            0.22242317597398034,
+            0.1489331384556312,
+            0.09321045403447868,
+            0.06558524222935704,
+            0.028604634087572484,
+            0.04117540848438671,
+            0.09999278009986297,
+            0.127962020649131,
+            0.12719708291889134,
+            0.12734238699798994,
+            0.127434639348307,
+            0.12749575437861788
+          ]
+        }
+      }
+    ],
+    "note": "Both corrected episodes completed; tuning episodes, not held-out benchmark. Final success uses goal pose within5cm."
+  }
+}

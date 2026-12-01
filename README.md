@@ -28,16 +28,16 @@ The upstream `environment.yml` is the CUDA 12.6 alternative. The environment inc
 
 ## 2. Download checkpoints
 
-The following example prepares the 300M predictor and its shared frozen encoder:
+The following example prepares the 1B predictor and its shared frozen encoder:
 
 ```bash
-mkdir -p models/wm-scaling-300m-norms
-cp configs/released/wm-300m/config.json models/wm-scaling-300m-norms/config.json
-curl -fL --retry 3 -o models/wm-scaling-300m-norms/cooldown_300m_300k.pth.tar \
-  https://dl.fbaipublicfiles.com/robojepa/wm/wm-300m/cooldown_300m_300k.pth.tar
+mkdir -p models/wm-scaling-1b-norms
+cp configs/released/wm-1b/config.json models/wm-scaling-1b-norms/config.json
+curl -fL --retry 3 -o models/wm-scaling-1b-norms/cooldown_1b_300k.pth.tar \
+  https://dl.fbaipublicfiles.com/robojepa/wm/wm-1b/cooldown_1b_300k.pth.tar
 curl -fL --retry 3 -o models/vjepa2_1_vitG_384.pt \
   https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitG_384.pt
-ln -s ../vjepa2_1_vitG_384.pt models/wm-scaling-300m-norms/encoder.pth.tar
+ln -s ../vjepa2_1_vitG_384.pt models/wm-scaling-1b-norms/encoder.pth.tar
 ```
 
 Other model URLs and checkpoint steps are listed in the [original RoboJEPA README](https://github.com/facebookresearch/robo_jepa#readme). Models default to these final steps: 22M/150k, 50M/120k, 100M/150k, 300M/300k, 1B/300k, 2B/450k, 4B/450k, 8B/300k. Override with `--checkpoint-step`. Alternatively use `--checkpoint-dir DIR` containing `config.json`, `world_model.pth.tar`, and `encoder.pth.tar`; in that mode `--model-size` is a reporting label and you must match it to the supplied weights.
@@ -46,9 +46,22 @@ Other model URLs and checkpoint steps are listed in the [original RoboJEPA READM
 
 ```bash
 python -m experiments run \
-  --task obstacle_reach --model-size 300m --trials 3 \
-  --models-dir models --output outputs/obstacle-300m
+  --task obstacle_reach --model-size 1b --trials 10 \
+  --models-dir models --output outputs/obstacle-1b
 ```
+
+This selects the validated **original left-to-right N256 recipe**: 1B, seeds 10–19,
+horizon 2, eight actions, CEM 4/2, CoffeeMachine, 20–35 cm sampled distance,
+endpoints anchored 5 cm below the fixture top, and 3 cm clearance. It achieved
+**9/10 at 208.6 seconds/episode (34.76 minutes total)** on the development set.
+The easier 2-cm-below-top / 1-cm-clearance variant achieved 10/10 at N64; it is
+**not** the default. See [paired results](reports/reach_scaling_20261201/n256_comparison.md)
+and [the easier recipe](reports/reach_scaling_20261201/README.md).
+
+The default uses FP16/SageAttention; install SageAttention if absent:
+`pip install --no-deps sageattention==1.0.6`. Explicit flags override defaults.
+Use `--preset legacy` for the previous settings; `smoke` and `full` also retain
+historical defaults. Other tasks keep their previous defaults. `1B` and `1b` are both accepted.
 
 The main arguments are `--task {reach,object_reach,obstacle_reach,push}`, `--model-size {22m,50m,100m,300m,1b,2b,4b,8b}`, and `--trials N`. All parameters are available via `python -m experiments run --help`.
 
@@ -68,7 +81,7 @@ python -m experiments run --task obstacle_reach --model-size 300m --trials 1 \
 python -m experiments run --task reach --model-size 50m --trials 10 \
   --scene 0 --seed 10 --samples 64 --output outputs/reach-50m
 
-# Smaller batches for a larger model (total candidate budget stays 1024)
+# Smaller batches for a larger model (total candidate budget stays 256)
 python -m experiments run --model-size 2b --batch-size 8 --trials 3 \
   --output outputs/obstacle-2b
 
@@ -76,10 +89,10 @@ python -m experiments run --model-size 2b --batch-size 8 --trials 3 \
 python -m experiments run --output outputs/example --dry-run
 
 # Repeat the exact original command with --resume to skip completed trials
-python -m experiments run --task obstacle_reach --model-size 300m --trials 3 \
-  --models-dir models --output outputs/obstacle-300m --resume
+python -m experiments run --task obstacle_reach --model-size 1b --trials 10 \
+  --models-dir models --output outputs/obstacle-1b --resume
 
-python -m experiments summarize outputs/obstacle-300m
+python -m experiments summarize outputs/obstacle-1b
 
 # Candidates-per-iteration ladder: quick check first, then the full run; then tables, plots and videos
 python -m experiments run --preset smoke --model-size 100m --output outputs/ladder-smoke
@@ -100,35 +113,41 @@ A failed trial is recorded in `failure.json` and the run continues. Repeat the s
 | Argument | Purpose | Default |
 |---|---|---|
 | `--task` | `reach`, `object_reach`, `obstacle_reach`, or `push` | `obstacle_reach` |
-| `--model-size` | Frozen predictor size, from `22m` through `8b` | `300m` |
-| `--trials` | Number of episodes, one per task seed | `3` |
-| `--scene` / `--seed` | Fixed kitchen and first task/planner seed | Scene `0` (`4` for push), seed `0` |
-| `--preset` | `smoke` (quick pipeline check) or `full` (candidates ladder); fills only unset options | none |
-| `--samples` | Total CEM candidates per iteration; several values run a ladder | `1024` |
+| `--model-size` | Frozen predictor size, from `22m` through `8b` | `1b` for ObstacleReach; `300m` otherwise |
+| `--trials` | Number of episodes, one per task seed | `10` for ObstacleReach; `3` otherwise |
+| `--scene` / `--seed` | Fixed kitchen and first task/planner seed | Scene `0` (`4` for push); seed `10` for ObstacleReach, `0` otherwise |
+| `--preset` | `legacy` (previous defaults), `smoke`, or `full`; explicit flags take precedence | none |
+| `--samples` | Total CEM candidates per iteration; several values run a ladder | `256` for ObstacleReach; `1024` otherwise |
 | `--batch-size` | Candidates evaluated together; must divide `--samples` | `16` |
-| `--planning-steps` | Maximum executed planning decisions | `18` for obstacle/push, `5` otherwise |
-| `--horizon` | Predicted rollout length | `5` for obstacle/push, `1` otherwise |
+| `--planning-steps` | Maximum executed planning decisions | `8` for ObstacleReach, `18` for push, `5` otherwise |
+| `--horizon` | Predicted rollout length | `2` for ObstacleReach, `5` for push, `1` otherwise |
 | `--models-dir` | Directory containing downloaded model folders | `models` |
 | `--output` | Run directory for metrics, logs, and trajectories | Required |
-| `--flops` | `once` per input shape (cheap), `all` (slow), or `off` | `once` |
+| `--flops` | `once` per input shape (cheap), `all` (slow), or `off` | `off` for ObstacleReach; `once` otherwise |
 | `--success-distance` | Reach tasks: success if the final distance to the goal is at most this (m) | `0.05` |
 | `--success-reference` | Reach tasks: measure distance to the goal-image pose (`goal_pose`) or the env's sampled target (`target`) | `goal_pose` |
 | `--no-fast-planner` | Keep the stock planner's per-batch `gc.collect()` and GPU->CPU state copy | fast planner on |
-| `--quant` | Predictor variant: `none` (stock), `fp16`, `w8a16`, `w8a8`, `w8a8_fused` (fast int8), `w8a8_smooth` (SmoothQuant + fast int8; `--smooth-alpha`, `--calib-stats`), `w8a8_fake`; see [quantized predictor](experiments/README.md#quantized-predictor-variants) | `none` |
-| `--attn` | Predictor attention: `sdpa` (stock) or `sage` (8-bit SageAttention, needs `pip install --no-deps sageattention==1.0.6`); see [8-bit attention](experiments/README.md#8-bit-attention---attn-sage) | `sdpa` |
+| `--quant` | Predictor variant: `none` (stock), `fp16`, `w8a16`, `w8a8`, `w8a8_fused` (fast int8), `w8a8_smooth` (SmoothQuant + fast int8; `--smooth-alpha`, `--calib-stats`), `w8a8_fake`; see [quantized predictor](experiments/README.md#quantized-predictor-variants) | `fp16` for ObstacleReach; `none` otherwise |
+| `--attn` | Predictor attention: `sdpa` (stock) or `sage` (8-bit SageAttention, needs `pip install --no-deps sageattention==1.0.6`); see [8-bit attention](experiments/README.md#8-bit-attention---attn-sage) | `sage` for ObstacleReach; `sdpa` otherwise |
 | `--obstacle-class` | ObstacleReach obstacle fixture, e.g. `Toaster` for shorter paths; see [fast ObstacleReach benchmark](experiments/README.md#fast-obstaclereach-benchmark) | `CoffeeMachine` |
-| `--maxnorm` / `--init-std` | CEM per-step translation bound and initial std (m) | `0.3` / `0.3` |
-| `--view-weights` | Left (side) and wrist camera weights in CEM elite selection | `0.5 0.5` |
+| `--maxnorm` / `--robot-init-std` | CEM per-step translation bound and initial std (m) | ObstacleReach: `0.12` / `0.07`; otherwise `0.3` / `0.3` |
+| `--view-weights` | Left (side) and wrist camera weights in CEM elite selection | ObstacleReach: `1 0`; otherwise `0.5 0.5` |
 | `--running-cost` | CEM scores the goal distance after every rollout step (summed), not only the last | off |
 
 Additional flags control checkpoint selection, objects, obstacle distances, GPU, ports, timeouts, and CEM iteration counts. Inspect them with `python -m experiments run --help`.
 
-**ObstacleReach defaults:** 18 execution steps, horizon 5, 25–50 cm start–goal distance, 3 cm obstacle clearance, and a CoffeeMachine obstacle in the target kitchen split. All tasks use state-delta embodiment ID 3. These preserve the local reproduction adjustments; full paper-scale reproduction remains unverified. See [task defaults and changes](experiments/README.md#defaults-and-local-adjustments).
+**ObstacleReach defaults:** eight execution steps, horizon two, 256 samples, CEM 4/2,
+25% elites, Gaussian proposals, best sampled final plan, stage-cost weight 0.5,
+and one predictor step per action. The task is left-to-right across the CoffeeMachine,
+with a 20–35 cm sampled separation, a height anchor 5 cm below the fixture top, and
+3 cm clearance. Success remains final distance ≤5 cm to the actual goal-image pose.
+Raw videos are retained; automatic reports and FLOP counting are off. Deferred camera
+rendering remains opt-in. See [task defaults](experiments/README.md#defaults-and-local-adjustments).
 
 ## Read the results
 
 ```text
-outputs/obstacle-300m/
+outputs/obstacle-1b/
 ├── config.json                   # resolved experiment settings
 ├── checkpoint_provenance.json    # model config and checkpoint metadata
 ├── revision.json                 # source revision and Python version
@@ -160,4 +179,4 @@ python -m unittest discover -s experiments/tests -v
 python -m compileall -q experiments
 ```
 
-The interface passed seven unit tests, repository static checks, and four reduced-budget GPU smoke-test episodes on an RTX 5090, including cached rollouts and resume behavior. These checks validate the experiment pipeline, not paper-level task performance.
+The integration is covered by the experiment unit tests, including exact configuration parity with the recorded N256 recipe, legacy/default compatibility, and sampler fixtures. Measured GPU runs and their source provenance are preserved in the linked reports; the integrated branch was validated with tests and reproduction dry-runs rather than rerunning the entire GPU benchmark.

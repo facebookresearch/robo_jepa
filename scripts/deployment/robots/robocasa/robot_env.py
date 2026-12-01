@@ -425,6 +425,45 @@ def _layoutA_to_robosuite12(a12):
     return out
 
 
+_ROBOCASA_NATIVE_PROPRIO_KEYS = (
+    "robot0_base_pos", "robot0_base_quat", "robot0_base_to_eef_pos", "robot0_base_to_eef_quat",
+)
+
+
+def _pack_robocasa_proprio(obs_dict, base_pos_world=None, R_wb=None, base_quat_xyzw=None):
+    """Pack the training 14-D state using robosuite's base-center site convention.
+
+    Native observables preserve the dataset quaternion sign convention and use EEF
+    body orientation (not the newer ``base_to_eef_quat_site`` observable). If native
+    sensors are unavailable, callers must supply the actual base-center site pose;
+    the floor-level mobile-base body is not an interchangeable origin.
+    """
+    if all(key in obs_dict for key in _ROBOCASA_NATIVE_PROPRIO_KEYS):
+        base_pos_world = np.asarray(obs_dict["robot0_base_pos"], dtype=np.float64).reshape(3)
+        base_quat_xyzw = np.asarray(obs_dict["robot0_base_quat"], dtype=np.float64).reshape(4)
+        ee_pos_rel = np.asarray(obs_dict["robot0_base_to_eef_pos"], dtype=np.float64).reshape(3)
+        ee_rot_rel_quat = np.asarray(obs_dict["robot0_base_to_eef_quat"], dtype=np.float64).reshape(4)
+    else:
+        if base_pos_world is None or R_wb is None or base_quat_xyzw is None:
+            raise ValueError("RoboCasa proprio requires native base-center observables or an explicit base-center site pose")
+        from robosuite.utils import transform_utils as T
+
+        base_pos_world = np.asarray(base_pos_world, dtype=np.float64).reshape(3)
+        base_quat_xyzw = np.asarray(base_quat_xyzw, dtype=np.float64).reshape(4)
+        R_wb = np.asarray(R_wb, dtype=np.float64).reshape(3, 3)
+        # Mirror MobileRobot._create_base_sensors, including the body quaternion
+        # and mat2quat's nonnegative-w convention, instead of scipy's free sign.
+        R_we = T.quat2mat(np.asarray(obs_dict["robot0_eef_quat"]))
+        T_WA = np.vstack((np.hstack((R_wb, base_pos_world[:, None])), [0, 0, 0, 1]))
+        eef_pos = np.asarray(obs_dict["robot0_eef_pos"], dtype=np.float64).reshape(3)
+        T_WB = np.vstack((np.hstack((R_we, eef_pos[:, None])), [0, 0, 0, 1]))
+        T_AB = np.linalg.inv(T_WA) @ T_WB
+        ee_pos_rel = T_AB[:3, 3]
+        ee_rot_rel_quat = T.mat2quat(T_AB[:3, :3])
+    gripper = np.asarray(obs_dict["robot0_gripper_qpos"], dtype=np.float64).reshape(-1)[:1]
+    return np.concatenate([base_pos_world, base_quat_xyzw, ee_pos_rel, ee_rot_rel_quat[:3], gripper])
+
+
 class RoboCasaEnv:
     """Thin RoboCasa wrapper that consumes WM-aligned action chunks."""
 
@@ -447,6 +486,7 @@ class RoboCasaEnv:
         reach_clear_radius=_REACH_DEFAULT_CLEAR_RADIUS,
         kitchen_split="pretrain",
         layout_and_style_ids=None,
+        defer_camera_rendering=False,
     ):
         if camera_names is None:
             camera_names = ["robot0_agentview_left"]
@@ -461,6 +501,10 @@ class RoboCasaEnv:
             "layout_and_style_ids": layout_and_style_ids,
         }
         self._init_robot_to_home = init_robot_to_home
+        # _build_obs renders the returned cameras explicitly. Automatic camera
+        # sensors otherwise render unused images during controller substeps and
+        # force-updated pose queries. Keep this opt-in for reproducibility.
+        self._defer_camera_rendering = bool(defer_camera_rendering)
         self._chunk_size = int(chunk_size)
         self._lock_base_in_arm_mode = bool(lock_base_in_arm_mode)
         # Selects the merge_components branch used by ``_components_to_chunk``.
@@ -776,7 +820,7 @@ class RoboCasaEnv:
             has_offscreen_renderer=True,
             ignore_done=True,
             use_object_obs=True,
-            use_camera_obs=True,
+            use_camera_obs=not self._defer_camera_rendering,
             camera_depths=False,
             translucent_robot=False,
             seed=cfg["seed"],
@@ -879,6 +923,37 @@ class RoboCasaEnv:
     # Observation
     # ------------------------------------------------------------------
 
+    def _build_robocasa_proprio(self, obs_dict):
+        """Return native training-state packing, with an equivalent site-based fallback."""
+        if all(key in obs_dict for key in _ROBOCASA_NATIVE_PROPRIO_KEYS):
+            return _pack_robocasa_proprio(obs_dict)
+        from robosuite.utils import transform_utils as T
+
+        try:
+            robot = self._env.robots[0]
+            center = robot.robot_model.base.correct_naming("center")
+            sid = self._env.sim.model.site_name2id(center)
+            if sid < 0:
+                raise ValueError(f"missing site {center}")
+            if len(robot.arms) != 1:
+                raise ValueError("RoboCasa proprio packing requires a single arm")
+            arm = robot.arms[0]
+            data = self._env.sim.data
+            center_pos = np.asarray(data.site_xpos[sid], dtype=np.float64).copy()
+            center_R = np.asarray(data.get_site_xmat(center), dtype=np.float64).copy()
+            # Native base_to_eef_pos uses the grip site, while its quaternion
+            # uses the EEF body. Do not substitute the newer site quaternion.
+            fallback_obs = dict(obs_dict)
+            fallback_obs["robot0_eef_pos"] = np.asarray(data.site_xpos[robot.eef_site_id[arm]]).copy()
+            fallback_obs["robot0_eef_quat"] = T.convert_quat(
+                np.asarray(data.get_body_xquat(robot.robot_model.eef_name[arm])), to="xyzw"
+            )
+        except (AttributeError, IndexError, KeyError, ValueError) as exc:
+            raise RuntimeError(
+                "Cannot construct training-frame RoboCasa proprio: native sensors and base-center site are unavailable"
+            ) from exc
+        return _pack_robocasa_proprio(fallback_obs, center_pos, center_R, T.mat2quat(center_R))
+
     def _build_obs(self):
         """Build a unified observation dict with pose, joints, images, timestamps."""
         time_begin = time.perf_counter() * 1000
@@ -897,39 +972,9 @@ class RoboCasaEnv:
         gripper_closure = gripper_qpos[0:1] - gripper_qpos[1:2]
         proprio = np.concatenate([eef_pos, eef_euler, gripper_closure])
 
-        # 14-D RoboCasa proprio (the same layout as the training data):
-        #   [0:3]   base_pos          (m, world)
-        #   [3:7]   base_quat (xyzw)
-        #   [7:10]  ee_pos_rel        (m, base frame) = R_bw @ (eef_world - base_pos)
-        #   [10:13] ee_rot_rel quat[xyz]              = first 3 of quat(R_bw @ R_we)
-        #   [13]    gripper_qpos[0]   (sim m, raw)
-        # Used by the franka_omron_state_delta WM variant.
-        base_pos_world, R_wb = self._get_base_world_pose()  # R_wb := R_world_from_base
-        R_bw = R_wb.T  # R_base_from_world
-        # mujoco wxyz → scipy xyzw for the base quaternion.
-        try:
-            bid = self._env.sim.model.body_name2id("mobilebase0_base")
-            base_quat_wxyz = self._env.sim.data.body_xquat[bid]
-        except Exception:
-            base_quat_wxyz = np.array([1.0, 0.0, 0.0, 0.0])
-        base_quat_xyzw = np.array(
-            [base_quat_wxyz[1], base_quat_wxyz[2], base_quat_wxyz[3], base_quat_wxyz[0]],
-            dtype=np.float64,
-        )
-        ee_pos_rel = R_bw @ (np.asarray(eef_pos, dtype=np.float64) - base_pos_world)
-        # Compose R_be = R_bw @ R_we, take first 3 components (xyz) of its quat.
-        R_we = Rotation.from_quat(eef_quat).as_matrix()
-        ee_rot_rel_quat = Rotation.from_matrix(R_bw @ R_we).as_quat()  # xyzw
-        ee_rot_rel_quat3 = ee_rot_rel_quat[:3]
-        proprio_robocasa = np.concatenate(
-            [
-                base_pos_world.astype(np.float64),
-                base_quat_xyzw,
-                ee_pos_rel.astype(np.float64),
-                ee_rot_rel_quat3.astype(np.float64),
-                np.asarray(gripper_qpos[0:1], dtype=np.float64),
-            ]
-        )
+        # Keep physical/control frames unchanged; only the WM state uses the
+        # training base-center site convention.
+        proprio_robocasa = self._build_robocasa_proprio(obs_dict)
 
         joints = np.array(obs_dict.get("robot0_joint_pos", np.zeros(7)))
 
@@ -1981,7 +2026,7 @@ class RoboCasaEnv:
             if self._lock_base_in_arm_mode:
                 self._restore_base_joints()
 
-    def _reach_apply_orientation_hold(self, sub: np.ndarray) -> np.ndarray:
+    def _reach_apply_orientation_hold(self, sub: np.ndarray, telemetry: dict | None = None) -> np.ndarray:
         """In-place rewrite one OSC sub-step's 12-D layout-A action so
         the EE world rotation is driven back to
         ``self._reach_home_eef_quat`` and the commanded position delta
@@ -2006,6 +2051,8 @@ class RoboCasaEnv:
             returned for convenience.
         :returns: the modified sub-step.
         """
+        if telemetry is not None:
+            telemetry.update(joint_guard_active=False, workspace_clipped=False, position_norm_clipped=False)
         if self._reach_home_eef_quat is None:
             return sub
 
@@ -2056,6 +2103,8 @@ class RoboCasaEnv:
                     scale = float(max(0.0, min(1.0, t_pos)))
 
             if scale < 1.0:
+                if telemetry is not None:
+                    telemetry["workspace_clipped"] = True
                 # Re-encode the projected delta back into the
                 # normalised OSC action space.
                 pos_meters_world_proj = d * scale
@@ -2071,6 +2120,8 @@ class RoboCasaEnv:
         pos = sub[5:8]
         pos_norm = float(np.linalg.norm(pos))
         if pos_norm > _REACH_STEP_MAX_POS_NORM:
+            if telemetry is not None:
+                telemetry["position_norm_clipped"] = True
             sub[5:8] = pos * (_REACH_STEP_MAX_POS_NORM / pos_norm)
 
         # 1b) Joint-singularity guard. If any arm joint is within
@@ -2089,7 +2140,11 @@ class RoboCasaEnv:
         #     almost never fire; it's kept as a defensive backstop.
         qpos, j_lower, j_upper = self._get_arm_joint_pos_and_limits()
         joint_margin = float(np.min(np.minimum(qpos - j_lower, j_upper - qpos)))
+        if telemetry is not None:
+            telemetry["joint_margin_rad"] = joint_margin
         if joint_margin < _REACH_JOINT_LIMIT_MARGIN_RAD:
+            if telemetry is not None:
+                telemetry["joint_guard_active"] = True
             sub[5:8] = 0.0
 
         # 2) Override the rotation channel with a corrective toward

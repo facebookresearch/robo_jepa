@@ -1,0 +1,114 @@
+{
+  "finding": "WM proprio used the floor-level mobilebase0_base body, while native RoboCasa training observables use the elevated mobilebase0_center site. Fix changes WM state packing only.",
+  "old_frame": {
+    "body": "mobilebase0_base",
+    "example_seed": 1,
+    "observed_base_pos_world": [
+      2.325918707350893,
+      -0.8499699641250362,
+      0.0
+    ],
+    "observed_ee_pos_relative": [
+      0.36808754141204997,
+      -0.2689103081466549,
+      1.0712343145118077
+    ],
+    "source": "outputs/search_20261130/scaling_4b_n0064/trial_00001/scene.json"
+  },
+  "correct_frame": {
+    "site": "robot.robot_model.base.correct_naming(\"center\")",
+    "native_observables": [
+      "robot0_base_pos",
+      "robot0_base_quat",
+      "robot0_base_to_eef_pos",
+      "robot0_base_to_eef_quat",
+      "robot0_gripper_qpos"
+    ],
+    "base_translation": "site_xpos[center]",
+    "base_quaternion": "robosuite transform_utils.mat2quat(center site matrix), xyzw",
+    "eef_position": "EEF/grip site position transformed into center-site frame",
+    "eef_rotation": "EEF BODY quaternion transformed into center-site frame, xyz only; not base_to_eef_quat_site",
+    "native_source": "/home/aryannav/mit/envs/envs/robo_jepa/lib/python3.11/site-packages/robosuite/robots/mobile_robot.py",
+    "native_source_lines": "310-376; observable names419, prefix in robots/robot.py385",
+    "quaternion_sign": "Native values preserved; fallback uses robosuite mat2quat nonnegative-w convention rather than scipy free sign"
+  },
+  "xml_evidence": {
+    "path": "/home/aryannav/mit/envs/envs/robo_jepa/lib/python3.11/site-packages/robosuite/models/assets/bases/omron_mobile_base.xml",
+    "fixed_support_pos": [
+      -0.05,
+      0.0,
+      0.5
+    ],
+    "support_pos": [
+      0.05,
+      0.0,
+      0.2
+    ],
+    "center_local_pos": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "center_offset_with_torso_at_reference": [
+      0.0,
+      0.0,
+      0.7
+    ],
+    "torso_joint": {
+      "name": "joint_torso_height",
+      "pos": "0 0 0",
+      "axis": "0 0 1",
+      "type": "slide",
+      "limited": "true",
+      "range": "0 0.34",
+      "damping": "0.01",
+      "armature": "0.0",
+      "frictionloss": "1000",
+      "ref": "0"
+    },
+    "actual_center_height": "body height +0.70m+torso joint displacement; read actual site, never hardcode"
+  },
+  "expected_state_change_when_torso_at_reference": {
+    "base_z_old": 0.0,
+    "base_z_correct": 0.7,
+    "ee_relative_z_old": 1.0712343145118077,
+    "ee_relative_z_correct": 0.3712343145118078
+  },
+  "implementation": {
+    "path": "scripts/deployment/robots/robocasa/robot_env.py",
+    "functions": [
+      "_pack_robocasa_proprio",
+      "RoboCasaEnv._build_robocasa_proprio",
+      "RoboCasaEnv._build_obs"
+    ],
+    "native_preferred": true,
+    "fallback": "Same native center site, grip position site, EEF body orientation; fail clearly if unavailable",
+    "preserved": [
+      "RoboCasaEnv._get_base_world_pose",
+      "task start/goal sampling",
+      "physical/control frames",
+      "joint guards",
+      "workspace bounds",
+      "legacy world pose",
+      "rendered images"
+    ],
+    "sha256": "1cc2611a809f1f01e7a575047999490c2855cc1e2a06ca8e145937b9996a5cc9"
+  },
+  "validation": {
+    "cpu_tests": "experiments.tests.test_robocasa_proprio",
+    "passed": 5,
+    "coverage": [
+      "native layout and sign",
+      "nonidentity yaw and variable torso height",
+      "body/site quaternion distinction",
+      "world translation invariance",
+      "state-delta translation slots",
+      "missing site fails clearly"
+    ]
+  },
+  "limitations": [
+    "Raw training H5/converter was not available locally for independent packing verification. Evidence is repository training-state documentation plus installed native RoboCasa sensors and exact Omron XML.",
+    "Correcting the input convention is justified independently of SR, but performance benefit remains unmeasured."
+  ],
+  "live_verification": "proprio_live_comparison_seed1.json: physical reset poses and goal image hashes unchanged; site height .70000002475724m verified; relative EE quaternion xyz sign reversed to native convention."
+}

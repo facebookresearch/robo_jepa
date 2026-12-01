@@ -1,0 +1,53 @@
+{
+  "reviewed": "prediction_audit.py",
+  "confirmed": [
+    "14-D realized_full consecutive differences are canonical and accepted by franka_omron_state_delta_action_preprocess, then padded; base, quaternion, EE and gripper slots retain their training meanings.",
+    "state_at reconstructs one frame initially, then two-frame context using realized14D delta and teacher-forced observed features/states, matching policy warmup.",
+    "Raw image/pose sequence is goal at0, initialat1, then18 action outcomes; teacher index1..18 targetsindex+1 and diagnosticsindex-1.",
+    "Per-view score averages H,W,C; matches production flattenHWC thennegativeL1. Externalonlybank stage.5 weighting is correct.",
+    "Initial/goal reconstructed non-gripper proprio matches native packed values within~4.5e-8."
+  ],
+  "issues": [
+    {
+      "severity": "controlconfound",
+      "item": "Smooth-only load first roundsLinearsFP16, thenfloats/smooths, thenhalvesALLmodules. Propercontrol shouldloadoriginalFP32\u2192smooth\u2192apply_variant(fp16)LinearsOnly. Rootandowner notified beforeinterpretingcontrol."
+    },
+    {
+      "severity": "scope",
+      "item": "Branch predictions useoneframecontext, nottwoframepolicycontextatstalledstep. Validfixedinputcomparison, notexactreplayofpolicydecision."
+    },
+    {
+      "severity": "scope",
+      "item": "SavedrawMP4H264 islossy; encoderfeatures reconstructedfromvideo differfromoriginalonlinefeatures. Inputdimensions240x320match, so noextraresizeconfounddetected. PNGbranchimagesavoidvideoencodingloss."
+    },
+    {
+      "severity": "assumption",
+      "item": "Full14Dreconstruction assumesbaseposeconstant andfingerqpos symmetric. Endpointchecksvalidateinitial/goal; futurebasepose not independentlyrecordedhere. Approxgrippererror<1e-4m."
+    },
+    {
+      "severity": "interpretation",
+      "item": "Realized-full usesfutureknownstate differences; diagnostic oracleconditioning, notdeployableforwardpredictionofcommand execution. Persistence strong onstalledtrajectories doesnotproveworldmodeluseless."
+    },
+    {
+      "severity": "interpretation",
+      "item": "Dynamicpatchmask is80thpercentile featurechange acrossbothviews, notgroundtruthrobotmotionmask; includescodecnoise andocclusion."
+    }
+  ],
+  "toy_limits": {
+    "momentum": 0.3,
+    "init_std": 0.08,
+    "horizon": 5,
+    "iterations": [
+      4,
+      6
+    ],
+    "runs": 960,
+    "closed_loop": false,
+    "historical_momentum_07_flatrank_scale_after6_from_init03_m": [
+      0.0710646,
+      0.0710646,
+      0.09286581
+    ],
+    "note": "Legacy1\u20133mm scale-collapse example uses.3momentum/.08initial; do notattribute magnitude tohistorical.7/.3recipe."
+  }
+}

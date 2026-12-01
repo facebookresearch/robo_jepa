@@ -1,0 +1,63 @@
+{
+  "context": "exact two lossless observed frames init,before; actual native delta warm-up; substitute actual before features/state",
+  "suffix": "N2048 seed1 recorded second-decision plan; suffix rounded to four decimals in log; first action replaced by exact branch command",
+  "plan": [
+    [
+      0.03579999879002571,
+      0.10849999636411667,
+      0.015599999576807022,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.06639999896287918,
+      0.07400000095367432,
+      0.018699999898672104,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.028999999165534973,
+      0.1378999948501587,
+      0.05139999836683273,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.010499999858438969,
+      0.04820000007748604,
+      0.10339999943971634,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.03319999948143959,
+      0.01720000058412552,
+      0.01489999983459711,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "branches": [
+    "executed",
+    "minusx05",
+    "plusx05",
+    "reverse05",
+    "up05",
+    "up10",
+    "up_forward",
+    "zero"
+  ],
+  "shared_context": "executed branch init and before images/native states reused for every candidate to eliminate tiny rendering differences",
+  "objective": ".5 terminal + .5 mean stage external goal L1; lower better"
+}

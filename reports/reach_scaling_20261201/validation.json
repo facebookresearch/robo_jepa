@@ -1,0 +1,158 @@
+{
+  "source_hashes": {
+    "experiments/runner.py": "f100ae86a1b0b9c8a4fc3e007e7193fe79ddae107915c21b3d17b7dd1e1c5cea",
+    "experiments/instrument.py": "2d4a6f316ae7abe7809ffbc10bbeb6ab3f967958c9ca32fa19cbbf9957b6ccd8",
+    "app/robo_jepa/mpc/mpc_utils.py": "b37dc79ca361516bbeb5d2b10f22a9abaf9970346509dd6e68f69487e2529faa",
+    "scripts/deployment/agents/world_model/policy_client.py": "d6e5bb40afbf0dafd354beb73cb05f7004487629945e0f0e96f0f02a0fecafe1",
+    "scripts/deployment/robots/robocasa/robot_env.py": "1cc2611a809f1f01e7a575047999490c2855cc1e2a06ca8e145937b9996a5cc9",
+    "scripts/deployment/robots/robocasa/blocking_robot_env.py": "ddafcd3debfa3568fe643933fbd8622b33fcb86c7ef8f8edd2cf786c56773377",
+    "scripts/deployment/robots/robocasa/robot_env_server.py": "3fb41d07b9a82a299912f25c60bb7c43be2601994d90754a228e8e0c670de2fb"
+  },
+  "trials": [
+    {
+      "case": "4b_n64",
+      "seed": 13,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 10,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 11,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 12,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 13,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 14,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 15,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 16,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 17,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 18,
+      "verified": true
+    },
+    {
+      "case": "higher_closer",
+      "seed": 19,
+      "verified": true
+    },
+    {
+      "case": "higher_endpoints",
+      "seed": 13,
+      "verified": true
+    },
+    {
+      "case": "lower_100m_n16",
+      "seed": 10,
+      "verified": true
+    },
+    {
+      "case": "lower_100m_n16",
+      "seed": 11,
+      "verified": true
+    },
+    {
+      "case": "lower_100m_n16",
+      "seed": 12,
+      "verified": true
+    },
+    {
+      "case": "lower_100m_n16",
+      "seed": 13,
+      "verified": true
+    },
+    {
+      "case": "lower_100m_n16",
+      "seed": 14,
+      "verified": true
+    },
+    {
+      "case": "lower_100m_n64",
+      "seed": 10,
+      "verified": true
+    },
+    {
+      "case": "lower_100m_n64",
+      "seed": 11,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 10,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 11,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 12,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 13,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 14,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 15,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 16,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 17,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 18,
+      "verified": true
+    },
+    {
+      "case": "n256",
+      "seed": 19,
+      "verified": true
+    }
+  ]
+}

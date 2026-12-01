@@ -1,0 +1,202 @@
+{
+  "pairs": [
+    {
+      "anchor": "blocked",
+      "seed": 1,
+      "config": "baseline_incumbent",
+      "physical_better": false,
+      "actual_cost_better": false,
+      "predicted_cost_better": false,
+      "distance_change_cm": 0.0,
+      "actual_cost_change": 0.0,
+      "predicted_cost_change": 0.0
+    },
+    {
+      "anchor": "blocked",
+      "seed": 101,
+      "config": "baseline_incumbent",
+      "physical_better": true,
+      "actual_cost_better": false,
+      "predicted_cost_better": true,
+      "distance_change_cm": -7.424220069756676,
+      "actual_cost_change": 0.0031147301197052,
+      "predicted_cost_change": -0.002492071688175196
+    },
+    {
+      "anchor": "free",
+      "seed": 1,
+      "config": "baseline_incumbent",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": -19.118494546925902,
+      "actual_cost_change": -0.06185243651270868,
+      "predicted_cost_change": -0.006490916013717651
+    },
+    {
+      "anchor": "free",
+      "seed": 101,
+      "config": "baseline_incumbent",
+      "physical_better": false,
+      "actual_cost_better": false,
+      "predicted_cost_better": true,
+      "distance_change_cm": 12.678106929645558,
+      "actual_cost_change": 0.04127596169710157,
+      "predicted_cost_change": -0.006749723851680739
+    },
+    {
+      "anchor": "near_goal",
+      "seed": 1,
+      "config": "baseline_incumbent",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": -5.964891680644273,
+      "actual_cost_change": -0.014840701594948769,
+      "predicted_cost_change": -0.008352429419755933
+    },
+    {
+      "anchor": "near_goal",
+      "seed": 101,
+      "config": "baseline_incumbent",
+      "physical_better": false,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": 0.8336696902442403,
+      "actual_cost_change": -0.004554627835750585,
+      "predicted_cost_change": -0.0041011556982994
+    },
+    {
+      "anchor": "blocked",
+      "seed": 1,
+      "config": "small_steps",
+      "physical_better": false,
+      "actual_cost_better": true,
+      "predicted_cost_better": false,
+      "distance_change_cm": 3.5227130203141774,
+      "actual_cost_change": -0.007314260303974168,
+      "predicted_cost_change": 0.007130805402994156
+    },
+    {
+      "anchor": "blocked",
+      "seed": 101,
+      "config": "small_steps",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": false,
+      "distance_change_cm": -10.503046418736037,
+      "actual_cost_change": -0.007240439951419847,
+      "predicted_cost_change": 0.0019111700356006789
+    },
+    {
+      "anchor": "free",
+      "seed": 1,
+      "config": "small_steps",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": false,
+      "distance_change_cm": -9.932221552144368,
+      "actual_cost_change": -0.03807178735733033,
+      "predicted_cost_change": 0.011329526454210287
+    },
+    {
+      "anchor": "free",
+      "seed": 101,
+      "config": "small_steps",
+      "physical_better": false,
+      "actual_cost_better": false,
+      "predicted_cost_better": false,
+      "distance_change_cm": 4.556168158778179,
+      "actual_cost_change": 0.01913533583283422,
+      "predicted_cost_change": 0.0009771145880222432
+    },
+    {
+      "anchor": "near_goal",
+      "seed": 1,
+      "config": "small_steps",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": -4.691860880234647,
+      "actual_cost_change": -0.03523015417158604,
+      "predicted_cost_change": -0.009632005728781215
+    },
+    {
+      "anchor": "near_goal",
+      "seed": 101,
+      "config": "small_steps",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": -5.416436243507752,
+      "actual_cost_change": -0.003547271527349946,
+      "predicted_cost_change": -0.005789659917354584
+    },
+    {
+      "anchor": "blocked",
+      "seed": 1,
+      "config": "optimizer",
+      "physical_better": false,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": 2.7909712054955236,
+      "actual_cost_change": -0.0015253573656082153,
+      "predicted_cost_change": -0.01346153169870376
+    },
+    {
+      "anchor": "blocked",
+      "seed": 101,
+      "config": "optimizer",
+      "physical_better": true,
+      "actual_cost_better": false,
+      "predicted_cost_better": true,
+      "distance_change_cm": -1.083083554775055,
+      "actual_cost_change": 0.0004080936312675365,
+      "predicted_cost_change": -0.012173648178577412
+    },
+    {
+      "anchor": "free",
+      "seed": 1,
+      "config": "optimizer",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": -7.206285784618327,
+      "actual_cost_change": -0.011779509484767914,
+      "predicted_cost_change": -0.013075239956378937
+    },
+    {
+      "anchor": "free",
+      "seed": 101,
+      "config": "optimizer",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": -3.269811945035933,
+      "actual_cost_change": -0.011029121279716503,
+      "predicted_cost_change": -0.018332345783710458
+    },
+    {
+      "anchor": "near_goal",
+      "seed": 1,
+      "config": "optimizer",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": -1.0464345165042965,
+      "actual_cost_change": -0.01349142827093601,
+      "predicted_cost_change": -0.013845132663846016
+    },
+    {
+      "anchor": "near_goal",
+      "seed": 101,
+      "config": "optimizer",
+      "physical_better": true,
+      "actual_cost_better": true,
+      "predicted_cost_better": true,
+      "distance_change_cm": -1.0854293518141143,
+      "actual_cost_change": -0.0014021873474121122,
+      "predicted_cost_change": -0.015022775530815116
+    }
+  ]
+}

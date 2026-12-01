@@ -1,0 +1,20 @@
+{
+  "multimodal_mean": {
+    "mean": {
+      "final_distance": 0.30000001192092896,
+      "score": -0.30000001192092896
+    },
+    "best": {
+      "final_distance": 0.0,
+      "score": -0.036502817273139955
+    }
+  },
+  "reward_mask_cancellation": {
+    "mean_stayed_zero_despite_positive_external_elites": true,
+    "relevance": "General objective bug; negativeL1 scores do not normally cancel, so not explanation of currentrobotfailures."
+  },
+  "final_not_best_ever": {
+    "first_iteration_distance": 0.01,
+    "returned_final_iteration_distance": 0.11
+  }
+}

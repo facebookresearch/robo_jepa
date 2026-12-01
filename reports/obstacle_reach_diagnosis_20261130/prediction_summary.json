@@ -1,0 +1,840 @@
+{
+  "variants": {
+    "1b_smooth_fp16_sage": {
+      "all": {
+        "n": 54,
+        "persistence_l1_views": [
+          0.0666717780340049,
+          0.3306011960462288
+        ],
+        "intended_translation_l1_views": [
+          0.09146494452876074,
+          0.3457483254649021
+        ],
+        "realized_translation_l1_views": [
+          0.06380579568859604,
+          0.2566832574429335
+        ],
+        "realized_full_l1_views": [
+          0.060854232525108035,
+          0.23541242242963226
+        ]
+      },
+      "command_error_gt5cm": {
+        "n": 36,
+        "persistence_l1_views": [
+          0.049427279736846685,
+          0.28685252865155536
+        ],
+        "intended_translation_l1_views": [
+          0.09757092926237318,
+          0.37027133173412746
+        ],
+        "realized_translation_l1_views": [
+          0.05665728899960717,
+          0.24247361761000422
+        ],
+        "realized_full_l1_views": [
+          0.05287335042117371,
+          0.21285466560059124
+        ]
+      },
+      "command_error_lt1cm": {
+        "n": 12,
+        "persistence_l1_views": [
+          0.10371297411620617,
+          0.4159395794073741
+        ],
+        "intended_translation_l1_views": [
+          0.0763960297529896,
+          0.27081287031372386
+        ],
+        "realized_translation_l1_views": [
+          0.07640317796419065,
+          0.2692832536995411
+        ],
+        "realized_full_l1_views": [
+          0.07583276679118474,
+          0.2677960967024167
+        ]
+      },
+      "blocked": {
+        "n": 32,
+        "persistence_l1_views": [
+          0.043933306995313615,
+          0.2728207893669605
+        ],
+        "intended_translation_l1_views": [
+          0.09737674542702734,
+          0.368777247145772
+        ],
+        "realized_translation_l1_views": [
+          0.05429317761445418,
+          0.2375087710097432
+        ],
+        "realized_full_l1_views": [
+          0.04990993259707466,
+          0.20204894477501512
+        ]
+      },
+      "tracking": {
+        "n": 15,
+        "persistence_l1_views": [
+          0.10660300105810165,
+          0.43287208875020344
+        ],
+        "intended_translation_l1_views": [
+          0.08120605026682218,
+          0.29102999667326607
+        ],
+        "realized_translation_l1_views": [
+          0.08143622602025667,
+          0.290463716785113
+        ],
+        "realized_full_l1_views": [
+          0.08005244036515553,
+          0.2870093683401744
+        ]
+      },
+      "near_goal": {
+        "n": 11,
+        "persistence_l1_views": [
+          0.09540788355198773,
+          0.3954865580255335
+        ],
+        "intended_translation_l1_views": [
+          0.07371759448539127,
+          0.2659741816195575
+        ],
+        "realized_translation_l1_views": [
+          0.07159770686518062,
+          0.25211849266832526
+        ],
+        "realized_full_l1_views": [
+          0.07137151299552484,
+          0.25138549371199176
+        ]
+      }
+    },
+    "100m_fp16_sdpa": {
+      "all": {
+        "n": 54,
+        "persistence_l1_views": [
+          0.0666717780340049,
+          0.3306011960462288
+        ],
+        "intended_translation_l1_views": [
+          0.1387022859244435,
+          0.34492401502750536
+        ],
+        "realized_translation_l1_views": [
+          0.12019469478616009,
+          0.28594265823011045
+        ],
+        "realized_full_l1_views": [
+          0.11877970507851353,
+          0.273080632366516
+        ]
+      },
+      "command_error_gt5cm": {
+        "n": 36,
+        "persistence_l1_views": [
+          0.049427279736846685,
+          0.28685252865155536
+        ],
+        "intended_translation_l1_views": [
+          0.14146632742550638,
+          0.350873577925894
+        ],
+        "realized_translation_l1_views": [
+          0.11419645282957289,
+          0.266244279841582
+        ],
+        "realized_full_l1_views": [
+          0.1123202931549814,
+          0.24843322858214378
+        ]
+      },
+      "command_error_lt1cm": {
+        "n": 12,
+        "persistence_l1_views": [
+          0.10371297411620617,
+          0.4159395794073741
+        ],
+        "intended_translation_l1_views": [
+          0.13186544055740038,
+          0.3159223770101865
+        ],
+        "realized_translation_l1_views": [
+          0.1318216479072968,
+          0.3152867505947749
+        ],
+        "realized_full_l1_views": [
+          0.13159568111101785,
+          0.31378940989573795
+        ]
+      },
+      "blocked": {
+        "n": 32,
+        "persistence_l1_views": [
+          0.043933306995313615,
+          0.2728207893669605
+        ],
+        "intended_translation_l1_views": [
+          0.14118002890609205,
+          0.3518606163561344
+        ],
+        "realized_translation_l1_views": [
+          0.11195768811739981,
+          0.26073581259697676
+        ],
+        "realized_full_l1_views": [
+          0.10951733915135264,
+          0.2405372536741197
+        ]
+      },
+      "tracking": {
+        "n": 15,
+        "persistence_l1_views": [
+          0.10660300105810165,
+          0.43287208875020344
+        ],
+        "intended_translation_l1_views": [
+          0.1344785342613856,
+          0.33466172218322754
+        ],
+        "realized_translation_l1_views": [
+          0.13458005140225093,
+          0.3335598607858022
+        ],
+        "realized_full_l1_views": [
+          0.13411439557870228,
+          0.3317780435085297
+        ]
+      },
+      "near_goal": {
+        "n": 11,
+        "persistence_l1_views": [
+          0.09540788355198773,
+          0.3954865580255335
+        ],
+        "intended_translation_l1_views": [
+          0.12837198105725375,
+          0.30860672755674884
+        ],
+        "realized_translation_l1_views": [
+          0.1272620917721228,
+          0.30140085924755444
+        ],
+        "realized_full_l1_views": [
+          0.1272007016973062,
+          0.30111702192913403
+        ]
+      }
+    },
+    "4b_fp16_sdpa": {
+      "all": {
+        "n": 54,
+        "persistence_l1_views": [
+          0.0666717780340049,
+          0.3306011960462288
+        ],
+        "intended_translation_l1_views": [
+          0.08968088161890153,
+          0.34707626865969765
+        ],
+        "realized_translation_l1_views": [
+          0.05385136318013624,
+          0.250790616704358
+        ],
+        "realized_full_l1_views": [
+          0.049935246955741336,
+          0.2228136443429523
+        ]
+      },
+      "command_error_gt5cm": {
+        "n": 36,
+        "persistence_l1_views": [
+          0.049427279736846685,
+          0.28685252865155536
+        ],
+        "intended_translation_l1_views": [
+          0.09998447820544243,
+          0.37851063576009536
+        ],
+        "realized_translation_l1_views": [
+          0.04693828714597556,
+          0.2399842172033257
+        ],
+        "realized_full_l1_views": [
+          0.041847769636660814,
+          0.2003967414299647
+        ]
+      },
+      "command_error_lt1cm": {
+        "n": 12,
+        "persistence_l1_views": [
+          0.10371297411620617,
+          0.4159395794073741
+        ],
+        "intended_translation_l1_views": [
+          0.06578002745906512,
+          0.2601930846770604
+        ],
+        "realized_translation_l1_views": [
+          0.06553235619018476,
+          0.25834085792303085
+        ],
+        "realized_full_l1_views": [
+          0.06504874676465988,
+          0.2561814213792483
+        ]
+      },
+      "blocked": {
+        "n": 32,
+        "persistence_l1_views": [
+          0.043933306995313615,
+          0.2728207893669605
+        ],
+        "intended_translation_l1_views": [
+          0.10053762490861118,
+          0.3779780901968479
+        ],
+        "realized_translation_l1_views": [
+          0.04479558678576723,
+          0.23453448060899973
+        ],
+        "realized_full_l1_views": [
+          0.038966876978520304,
+          0.19044040143489838
+        ]
+      },
+      "tracking": {
+        "n": 15,
+        "persistence_l1_views": [
+          0.10660300105810165,
+          0.43287208875020344
+        ],
+        "intended_translation_l1_views": [
+          0.07084264010190963,
+          0.27871994972229003
+        ],
+        "realized_translation_l1_views": [
+          0.07089096133907637,
+          0.2765422989924749
+        ],
+        "realized_full_l1_views": [
+          0.06919101277987162,
+          0.2734290579954783
+        ]
+      },
+      "near_goal": {
+        "n": 11,
+        "persistence_l1_views": [
+          0.09540788355198773,
+          0.3954865580255335
+        ],
+        "intended_translation_l1_views": [
+          0.06342800943688913,
+          0.25757497549057007
+        ],
+        "realized_translation_l1_views": [
+          0.06084392693909732,
+          0.2417143772948872
+        ],
+        "realized_full_l1_views": [
+          0.06066922741857442,
+          0.2397480850869959
+        ]
+      }
+    },
+    "1b_fp16_sage": {
+      "all": {
+        "n": 54,
+        "persistence_l1_views": [
+          0.0666717780340049,
+          0.3306011960462288
+        ],
+        "intended_translation_l1_views": [
+          0.09144589553276698,
+          0.34570844333480905
+        ],
+        "realized_translation_l1_views": [
+          0.063808917792307,
+          0.25667891568607754
+        ],
+        "realized_full_l1_views": [
+          0.06087661593186634,
+          0.2354081118548358
+        ]
+      },
+      "command_error_gt5cm": {
+        "n": 36,
+        "persistence_l1_views": [
+          0.049427279736846685,
+          0.28685252865155536
+        ],
+        "intended_translation_l1_views": [
+          0.09754227474331856,
+          0.3702351939347055
+        ],
+        "realized_translation_l1_views": [
+          0.05665457414256202,
+          0.24247340485453606
+        ],
+        "realized_full_l1_views": [
+          0.05289150934873356,
+          0.2128642313182354
+        ]
+      },
+      "command_error_lt1cm": {
+        "n": 12,
+        "persistence_l1_views": [
+          0.10371297411620617,
+          0.4159395794073741
+        ],
+        "intended_translation_l1_views": [
+          0.07639448530972004,
+          0.2706996835768223
+        ],
+        "realized_translation_l1_views": [
+          0.0763910695289572,
+          0.26925598333279294
+        ],
+        "realized_full_l1_views": [
+          0.07586190197616816,
+          0.2677746055026849
+        ]
+      },
+      "blocked": {
+        "n": 32,
+        "persistence_l1_views": [
+          0.043933306995313615,
+          0.2728207893669605
+        ],
+        "intended_translation_l1_views": [
+          0.09736928157508373,
+          0.3687366982921958
+        ],
+        "realized_translation_l1_views": [
+          0.05429266893770546,
+          0.23752167029306293
+        ],
+        "realized_full_l1_views": [
+          0.04992929269792512,
+          0.20206272089853883
+        ]
+      },
+      "tracking": {
+        "n": 15,
+        "persistence_l1_views": [
+          0.10660300105810165,
+          0.43287208875020344
+        ],
+        "intended_translation_l1_views": [
+          0.08120201379060746,
+          0.2909638335307439
+        ],
+        "realized_translation_l1_views": [
+          0.08144412909944852,
+          0.29043554663658144
+        ],
+        "realized_full_l1_views": [
+          0.08008301531275114,
+          0.28699055810769397
+        ]
+      },
+      "near_goal": {
+        "n": 11,
+        "persistence_l1_views": [
+          0.09540788355198773,
+          0.3954865580255335
+        ],
+        "intended_translation_l1_views": [
+          0.07367061349478635,
+          0.26589236882599915
+        ],
+        "realized_translation_l1_views": [
+          0.07156840440901843,
+          0.2521575161001899
+        ],
+        "realized_full_l1_views": [
+          0.07140314985405315,
+          0.25134533779187634
+        ]
+      }
+    },
+    "1b_smooth_int8_sage": {
+      "all": {
+        "n": 54,
+        "persistence_l1_views": [
+          0.0666717780340049,
+          0.3306011960462288
+        ],
+        "intended_translation_l1_views": [
+          0.0979517657585718,
+          0.3457462864893454
+        ],
+        "realized_translation_l1_views": [
+          0.07179486247952338,
+          0.25725604869701246
+        ],
+        "realized_full_l1_views": [
+          0.06882705725729465,
+          0.23591279376436164
+        ]
+      },
+      "command_error_gt5cm": {
+        "n": 36,
+        "persistence_l1_views": [
+          0.049427279736846685,
+          0.28685252865155536
+        ],
+        "intended_translation_l1_views": [
+          0.10425238187114398,
+          0.3701465701063474
+        ],
+        "realized_translation_l1_views": [
+          0.06546927522867918,
+          0.24319673743512896
+        ],
+        "realized_full_l1_views": [
+          0.06168588582012388,
+          0.2136402287416988
+        ]
+      },
+      "command_error_lt1cm": {
+        "n": 12,
+        "persistence_l1_views": [
+          0.10371297411620617,
+          0.4159395794073741
+        ],
+        "intended_translation_l1_views": [
+          0.08245303699125846,
+          0.2712441111604373
+        ],
+        "realized_translation_l1_views": [
+          0.08266783567766349,
+          0.26952799657980603
+        ],
+        "realized_full_l1_views": [
+          0.08199082408100367,
+          0.26755792647600174
+        ]
+      },
+      "blocked": {
+        "n": 32,
+        "persistence_l1_views": [
+          0.043933306995313615,
+          0.2728207893669605
+        ],
+        "intended_translation_l1_views": [
+          0.10425527766346931,
+          0.36867290548980236
+        ],
+        "realized_translation_l1_views": [
+          0.06341825693380088,
+          0.23827278334647417
+        ],
+        "realized_full_l1_views": [
+          0.059038233710452914,
+          0.20286316191777587
+        ]
+      },
+      "tracking": {
+        "n": 15,
+        "persistence_l1_views": [
+          0.10660300105810165,
+          0.43287208875020344
+        ],
+        "intended_translation_l1_views": [
+          0.08704474195837975,
+          0.2915990928808848
+        ],
+        "realized_translation_l1_views": [
+          0.08748442232608795,
+          0.2908907890319824
+        ],
+        "realized_full_l1_views": [
+          0.08600813175241152,
+          0.28708566427230836
+        ]
+      },
+      "near_goal": {
+        "n": 11,
+        "persistence_l1_views": [
+          0.09540788355198773,
+          0.3954865580255335
+        ],
+        "intended_translation_l1_views": [
+          0.07993320409547199,
+          0.26601349494673987
+        ],
+        "realized_translation_l1_views": [
+          0.07794312861832706,
+          0.2523607069795782
+        ],
+        "realized_full_l1_views": [
+          0.07771728831258687,
+          0.2515354793180119
+        ]
+      }
+    },
+    "1b_fp16_sdpa": {
+      "all": {
+        "n": 54,
+        "persistence_l1_views": [
+          0.0666717780340049,
+          0.3306011960462288
+        ],
+        "intended_translation_l1_views": [
+          0.09135385106007259,
+          0.3457785102504271
+        ],
+        "realized_translation_l1_views": [
+          0.06369952029652065,
+          0.25663017840297137
+        ],
+        "realized_full_l1_views": [
+          0.060751040293662635,
+          0.23541112740834555
+        ]
+      },
+      "command_error_gt5cm": {
+        "n": 36,
+        "persistence_l1_views": [
+          0.049427279736846685,
+          0.28685252865155536
+        ],
+        "intended_translation_l1_views": [
+          0.09744224945704143,
+          0.3702405078543557
+        ],
+        "realized_translation_l1_views": [
+          0.05651766755100754,
+          0.24231518515282208
+        ],
+        "realized_full_l1_views": [
+          0.05274056519071261,
+          0.21284458289543787
+        ]
+      },
+      "command_error_lt1cm": {
+        "n": 12,
+        "persistence_l1_views": [
+          0.10371297411620617,
+          0.4159395794073741
+        ],
+        "intended_translation_l1_views": [
+          0.07635815565784772,
+          0.2710149772465229
+        ],
+        "realized_translation_l1_views": [
+          0.07636897793660562,
+          0.269493892788887
+        ],
+        "realized_full_l1_views": [
+          0.07583116429547469,
+          0.2679634305338065
+        ]
+      },
+      "blocked": {
+        "n": 32,
+        "persistence_l1_views": [
+          0.043933306995313615,
+          0.2728207893669605
+        ],
+        "intended_translation_l1_views": [
+          0.09729292918927968,
+          0.3688270151615143
+        ],
+        "realized_translation_l1_views": [
+          0.054128326824866235,
+          0.23740584263578057
+        ],
+        "realized_full_l1_views": [
+          0.04974913119804114,
+          0.20205447729676962
+        ]
+      },
+      "tracking": {
+        "n": 15,
+        "persistence_l1_views": [
+          0.10660300105810165,
+          0.43287208875020344
+        ],
+        "intended_translation_l1_views": [
+          0.0811494380235672,
+          0.2911510974168777
+        ],
+        "realized_translation_l1_views": [
+          0.08139252290129662,
+          0.2906718909740448
+        ],
+        "realized_full_l1_views": [
+          0.08001108119885127,
+          0.28705399533112846
+        ]
+      },
+      "near_goal": {
+        "n": 11,
+        "persistence_l1_views": [
+          0.09540788355198773,
+          0.3954865580255335
+        ],
+        "intended_translation_l1_views": [
+          0.0736446123231541,
+          0.2661545371467417
+        ],
+        "realized_translation_l1_views": [
+          0.07155491784214973,
+          0.2523333172906529
+        ],
+        "realized_full_l1_views": [
+          0.07136243310841647,
+          0.2513574334708127
+        ]
+      }
+    }
+  },
+  "ranking": {
+    "1b_smooth_fp16_sage": [
+      {
+        "frame_index": 1,
+        "spearman": 0.999896996887017,
+        "top1_reference": 64,
+        "top1_variant": 64,
+        "top10_overlap": 10,
+        "score_mae": 4.670687485486269e-05,
+        "reference_score_std": 0.015963146463036537,
+        "reference_score_regret_of_variant_top1": 0.0
+      },
+      {
+        "frame_index": 8,
+        "spearman": 0.9998855520966855,
+        "top1_reference": 77,
+        "top1_variant": 77,
+        "top10_overlap": 10,
+        "score_mae": 4.4374726712703705e-05,
+        "reference_score_std": 0.014576499350368977,
+        "reference_score_regret_of_variant_top1": 0.0
+      }
+    ],
+    "100m_fp16_sdpa": [
+      {
+        "frame_index": 1,
+        "spearman": 0.9665297106757005,
+        "top1_reference": 64,
+        "top1_variant": 94,
+        "top10_overlap": 8,
+        "score_mae": 0.03133902698755264,
+        "reference_score_std": 0.015963146463036537,
+        "reference_score_regret_of_variant_top1": 0.004498898983001709
+      },
+      {
+        "frame_index": 8,
+        "spearman": 0.9260323200878959,
+        "top1_reference": 77,
+        "top1_variant": 37,
+        "top10_overlap": 3,
+        "score_mae": 0.03353866934776306,
+        "reference_score_std": 0.014576499350368977,
+        "reference_score_regret_of_variant_top1": 0.0025797635316848755
+      }
+    ],
+    "4b_fp16_sdpa": [
+      {
+        "frame_index": 1,
+        "spearman": 0.9840745742537997,
+        "top1_reference": 64,
+        "top1_variant": 67,
+        "top10_overlap": 7,
+        "score_mae": 0.00198179017752409,
+        "reference_score_std": 0.015963146463036537,
+        "reference_score_regret_of_variant_top1": 0.0021726787090301514
+      },
+      {
+        "frame_index": 8,
+        "spearman": 0.9830102087529756,
+        "top1_reference": 77,
+        "top1_variant": 77,
+        "top10_overlap": 8,
+        "score_mae": 0.002417653100565076,
+        "reference_score_std": 0.014576499350368977,
+        "reference_score_regret_of_variant_top1": 0.0
+      }
+    ],
+    "1b_fp16_sage": [
+      {
+        "frame_index": 1,
+        "spearman": 1.0,
+        "top1_reference": 64,
+        "top1_variant": 64,
+        "top10_overlap": 10,
+        "score_mae": 0.0,
+        "reference_score_std": 0.015963146463036537,
+        "reference_score_regret_of_variant_top1": 0.0
+      },
+      {
+        "frame_index": 8,
+        "spearman": 1.0,
+        "top1_reference": 77,
+        "top1_variant": 77,
+        "top10_overlap": 10,
+        "score_mae": 0.0,
+        "reference_score_std": 0.014576499350368977,
+        "reference_score_regret_of_variant_top1": 0.0
+      }
+    ],
+    "1b_smooth_int8_sage": [
+      {
+        "frame_index": 1,
+        "spearman": 0.9989985808459989,
+        "top1_reference": 64,
+        "top1_variant": 64,
+        "top10_overlap": 10,
+        "score_mae": 0.005207949783653021,
+        "reference_score_std": 0.015963146463036537,
+        "reference_score_regret_of_variant_top1": 0.0
+      },
+      {
+        "frame_index": 8,
+        "spearman": 0.9991759750961361,
+        "top1_reference": 77,
+        "top1_variant": 77,
+        "top10_overlap": 10,
+        "score_mae": 0.003959342837333679,
+        "reference_score_std": 0.014576499350368977,
+        "reference_score_regret_of_variant_top1": 0.0
+      }
+    ],
+    "1b_fp16_sdpa": [
+      {
+        "frame_index": 1,
+        "spearman": 0.9998741073063542,
+        "top1_reference": 64,
+        "top1_variant": 64,
+        "top10_overlap": 10,
+        "score_mae": 9.245029650628567e-05,
+        "reference_score_std": 0.015963146463036537,
+        "reference_score_regret_of_variant_top1": 0.0
+      },
+      {
+        "frame_index": 8,
+        "spearman": 0.9996223219190624,
+        "top1_reference": 77,
+        "top1_variant": 77,
+        "top10_overlap": 10,
+        "score_mae": 9.409280028194189e-05,
+        "reference_score_std": 0.014576499350368977,
+        "reference_score_regret_of_variant_top1": 0.0
+      }
+    ]
+  },
+  "limitations": [
+    "Compressed recorded MP4 frames used for retrospective teacher forcing and fixed bank; identical features across all variants.",
+    "Reconstructed native state assumes fixed base center and symmetric finger positions; endpoint non-gripper errors <5e-8, finger errors <=7.2e-5m.",
+    "Candidate bank contains128 identical sequences, including9 deterministicprobes; noCEMrefinement and no groundtruthsimrolloutforbank.",
+    "Teacher force usespolicytwoframecontext; initial branchtest hasoneframe, separately exactcontext2+horizonbranchtest."
+  ]
+}

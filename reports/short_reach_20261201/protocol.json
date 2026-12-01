@@ -1,0 +1,20 @@
+{
+  "development_seeds": [
+    0,
+    1,
+    2
+  ],
+  "confirmation_seeds": [
+    3,
+    4,
+    5
+  ],
+  "success": "final goal-image-pose distance <= 0.05 m",
+  "screening": "initial 1B/N64 feasibility; preserve both successes and failures; select on feasibility, runtime and actual obstacle overlap; then paired N16/N64 and 100M/1B",
+  "common": "FP16 Sage B16, corrected native proprio, gaussian/best, stage .5, elites25% min4, CEM4/2, repeat1, views1/0",
+  "source_checkout": "../robo_jepa_short_reach_20261201",
+  "source_initial": "source.patch",
+  "source_with_optional_height": "source_upper_endpoints.patch",
+  "note": "Exploratory task development, not unbiased SR or pure parameter-count scaling. Toaster pilot has straight EEF path clear of obstacle bbox and is treated as reach control.",
+  "direct_controller_diagnostic": "With privileged rendered-goal coordinates, greedy straight-to-goal control succeeds on upper-endpoint seed0 by step4 (5cm) / step5 (~1mm), sliding up across the fixture. This is an easier visual-control test, not evidence that explicit obstacle route planning is necessary."
+}

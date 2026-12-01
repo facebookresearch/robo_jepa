@@ -1,0 +1,557 @@
+{
+  "configuration": {
+    "task": "obstacle_reach",
+    "model_size": "1b",
+    "trials": 10,
+    "seed": 10,
+    "scene": 0,
+    "models_dir": "/home/aryannav/mit/courses/fall2026/robojepa/models",
+    "checkpoint_step": "300k",
+    "checkpoint_dir": null,
+    "output": "<new output directory>",
+    "samples": 64,
+    "batch_size": 16,
+    "planning_steps": 8,
+    "horizon": 2,
+    "cem_iterations": 4,
+    "later_cem_iterations": 2,
+    "elite_fraction": 0.25,
+    "min_elites": 4,
+    "proposal_distribution": "gaussian",
+    "final_selection": "best",
+    "stage_cost_weight": 0.5,
+    "maxnorm": 0.12,
+    "robot_init_std": 0.07,
+    "momentum_std": 0.3,
+    "action_repeat": 1,
+    "success_distance": 0.05,
+    "success_reference": "goal_pose",
+    "object": "banana",
+    "reach_min_distance": 0.2,
+    "reach_max_distance": 0.35,
+    "obstacle_clearance": 0.01,
+    "obstacle_direction": "left_to_right",
+    "obstacle_endpoint_below_top": 0.02,
+    "obstacle_class": "CoffeeMachine",
+    "gpu": "0",
+    "port": 7410,
+    "master_port": 29641,
+    "startup_timeout": 600,
+    "trial_timeout": 14400,
+    "flops": "off",
+    "quant": "fp16",
+    "quant_load_cpu": true,
+    "fast_planner": true,
+    "raw_video_only": true,
+    "view_weights": [
+      1.0,
+      0.0
+    ],
+    "elites": 16,
+    "attn": "sage",
+    "embodiment_id": 3,
+    "schema_version": 2
+  },
+  "changes_vs_n64_baseline": {
+    "obstacle_clearance": {
+      "baseline": 0.03,
+      "winner": 0.01
+    },
+    "obstacle_endpoint_below_top": {
+      "baseline": 0.05,
+      "winner": 0.02
+    }
+  },
+  "episodes": [
+    {
+      "seed": 10,
+      "success": true,
+      "final_cm": 2.100015948480107,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 10,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 10,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1509695749387676,
+        -0.4285572812253496,
+        1.2618453215796377,
+        -3.1092031265156796,
+        -0.27363392512167817,
+        1.6313284601386115,
+        0.04013404711002262
+      ],
+      "actual_goal_pose": [
+        2.4890280147998856,
+        -0.4322640837584741,
+        1.2791019233803833,
+        -3.102949425723513,
+        -0.2785830299547434,
+        1.6294030237237918,
+        0.040503168240704795
+      ],
+      "sampled_start_world": [
+        2.151585621776135,
+        -0.42925140014511015,
+        1.2601634650735376
+      ],
+      "sampled_goal_world": [
+        2.488356541614643,
+        -0.43387623046726226,
+        1.264003154143056
+      ],
+      "start_reset_residual_m": 0.0019209258412835682,
+      "goal_reset_residual_m": 0.015199485143577577,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_10/trial_00010"
+    },
+    {
+      "seed": 11,
+      "success": true,
+      "final_cm": 1.8081959843337765,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 11,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 11,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1727184695245962,
+        -0.4733712138725669,
+        1.2812025237362863,
+        -3.109152778455017,
+        -0.26634599799750713,
+        1.6339017797884905,
+        0.040282406805790844
+      ],
+      "actual_goal_pose": [
+        2.4999135008077418,
+        -0.4054281071697265,
+        1.260370903629913,
+        -3.1121052871719916,
+        -0.2951491869962377,
+        1.631880792269036,
+        0.04000000002767601
+      ],
+      "sampled_start_world": [
+        2.1727612258421654,
+        -0.4718142418156717,
+        1.2814766601506518
+      ],
+      "sampled_goal_world": [
+        2.4998360022443977,
+        -0.3995693626087199,
+        1.2767180839822132
+      ],
+      "start_reset_residual_m": 0.0015814995612790088,
+      "goal_reset_residual_m": 0.017341691595036256,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_11/trial_00011"
+    },
+    {
+      "seed": 12,
+      "success": true,
+      "final_cm": 3.201380845999488,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 12,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 12,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1665303457677694,
+        -0.43099706740095894,
+        1.2833568943528508,
+        -3.1109185206438354,
+        -0.29175568523705153,
+        1.63178860901561,
+        0.040000000110529725
+      ],
+      "actual_goal_pose": [
+        2.4822191848551203,
+        -0.5082765679041089,
+        1.261527693915214,
+        -3.1054186744384693,
+        -0.27701759907850243,
+        1.63292443177601,
+        0.04019106671668847
+      ],
+      "sampled_start_world": [
+        2.1705754533653607,
+        -0.42669145664297237,
+        1.2554543233771822
+      ],
+      "sampled_goal_world": [
+        2.4817927016735624,
+        -0.5085680111784867,
+        1.2604939983825942
+      ],
+      "start_reset_residual_m": 0.028552482587164887,
+      "goal_reset_residual_m": 0.0011555749826341474,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_12/trial_00012"
+    },
+    {
+      "seed": 13,
+      "success": true,
+      "final_cm": 4.724162584529255,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 13,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 13,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1730865936681045,
+        -0.4470464131211278,
+        1.2804992923128322,
+        -3.1201208046970152,
+        -0.27712648858123035,
+        1.6396434388105674,
+        0.03895314962740182
+      ],
+      "actual_goal_pose": [
+        2.477138966699418,
+        -0.4277249666438053,
+        1.2789891018830999,
+        -3.0997752859512464,
+        -0.2770288250912434,
+        1.628178210724173,
+        0.04226544127084585
+      ],
+      "sampled_start_world": [
+        2.1748982227800373,
+        -0.45155935584883944,
+        1.2282479090608602
+      ],
+      "sampled_goal_world": [
+        2.4757172250802966,
+        -0.431507013323442,
+        1.2396502651052708
+      ],
+      "start_reset_residual_m": 0.052476992400356755,
+      "goal_reset_residual_m": 0.03954577233754568,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_13/trial_00013"
+    },
+    {
+      "seed": 14,
+      "success": true,
+      "final_cm": 0.7308665609036408,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 14,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 14,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.167983408756732,
+        -0.44039352196344944,
+        1.2813547645757741,
+        -3.1097411140680227,
+        -0.2792674807686861,
+        1.6339179430650934,
+        0.03964333815772768
+      ],
+      "actual_goal_pose": [
+        2.4799685972758128,
+        -0.4113588348854768,
+        1.2787182813108087,
+        -3.0959463862905867,
+        -0.2876088132522261,
+        1.6225640252815534,
+        0.043243748230207414
+      ],
+      "sampled_start_world": [
+        2.16836012460052,
+        -0.44131140629587706,
+        1.2707263708167866
+      ],
+      "sampled_goal_world": [
+        2.4782778760065165,
+        -0.4143451338300928,
+        1.2293561113463907
+      ],
+      "start_reset_residual_m": 0.010674573896859097,
+      "goal_reset_residual_m": 0.049481222497135526,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_14/trial_00014"
+    },
+    {
+      "seed": 15,
+      "success": true,
+      "final_cm": 4.171412010987844,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 15,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 15,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1613647620465235,
+        -0.4299459234787305,
+        1.2915106434712902,
+        -3.110708716488961,
+        -0.2913334625568025,
+        1.6316722591027601,
+        0.04000000012856218
+      ],
+      "actual_goal_pose": [
+        2.4724950082965536,
+        -0.5207509611911667,
+        1.3064236022011617,
+        -3.104384701013249,
+        -0.2716514691329823,
+        1.6316130703413636,
+        0.04025967453152457
+      ],
+      "sampled_start_world": [
+        2.1654528404467293,
+        -0.4254716652657779,
+        1.216738793239645
+      ],
+      "sampled_goal_world": [
+        2.4720238301696704,
+        -0.5214372823527635,
+        1.3076198404018415
+      ],
+      "start_reset_residual_m": 0.07504826641588067,
+      "goal_reset_residual_m": 0.0014574057077129986,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_15/trial_00015"
+    },
+    {
+      "seed": 16,
+      "success": true,
+      "final_cm": 1.5432199755393805,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 16,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 16,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1773481501835334,
+        -0.6294472960805472,
+        1.2789888583382272,
+        -3.107176168316645,
+        -0.2796037961024487,
+        1.6310640954929,
+        0.040270275321899696
+      ],
+      "actual_goal_pose": [
+        2.4806509553991702,
+        -0.5093973180332405,
+        1.2710365639125087,
+        -3.10492369868994,
+        -0.2755667182075543,
+        1.6328843441422,
+        0.04019106273294672
+      ],
+      "sampled_start_world": [
+        2.177331013430741,
+        -0.6295156889712034,
+        1.2772773542422933
+      ],
+      "sampled_goal_world": [
+        2.4801328691284485,
+        -0.509853937469464,
+        1.2697372983553896
+      ],
+      "start_reset_residual_m": 0.0017129557864075475,
+      "goal_reset_residual_m": 0.0014713958275608193,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_16/trial_00016"
+    },
+    {
+      "seed": 17,
+      "success": true,
+      "final_cm": 2.3986899116572666,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 17,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 17,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1648583501400336,
+        -0.42414896248424044,
+        1.2814440588863607,
+        -3.1162281444690816,
+        -0.30588557899633484,
+        1.6362183588069383,
+        0.044120213128439265
+      ],
+      "actual_goal_pose": [
+        2.4863016840052903,
+        -0.496045677194835,
+        1.2492938061134866,
+        -3.1060194240044683,
+        -0.2787316253736014,
+        1.632974927543072,
+        0.04018287969888967
+      ],
+      "sampled_start_world": [
+        2.1700224489805113,
+        -0.4185676119318918,
+        1.3001053954441386
+      ],
+      "sampled_goal_world": [
+        2.485989893902634,
+        -0.4961218614269661,
+        1.2485990199619512
+      ],
+      "start_reset_residual_m": 0.020153774083039443,
+      "goal_reset_residual_m": 0.0007653397296005904,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_17/trial_00017"
+    },
+    {
+      "seed": 18,
+      "success": true,
+      "final_cm": 2.0203719724302123,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 18,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 18,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1757397375587577,
+        -0.49320730732895,
+        1.2794381955756744,
+        -3.1089213364178554,
+        -0.27313469013842817,
+        1.631601229998362,
+        0.04018216181713825
+      ],
+      "actual_goal_pose": [
+        2.4799142355836032,
+        -0.4646981262427775,
+        1.2883235423965445,
+        -3.104736202833375,
+        -0.274418880156581,
+        1.632668680996721,
+        0.040153453063288554
+      ],
+      "sampled_start_world": [
+        2.1762181236375553,
+        -0.4939172865094983,
+        1.277696447290732
+      ],
+      "sampled_goal_world": [
+        2.4793861868068645,
+        -0.46527091637279877,
+        1.2869992639358587
+      ],
+      "start_reset_residual_m": 0.0019407758153118218,
+      "goal_reset_residual_m": 0.0015364366192919235,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_18/trial_00018"
+    },
+    {
+      "seed": 19,
+      "success": true,
+      "final_cm": 1.5826985206605728,
+      "task": {
+        "init": {
+          "seed": 0,
+          "reach_task_seed": 19,
+          "mode": "init"
+        },
+        "goal": {
+          "seed": 0,
+          "reach_task_seed": 19,
+          "mode": "goal"
+        }
+      },
+      "actual_start_pose": [
+        2.1712172551647657,
+        -0.4679511098620521,
+        1.2969086269731593,
+        -3.110733906412497,
+        -0.2632480712080649,
+        1.6329151871318743,
+        0.04022681690828922
+      ],
+      "actual_goal_pose": [
+        2.5168287994875853,
+        -0.4433833618805764,
+        1.2462239360806973,
+        -3.1062062412778566,
+        -0.2792593537382486,
+        1.633023763198462,
+        0.04013458193657562
+      ],
+      "sampled_start_world": [
+        2.1720044357370587,
+        -0.4696315888763292,
+        1.2963741010807879
+      ],
+      "sampled_goal_world": [
+        2.516529344847965,
+        -0.4433405628042809,
+        1.2459136675220726
+      ],
+      "start_reset_residual_m": 0.0019311605061301661,
+      "goal_reset_residual_m": 0.0004333259980579029,
+      "fixture_top_z": 1.283,
+      "source_trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/reach_perfect_20261201/higher_closer/seed_19/trial_00019"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "task_seeds": [
+    13,
+    14,
+    15
+  ],
+  "planner_seeds": [
+    13,
+    14,
+    15
+  ],
+  "samples": 16,
+  "model": "1b",
+  "direction": "left_to_right",
+  "condition": "Run after full N64 benchmark, provided it achieves at least5/10. Same settings except candidate count/derived elite count, seed range and output. Seeds chosen before observing their N64 outcomes.",
+  "selection": "all three selected seeds included regardless of outcome"
+}

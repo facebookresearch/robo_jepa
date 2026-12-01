@@ -1,0 +1,75 @@
+[robosuite WARNING] Could not import robosuite_models. Some robots may not be available. If you want to use these robots, please install robosuite_models from source (https://github.com/ARISE-Initiative/robosuite_models) or through pip install. (__init__.py:30)
+[robosuite WARNING] Could not load the mink-based whole-body IK. Make sure you install related import properly (e.g. pip install mink==0.0.5), otherwise you will not be able to use the default IK controller setting for GR1 robot. (__init__.py:40)
+WARNING: mimicgen environments not imported since mimicgen is not installed!
+/home/aryannav/mit/envs/envs/robo_jepa/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+..............usage: python -m unittest calibrate [-h] --model-size
+                                    {22m,50m,100m,300m,1b,2b,4b,8b}
+                                    [--models-dir MODELS_DIR]
+                                    [--checkpoint-step CHECKPOINT_STEP]
+                                    [--checkpoint-dir CHECKPOINT_DIR]
+                                    [--holdout-data HOLDOUT_DATA]
+                                    [--n-clips N_CLIPS]
+                                    [--clip-seed CLIP_SEED]
+                                    [--batch-size BATCH_SIZE] [--out OUT]
+                                    [--force]
+python -m unittest calibrate: error: the following arguments are required: --model-size
+..........--quant w8a8_fused: FLOP counting turned off (use the fp run's FLOPs)
+usage: python -m unittest run [-h]
+                              [--task {reach,object_reach,obstacle_reach,push}]
+                              [--model-size {22m,50m,100m,300m,1b,2b,4b,8b}]
+                              [--preset {legacy,smoke,full}] [--trials TRIALS]
+                              [--defer-camera-rendering] [--seed SEED]
+                              [--planner-seed-offset PLANNER_SEED_OFFSET]
+                              [--scene SCENE] [--models-dir MODELS_DIR]
+                              [--checkpoint-step CHECKPOINT_STEP]
+                              [--checkpoint-dir CHECKPOINT_DIR] --output
+                              OUTPUT [--samples SAMPLES [SAMPLES ...]]
+                              [--batch-size BATCH_SIZE]
+                              [--planning-steps PLANNING_STEPS]
+                              [--horizon HORIZON]
+                              [--cem-iterations CEM_ITERATIONS]
+                              [--later-cem-iterations LATER_CEM_ITERATIONS]
+                              [--elite-fraction ELITE_FRACTION]
+                              [--min-elites MIN_ELITES]
+                              [--proposal-distribution {legacy,gaussian}]
+                              [--final-selection {mean,best}]
+                              [--stage-cost-weight STAGE_COST_WEIGHT]
+                              [--maxnorm MAXNORM] [--init-std INIT_STD]
+                              [--running-cost]
+                              [--robot-init-std ROBOT_INIT_STD]
+                              [--momentum-std MOMENTUM_STD]
+                              [--action-repeat ACTION_REPEAT]
+                              [--view-weights EXTERNAL WRIST]
+                              [--success-distance SUCCESS_DISTANCE]
+                              [--success-reference {goal_pose,target}]
+                              [--object OBJECT]
+                              [--reach-min-distance REACH_MIN_DISTANCE]
+                              [--reach-max-distance REACH_MAX_DISTANCE]
+                              [--obstacle-clearance OBSTACLE_CLEARANCE]
+                              [--obstacle-direction {random,left_to_right,right_to_left}]
+                              [--obstacle-endpoint-below-top OBSTACLE_ENDPOINT_BELOW_TOP]
+                              [--obstacle-class OBSTACLE_CLASS] [--gpu GPU]
+                              [--port PORT] [--master-port MASTER_PORT]
+                              [--startup-timeout STARTUP_TIMEOUT]
+                              [--trial-timeout TRIAL_TIMEOUT]
+                              [--flops {off,once,all}]
+                              [--quant {none,fp16,w8a16,w8a8,w8a8_fused,w8a8_fake,w8a8_smooth}]
+                              [--quant-load-cpu | --no-quant-load-cpu]
+                              [--smooth-alpha SMOOTH_ALPHA]
+                              [--calib-stats CALIB_STATS] [--attn {sdpa,sage}]
+                              [--fast-planner | --no-fast-planner]
+                              [--report | --no-report]
+                              [--raw-video-only | --no-raw-video-only]
+                              [--resume] [--dry-run]
+python -m unittest run: error: argument --quant: invalid choice: 'int4' (choose from 'none', 'fp16', 'w8a16', 'w8a8', 'w8a8_fused', 'w8a8_fake', 'w8a8_smooth')
+...s.--quant w8a8_smooth: FLOP counting turned off (use the fp run's FLOPs)
+--quant w8a8_fused: FLOP counting turned off (use the fp run's FLOPs)
+--quant w8a8_smooth: FLOP counting turned off (use the fp run's FLOPs)
+--quant w8a8_smooth: FLOP counting turned off (use the fp run's FLOPs)
+..Completed 2/3; SR=0.5; progress=0.5
+.................................
+----------------------------------------------------------------------
+Ran 64 tests in 2.556s
+
+OK (skipped=1)

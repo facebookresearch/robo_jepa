@@ -1,0 +1,36 @@
+{
+  "resolved_paths": {
+    "100m": "/media/aryannav/T7 Touch/robojepa/vjepa2_1_vitG_384_target_only.pt",
+    "1b": "/media/aryannav/T7 Touch/robojepa/vjepa2_1_vitG_384_target_only.pt"
+  },
+  "sha256": "719da5dd16dcae0b19dc00509bac7ea244ef6fa71512eb2d8728aa475132ef58",
+  "config": {
+    "100m": {
+      "encoder_layernorm": true,
+      "encoder_version": "v21"
+    },
+    "1b": {
+      "encoder_layernorm": true,
+      "encoder_version": "v21"
+    }
+  },
+  "preprocessing": "WorldModel.encode size240x320, ImageNet normalization, fp16 autocast, same lossless PNG",
+  "goal_feature_reencode_checks": {
+    "free": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "exact_equal": true
+    },
+    "blocked": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "exact_equal": true
+    },
+    "near_goal": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "exact_equal": true
+    }
+  },
+  "attention_note": "Sage patches predictor modules.attention; measured identical-input encoder outputs bound any backend difference."
+}

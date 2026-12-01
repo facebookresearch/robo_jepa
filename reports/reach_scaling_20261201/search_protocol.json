@@ -1,0 +1,58 @@
+{
+  "objective": "Find a simple reproducible ObstacleReach start distribution reaching 10/10 observed final successes; separately test whether samples or model capacity rescue existing failures.",
+  "baseline": "../start_configs_20261201/left_to_right_1b_n64",
+  "benchmark_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "failure_screen_seeds": [
+    13,
+    17,
+    19
+  ],
+  "success": "final goal-image-pose distance <= 0.05 m after 8 actions",
+  "scaling_checks": [
+    {
+      "model": "1b",
+      "samples": 256,
+      "batch_size": 16
+    },
+    {
+      "model": "4b",
+      "samples": 64,
+      "batch_size": 8
+    }
+  ],
+  "geometry_candidates_if_needed": [
+    {
+      "name": "higher_endpoints",
+      "endpoint_below_top_m": 0.02,
+      "clearance_m": 0.03
+    },
+    {
+      "name": "higher_closer",
+      "endpoint_below_top_m": 0.02,
+      "clearance_m": 0.01
+    }
+  ],
+  "selection": "Use the three known failures for efficient development screening, then evaluate all ten seeds for any candidate claiming 10/10. Record every tested candidate, all failures and runtime. No seed substitution. If further geometry changes are needed, record them before running.",
+  "interpretation": "The ten seeds are a development benchmark; tuning on failures is not an untouched holdout. 10/10 observed does not prove perfect true SR. Raised endpoints may reduce obstacle-route difficulty. Larger model checkpoints differ in training duration.",
+  "adaptive_update": {
+    "n256": "Screen seeds13,17,19 all rescued. Expanded in ascending seed order; seed10 passed, seed11 failed. Stop scheduling after already-running seed12 completes. No10/10 claim or imputed outcomes for unrun seeds.",
+    "next_screen_seeds": [
+      13,
+      17,
+      19,
+      11
+    ],
+    "early_stop": "Stop model/geometry candidate at its first failure; any10/10 claim requires allseeds10\u201319 completed successfully."
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "all": {
+    "n": 10,
+    "successes": 7,
+    "success_rate": 0.7,
+    "wilson95": [
+      0.3967781474611528,
+      0.8922087325936959
+    ],
+    "wall_mean_s": 115.95306052540255,
+    "wall_median_s": 118.56428845100163,
+    "wall_total_s": 1159.5306052540254,
+    "wall_range_s": [
+      97.9015991060005,
+      125.39970455999719
+    ],
+    "planning_mean_s": 31.086369784903944,
+    "mean_final_distance_m": 0.07258717008678144
+  },
+  "pilot_seeds10_12": {
+    "n": 3,
+    "successes": 3,
+    "success_rate": 1.0,
+    "wilson95": [
+      0.4385029682449681,
+      1.0
+    ],
+    "wall_mean_s": 115.19862209933733,
+    "wall_median_s": 115.83121420600219,
+    "wall_total_s": 345.59586629801197,
+    "wall_range_s": [
+      111.92625760700321,
+      117.83839448500657
+    ],
+    "planning_mean_s": 31.045712745331304,
+    "mean_final_distance_m": 0.026187280987966993
+  },
+  "confirmation_seeds13_19": {
+    "n": 7,
+    "successes": 4,
+    "success_rate": 0.5714285714285714,
+    "wilson95": [
+      0.2504583645276634,
+      0.8417801447485258
+    ],
+    "wall_mean_s": 116.2763912794305,
+    "wall_median_s": 121.38917961198604,
+    "wall_total_s": 813.9347389560135,
+    "wall_range_s": [
+      97.9015991060005,
+      125.39970455999719
+    ],
+    "planning_mean_s": 31.103794230435078,
+    "mean_final_distance_m": 0.0924728368434162
+  },
+  "episodes": [
+    {
+      "seed": 10,
+      "success": true,
+      "success_any_step": true,
+      "final_distance_m": 0.027686577064847503,
+      "trial_wall_s": 111.92625760700321,
+      "planning_latency_total_s": 31.023782540025422,
+      "distance_by_step": [
+        0.2982816984748216,
+        0.2607389587231221,
+        0.18280843693851526,
+        0.06873874158172266,
+        0.045596226589657916,
+        0.03217625743281183,
+        0.02567753781309824,
+        0.027686577064847503
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00010",
+      "actual_delta_y_base_m": -0.3432408546854049,
+      "goal_reset_residual_m": 0.0005649318335960821,
+      "start_reset_residual_m": 0.011242155509005855,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 11,
+      "success": true,
+      "success_any_step": true,
+      "final_distance_m": 0.024963737585864072,
+      "trial_wall_s": 117.83839448500657,
+      "planning_latency_total_s": 31.031966957030818,
+      "distance_by_step": [
+        0.332799121714937,
+        0.33327329134987754,
+        0.333221858653245,
+        0.3337047012320131,
+        0.25796160510875565,
+        0.1763795706950902,
+        0.09176827072015802,
+        0.024963737585864072
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00011",
+      "actual_delta_y_base_m": -0.34577200665535246,
+      "goal_reset_residual_m": 0.023492601720237614,
+      "start_reset_residual_m": 0.04558370660439707,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 12,
+      "success": true,
+      "success_any_step": true,
+      "final_distance_m": 0.025911528313189408,
+      "trial_wall_s": 115.83121420600219,
+      "planning_latency_total_s": 31.081388738937676,
+      "distance_by_step": [
+        0.32144505411383295,
+        0.31980788686777895,
+        0.22307564346495704,
+        0.12540674824920825,
+        0.03994930434489139,
+        0.021321634666932324,
+        0.016224355377863674,
+        0.025911528313189408
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00012",
+      "actual_delta_y_base_m": -0.3380795504420502,
+      "goal_reset_residual_m": 0.023693373101251452,
+      "start_reset_residual_m": 0.0071945844200143605,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 13,
+      "success": false,
+      "success_any_step": false,
+      "final_distance_m": 0.3108369385215857,
+      "trial_wall_s": 125.39970455999719,
+      "planning_latency_total_s": 31.070675899041817,
+      "distance_by_step": [
+        0.3286541335075301,
+        0.32788530461039983,
+        0.32833318480258755,
+        0.32650087119124055,
+        0.3301910680273206,
+        0.32186677875071074,
+        0.3207003381499093,
+        0.3108369385215857
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00013",
+      "actual_delta_y_base_m": -0.3461230398513906,
+      "goal_reset_residual_m": 0.03247732631788662,
+      "start_reset_residual_m": 0.04599225515941564,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 14,
+      "success": true,
+      "success_any_step": true,
+      "final_distance_m": 0.013778187430851643,
+      "trial_wall_s": 102.75984789599897,
+      "planning_latency_total_s": 31.14461629698053,
+      "distance_by_step": [
+        0.30797874857681395,
+        0.22159914576168943,
+        0.11818321927286324,
+        0.05046481640765322,
+        0.06761053858764718,
+        0.026026059813335167,
+        0.044895305454741,
+        0.013778187430851643
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00014",
+      "actual_delta_y_base_m": -0.34050954475349426,
+      "goal_reset_residual_m": 0.0018778089676826644,
+      "start_reset_residual_m": 0.0013851819289005046,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 15,
+      "success": true,
+      "success_any_step": true,
+      "final_distance_m": 0.047624161651592944,
+      "trial_wall_s": 121.38917961198604,
+      "planning_latency_total_s": 31.041821738006547,
+      "distance_by_step": [
+        0.3353881051874761,
+        0.3254336804370411,
+        0.2782472582511574,
+        0.16673430710966355,
+        0.13920250800425787,
+        0.11843165544500026,
+        0.07881831266806719,
+        0.047624161651592944
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00015",
+      "actual_delta_y_base_m": -0.33589629222077155,
+      "goal_reset_residual_m": 0.047278728336463426,
+      "start_reset_residual_m": 0.026939870484013712,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 16,
+      "success": true,
+      "success_any_step": true,
+      "final_distance_m": 0.02551208416853101,
+      "trial_wall_s": 119.29018241699669,
+      "planning_latency_total_s": 31.099480966018746,
+      "distance_by_step": [
+        0.23642848149429666,
+        0.20126748359418084,
+        0.10546889265119568,
+        0.029253971146497477,
+        0.039781138200217385,
+        0.03925527110055402,
+        0.029928413334158747,
+        0.02551208416853101
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00016",
+      "actual_delta_y_base_m": -0.3475094604700355,
+      "goal_reset_residual_m": 0.013042366128878527,
+      "start_reset_residual_m": 0.05562733648712361,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 17,
+      "success": false,
+      "success_any_step": false,
+      "final_distance_m": 0.07398415260958346,
+      "trial_wall_s": 122.29200045400648,
+      "planning_latency_total_s": 31.129003773996374,
+      "distance_by_step": [
+        0.35386601949175395,
+        0.34537689250338577,
+        0.3252957193715804,
+        0.27142599509340304,
+        0.24612132920398083,
+        0.14182274713469134,
+        0.07399746552279671,
+        0.07398415260958346
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00017",
+      "actual_delta_y_base_m": -0.35599680013673707,
+      "goal_reset_residual_m": 0.014257811604484234,
+      "start_reset_residual_m": 0.03774430751056835,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 18,
+      "success": true,
+      "success_any_step": true,
+      "final_distance_m": 0.013681150974984641,
+      "trial_wall_s": 97.9015991060005,
+      "planning_latency_total_s": 31.028893434006022,
+      "distance_by_step": [
+        0.230640233722092,
+        0.12469967866182276,
+        0.02431942574340986,
+        0.08978039129896058,
+        0.019136128564782435,
+        0.11940688114868037,
+        0.05719796106847888,
+        0.013681150974984641
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00018",
+      "actual_delta_y_base_m": -0.3437925290368411,
+      "goal_reset_residual_m": 0.0007248753573972002,
+      "start_reset_residual_m": 0.0007665653534696762,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    },
+    {
+      "seed": 19,
+      "success": false,
+      "success_any_step": false,
+      "final_distance_m": 0.16189318254678398,
+      "trial_wall_s": 124.90222491102759,
+      "planning_latency_total_s": 31.212067504995503,
+      "distance_by_step": [
+        0.32613189794790126,
+        0.3260509619916963,
+        0.3260612752664353,
+        0.31903010466929593,
+        0.31755721011406,
+        0.31312634856120747,
+        0.2719191314050856,
+        0.16189318254678398
+      ],
+      "trial": "/home/aryannav/mit/courses/fall2026/robojepa/robo_jepa/outputs/start_configs_20261201/left_to_right_1b_n64/trial_00019",
+      "actual_delta_y_base_m": -0.3490913104512443,
+      "goal_reset_residual_m": 0.008801947354138043,
+      "start_reset_residual_m": 0.05361735068111076,
+      "straight_eef_segment_overlaps_fixture_bbox": true
+    }
+  ],
+  "runtime_failures": []
+}
