@@ -13,7 +13,7 @@ For installation, checkpoint downloads, and command-line examples, start with th
 
 All tasks use state-delta embodiment ID **3**. This preserves the outer sweep's correction for Reach/ObjectReach, whose upstream examples default to action-key ID 2. The three bold ObstacleReach settings replace the old example's 5 steps, 40–80 cm band, and implicit clearance. They were previously applied through `sed` in the local `band25` sweep. They are experimental reproduction adjustments, not proof of matching every paper condition.
 
-Shared defaults: CEM budget 1024, batch 16, first/later iterations 15/10, elites 2% of the candidates (20 at N=1024), at least 4 and at most N/2, action norm 0.3, rollout cache enabled, translation only, two equally weighted cameras, one executed action per planning decision. Use `--samples`, `--batch-size`, `--horizon`, `--planning-steps`, `--reach-min-distance`, `--reach-max-distance`, and `--obstacle-clearance` to vary these settings.
+Shared defaults: CEM budget 1024, batch 16, first/later iterations 15/10, elites 2% of the candidates (20 at N=1024), at least 4 and at most N/2, action norm 0.3, rollout cache enabled, translation only, two equally weighted cameras, one executed action per planning decision. Use `--samples`, `--batch-size`, `--horizon`, `--planning-steps`, `--reach-min-distance`, `--reach-max-distance`, and `--obstacle-clearance` to vary these settings; `--obstacle-class`, `--maxnorm`, `--init-std`, `--view-weights` and `--running-cost` are described in [fast ObstacleReach benchmark](#fast-obstaclereach-benchmark).
 
 ## Candidates ladder and report
 
@@ -65,6 +65,46 @@ the automatic one during `run`) keep it; `--compare` with no value clears it. Ex
 Planner overhead fixes (`--fast-planner`, on by default; `experiments/fast_planner.py`): the rollout state stays on
 the GPU instead of a ~64 MB GPU->CPU copy per step, and the per-batch `gc.collect()` (~0.16 s) is skipped. Numerics
 are unchanged; both overheads grow with N and would otherwise hide predictor speed-ups.
+
+## Fast ObstacleReach benchmark
+
+The default ObstacleReach run (CoffeeMachine, 18 steps, N up to 1024, CEM 15+10, 10 episodes) takes hours per model.
+For iterating on planner and model changes, a cheaper setting that still separates model sizes:
+
+```bash
+python -m experiments run --task obstacle_reach --model-size 100m --obstacle-class Toaster \
+  --reach-min-distance 0.15 --planning-steps 16 --horizon 5 --cem-iterations 5 --later-cem-iterations 3 \
+  --samples 32 --trials 5 --maxnorm 0.1 --init-std 0.1 --running-cost --view-weights 0.8 0.2 \
+  --quant w8a8_smooth --attn sage --output results/toaster_bench_100m/n0032
+```
+
+About 12 minutes for 5 episodes on one RTX 5090 (100M; roughly 42 s start-up and 5 s of simulation per step per
+episode on top of planning). The options, all recorded in the run config only when set so older runs still `--resume`:
+
+| Option | Effect | Default |
+|---|---|---|
+| `--obstacle-class` | robocasa fixture used as the ObstacleReach obstacle. Start and goal sit on opposite sides of it, so a narrower fixture gives shorter paths; scene 0 also has `Toaster` (top 1.11 m, 19 cm lower than the coffee machine), `StandMixer`, `Accessory` | `CoffeeMachine` |
+| `--maxnorm` | CEM per-step translation bound (m). DROID per-step moves: median 3 cm, 95th percentile 10 cm | `0.3` |
+| `--init-std` | CEM initial translation std per decision (m) | `0.3` |
+| `--view-weights LEFT WRIST` | per-view weights of the goal distance in elite selection | `0.5 0.5` |
+| `--running-cost` | score the goal distance after every rollout step and sum it, instead of only the final step; uses `experiments/planner_cem.py`, which otherwise reproduces `mpc_utils.cem` exactly | off |
+
+100M, toaster, 16 steps, horizon 5, N=32, CEM 5+3, int8 SmoothQuant + SageAttention, seeds 0–4 (start distance
+37.8 cm), success = final distance ≤ 5 cm:
+
+| setting | success | mean final distance | per seed (cm) |
+|---|---|---|---|
+| 0.3 m actions, final-step cost, horizon 5, 12 steps, fp16 | 0/5 | 27.3 cm | 7, 16, 24, 38, 50 |
+| 0.1 m actions, final-step cost, horizon 3 | 1/5 | 33.2 cm | 0.7, 7.2, 54.7, 54.3, 49.2 |
+| 0.1 m actions, running cost, horizon 3 | 2/5 | 32.3 cm | 0.9, 0.7, 55.1, 54.7, 50.1 |
+| 0.1 m actions, running cost, views 0.5/0.5 | 2/5 | 31.2 cm | 0.6, 1.1, 54.1, 49.0, 51.1 |
+| **0.1 m actions, running cost, views 0.8/0.2** | 2/5 | **17.3 cm** | 0.8, 0.7, 32.8, 36.8, 15.5 |
+| 0.1 m actions, running cost, views 1.0/0.0 | 2/5 | 18.6 cm | 2.6, 1.4, 27.6, 27.5, 34.1 |
+
+Smaller actions let the successful episodes settle on the goal (under 1 cm; the best 0.3 m episode ended at 7 cm).
+Down-weighting the wrist camera fixes seeds 2–4: their goals lie low behind the toaster, where the wrist goal image
+is almost plain counter, so with equal weights hovering over any empty counter scores well and the arm retreats. With
+the 1B model at 0.3 m actions (first row's setting) the mean final distance is 17.4 cm against 27.3 cm for 100M.
 
 ## Quantized predictor variants
 

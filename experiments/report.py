@@ -216,6 +216,14 @@ def setting_text(run):
     alpha = f", α {c['smooth_alpha']}" if "smooth_alpha" in c else ""
     quant = "" if c.get("quant", "none") == "none" else f" ({c['quant']}{alpha})"
     quant += " · sage attention" if c.get("attn") == "sage" else ""
+    if c.get("obstacle_class", "CoffeeMachine") != "CoffeeMachine":
+        quant += f" · obstacle {c['obstacle_class']}"
+    if "maxnorm" in c or "init_std" in c:
+        quant += f" · action max {c.get('maxnorm', 0.3)} m, init std {c.get('init_std', 0.3)} m"
+    if c.get("running_cost"):
+        quant += " · running cost"
+    if "view_weights" in c:
+        quant += f" · view weights {c['view_weights'][0]:g}/{c['view_weights'][1]:g} (left/wrist)"
     return (f"{c['task']} · {c['model_size']}{quant} · {c['planning_steps']} steps · horizon {c['horizon']} · "
             f"CEM {c['cem_iterations']}+{c['later_cem_iterations']} iterations · batch {c['batch_size']} · "
             f"{'fast planner' if c.get('fast_planner', False) else 'stock planner'} · FLOPs {c.get('flops', 'all')}")

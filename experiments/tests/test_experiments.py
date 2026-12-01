@@ -304,6 +304,85 @@ class ExperimentsTest(unittest.TestCase):
         self.assertEqual(r.calls[0]["output_tokens"], 2)
         self.assertIsNone(r.calls[0]["peak_allocated_bytes"])
 
+    def test_benchmark_options(self):
+        c = config("--obstacle-class", "Toaster", "--maxnorm", "0.1", "--init-std", "0.1", "--running-cost",
+                   "--view-weights", "0.8", "0.2")
+        self.assertEqual((c["obstacle_class"], c["maxnorm"], c["init_std"], c["running_cost"], c["view_weights"]),
+                         ("Toaster", 0.1, 0.1, True, [0.8, 0.2]))
+        server, planner = commands(c, Path("/tmp/trial"))
+        self.assertEqual(server[server.index("--obstacle_classes") + 1], "Toaster")
+        self.assertEqual(planner[planner.index("--maxnorm") + 1], "0.1")
+        self.assertEqual(planner[planner.index("--robot_init_std") + 1], "0.1")
+        self.assertEqual(planner[planner.index("--view_weights") + 1:][:2], ["0.8", "0.2"])
+        default = config()
+        for k in ("obstacle_class", "maxnorm", "init_std", "running_cost", "view_weights"):
+            self.assertNotIn(k, default)  # older configs still --resume
+        server, planner = commands(default, Path("/tmp/trial"))
+        self.assertEqual(server[server.index("--obstacle_classes") + 1], "CoffeeMachine")
+        self.assertEqual(planner[planner.index("--maxnorm") + 1], "0.3")
+        self.assertEqual(planner[planner.index("--view_weights") + 1:][:2], ["0.5", "0.5"])
+        for bad in (("--maxnorm", "0"), ("--init-std", "-0.1"), ("--view-weights", "0", "0")):
+            with self.assertRaises(ValueError):
+                config(*bad)
+
+    def test_planner_cem_matches_stock_cem(self):
+        """Without a running cost, planner_cem.cem is mpc_utils.cem (same draws, elites, updates and returns)."""
+        import torch
+        from app.robo_jepa.mpc import mpc_utils
+        from experiments import planner_cem
+        model, state, goal, objective = _mock_world_model()
+        kw = dict(rollout=3, cem_steps=4, samples=8, num_batches=2, cutoff=4, maxnorm=0.1, robot_init_std=0.1,
+                  momentum_std=0.7, view_weights=[0.8, 0.2], objective=objective, device="cpu", total_steps=10)
+        results = []
+        for f in (mpc_utils.cem, planner_cem.cem):
+            np.random.seed(5)
+            results.append(f(model, state, goal, **kw))
+        for a, b in zip(*results):
+            for x, y in zip(a, b):
+                self.assertTrue(torch.equal(x, y))
+        np.random.seed(5)
+        running = planner_cem.cem(model, state, goal, running_cost=True, **kw)
+        self.assertFalse(torch.equal(running[1][-1], results[0][1][-1]))
+
+    def test_running_cost_scorer(self):
+        """Final-step objective = mpc_utils.cem's single-goal scoring; the running cost also scores earlier steps."""
+        import torch
+        from experiments.planner_cem import Scorer
+        model, state, goal, objective = _mock_world_model()
+        plans = torch.rand(6, 3, 7)
+        final = Scorer(model, state, goal, objective, 4, 2, "cpu", True)(plans)
+        running = Scorer(model, state, goal, objective, 4, 2, "cpu", True, running=True)(plans)
+        self.assertEqual(tuple(final.shape), (6, 3, 2))
+        self.assertTrue((final[:, :2] == 0).all())
+        self.assertTrue(torch.allclose(final[:, 2], running[:, 2]))
+        expect = -(1 - plans.sum(-1).cumsum(1)).abs()
+        self.assertTrue(torch.allclose(running[..., 0], expect))
+
+
+def _mock_world_model():
+    """A world model whose features [b, 1, V=2, 1, 1, 1] move by the summed action, with goal features 1."""
+    import torch
+
+    class State:
+        def __init__(self, features):
+            self.features = features
+
+        def repeat(self, b):
+            return State(self.features.repeat(b, 1, 1, 1, 1, 1))
+
+        def to(self, device):
+            return State(self.features.clone())
+
+    class Model:
+        def step(self, action, hist, **_):
+            scale = torch.tensor([1.0, 0.5]).reshape(1, 1, 2, 1, 1, 1)  # views move at different rates
+            hist = State(hist.features + action.sum(-1).reshape(-1, 1, 1, 1, 1, 1) * scale)
+            return hist.features, hist
+
+    goal = torch.ones(1, 1, 2, 1, 1, 1)
+    objective = lambda g, p: -(g - p).abs().mean(-1)  # noqa: E731  [b, 1, V]
+    return Model(), State(torch.zeros(1, 1, 2, 1, 1, 1)), goal, objective
+
 
 if __name__ == "__main__":
     unittest.main()

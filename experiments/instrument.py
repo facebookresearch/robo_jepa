@@ -155,6 +155,9 @@ def main():
     if os.environ.get("EXPERIMENT_FAST_PLANNER", "1") == "1":
         from . import fast_planner
         fast_planner.apply()
+    running_cost = os.environ.get("EXPERIMENT_RUNNING_COST") == "1"
+    if running_cost:
+        print("[experiments] CEM objective: running cost (goal distance summed over every rollout step)", flush=True)
     capture_scene(trial)
     stats = trial / "efficiency.json"
     atexit.register(recorder.dump, stats)
@@ -207,7 +210,12 @@ def main():
         torch.cuda.synchronize()
         start = time.perf_counter()
         try:
-            result = original_cem(*args, **kwargs)
+            if running_cost:
+                from .planner_cem import cem as running_cem
+                kwargs.pop("step_func", None)
+                result = running_cem(*args[:3], running_cost=True, **kwargs)
+            else:
+                result = original_cem(*args, **kwargs)
             torch.cuda.synchronize()
             recorder.decisions.append({"index": recorder.decision, "global_step": kwargs.get("global_step"),
                                        "latency_s": time.perf_counter() - start,

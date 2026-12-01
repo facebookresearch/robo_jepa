@@ -116,6 +116,10 @@ A failed trial is recorded in `failure.json` and the run continues. Repeat the s
 | `--no-fast-planner` | Keep the stock planner's per-batch `gc.collect()` and GPU->CPU state copy | fast planner on |
 | `--quant` | Predictor variant: `none` (stock), `fp16`, `w8a16`, `w8a8`, `w8a8_fused` (fast int8), `w8a8_smooth` (SmoothQuant + fast int8; `--smooth-alpha`, `--calib-stats`), `w8a8_fake`; see [quantized predictor](experiments/README.md#quantized-predictor-variants) | `none` |
 | `--attn` | Predictor attention: `sdpa` (stock) or `sage` (8-bit SageAttention, needs `pip install --no-deps sageattention==1.0.6`); see [8-bit attention](experiments/README.md#8-bit-attention---attn-sage) | `sdpa` |
+| `--obstacle-class` | ObstacleReach obstacle fixture, e.g. `Toaster` for shorter paths; see [fast ObstacleReach benchmark](experiments/README.md#fast-obstaclereach-benchmark) | `CoffeeMachine` |
+| `--maxnorm` / `--init-std` | CEM per-step translation bound and initial std (m) | `0.3` / `0.3` |
+| `--view-weights` | Left (side) and wrist camera weights in CEM elite selection | `0.5 0.5` |
+| `--running-cost` | CEM scores the goal distance after every rollout step (summed), not only the last | off |
 
 Additional flags control checkpoint selection, objects, obstacle distances, GPU, ports, timeouts, and CEM iteration counts. Inspect them with `python -m experiments run --help`.
 

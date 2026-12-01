@@ -73,6 +73,9 @@ def parser():
     r.add_argument("--reach-min-distance", type=float, default=0.25, help="ObstacleReach start–goal minimum, metres")
     r.add_argument("--reach-max-distance", type=float, default=0.50, help="ObstacleReach start–goal maximum, metres")
     r.add_argument("--obstacle-clearance", type=float, default=0.03, help="metres")
+    r.add_argument("--obstacle-class",
+                   help="ObstacleReach: robocasa fixture class used as the obstacle (default CoffeeMachine; scene 0 "
+                        "also has Toaster, StandMixer, Accessory)")
     r.add_argument("--gpu", default="0")
     r.add_argument("--port", type=int, default=7300)
     r.add_argument("--master-port", type=int, default=29531)
@@ -87,6 +90,13 @@ def parser():
     r.add_argument("--smooth-alpha", type=float, default=0.7, help="w8a8_smooth: migration strength (0-1)")
     r.add_argument("--calib-stats", type=Path, default=None,
                    help="w8a8_smooth: calibration stats (default experiments/calib/droid_<size>.pt)")
+    r.add_argument("--maxnorm", type=float, help="CEM per-step translation bound, metres (default 0.3, the paper's "
+                   "ObstacleReach/Push value; DROID per-step moves: median 0.03, 95th percentile 0.10)")
+    r.add_argument("--init-std", type=float, help="CEM initial translation std per decision, metres (default 0.3)")
+    r.add_argument("--view-weights", type=float, nargs=2, metavar=("LEFT", "WRIST"),
+                   help="CEM elite-selection weights of the left (side) and wrist camera views (default 0.5 0.5)")
+    r.add_argument("--running-cost", action="store_true",
+                   help="CEM scores the goal distance after every rollout step (summed) instead of only the last")
     r.add_argument("--attn", choices=("sdpa", "sage"), default="sdpa",
                    help="predictor attention: sdpa = stock; sage = 8-bit SageAttention (experiments/sage_attn.py; "
                         "needs pip install --no-deps sageattention==1.0.6)")
@@ -193,6 +203,18 @@ def resolve(a):
         c["smooth_alpha"], c["calib_stats"] = smooth_alpha, str(calib.expanduser().resolve())
     if c.pop("attn") == "sage":  # only sage runs record it, so older configs still --resume
         c["attn"] = "sage"
+    for k in ("obstacle_class", "view_weights"):  # only recorded when set, so older configs still --resume
+        if c[k] is None:
+            c.pop(k)
+    for k in ("maxnorm", "init_std"):
+        if c[k] is None:
+            c.pop(k)
+        elif c[k] <= 0:
+            raise ValueError(f"--{k.replace('_', '-')} must be positive")
+    if not c["running_cost"]:
+        c.pop("running_cost")
+    if "view_weights" in c and (min(c["view_weights"]) < 0 or sum(c["view_weights"]) <= 0):
+        raise ValueError("--view-weights must be non-negative and not all zero")
     c["embodiment_id"] = 3
     c["schema_version"] = 2
     return c
@@ -216,7 +238,7 @@ def commands(c, trial):
         if c["task"] == "obstacle_reach":
             server += ["--obstacle_reach_task", "--reach_min_distance", str(c["reach_min_distance"]),
                        "--reach_max_distance", str(c["reach_max_distance"]), "--obstacle_clearance_m", str(c["obstacle_clearance"]),
-                       "--kitchen_split", "target", "--obstacle_classes", "CoffeeMachine"]
+                       "--kitchen_split", "target", "--obstacle_classes", c.get("obstacle_class", "CoffeeMachine")]
         else:
             server += ["--reach_task", "--reach_max_distance", "0.30"]
     planner = [sys.executable, "-m", "experiments.instrument", "--checkpoint_path", str(Path(c["output"]) / "checkpoint"),
@@ -227,11 +249,13 @@ def commands(c, trial):
                "--cem", str(c["cem_iterations"]), "--step_cem", str(c["later_cem_iterations"]),
                "--cutoff", str(c["elites"]),  # > 1: an absolute elite count in mpc_utils.cem
                "--samples", str(c["batch_size"]), "--num_batches", str(c["samples"] // c["batch_size"]),
-               "--maxnorm", "0.3", "--maxgripper", "0.99", "--robot_init_std", "0.3", "--gripper_init_std", "0.8",
+               "--maxnorm", str(c.get("maxnorm", 0.3)), "--maxgripper", "0.99",
+               "--robot_init_std", str(c.get("init_std", 0.3)), "--gripper_init_std", "0.8",
                "--momentum_std", "0.70", "--momentum_mean_gripper", "0.15", "--momentum_std_gripper", "0.45",
                "--execution_prefix", "1", "--closed_loop_context_len", "2", "--gamma", "0.99",
                "--translation_only", "--use_cache", "--load_compiled", "false", "--action_substeps", "1",
-               "--bypass_input", "--view_weights", "0.5", "0.5", "--output_filename", str(trial / "episode")]
+               "--bypass_input", "--view_weights", *map(str, c.get("view_weights", (0.5, 0.5))),
+               "--output_filename", str(trial / "episode")]
     return server, planner
 
 
@@ -297,7 +321,8 @@ def run_trial(c, seed):
                EXPERIMENT_FLOPS=c["flops"], EXPERIMENT_FAST_PLANNER=str(int(c["fast_planner"])),
                EXPERIMENT_QUANT=c.get("quant", "none"), EXPERIMENT_SMOOTH_ALPHA=str(c.get("smooth_alpha", "")),
                EXPERIMENT_CALIB_STATS=c.get("calib_stats", ""),
-               EXPERIMENT_ATTN=c.get("attn", "sdpa"))
+               EXPERIMENT_ATTN=c.get("attn", "sdpa"),
+               EXPERIMENT_RUNNING_COST=str(int(c.get("running_cost", False))))
     # Fail before spawning if another experiment owns either port.
     for port in (c["port"], c["master_port"]):
         with socket.socket() as sock:
