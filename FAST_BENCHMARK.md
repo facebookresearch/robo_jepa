@@ -48,6 +48,10 @@ Current results (same seeds 0–4, start distance 37.8 cm mean):
 300M is closer than 100M on the two hardest seeds (2 and 3), but the gap is small at 5 episodes. We are iterating on
 100M only for now. If a change helps 100M, we check it on the bigger models afterwards.
 
+The int8 setting (SmoothQuant) needs a calibration file per model size. Files ship for 100M, 300M and 1B; see
+[experiments/README.md](experiments/README.md#smoothquant-w8a8_smooth) to make one for another size. SmoothQuant's
+error on the DROID holdout (rollout L1 vs fp16): 100M +0.16%, 300M +0.25%, 1B +0.52%.
+
 ## What we tried
 
 | step | result | decision |

@@ -128,6 +128,19 @@ def parser():
     b.add_argument("--clip-seed", type=int, default=2026)
     b.add_argument("--holdout-batch-size", type=positive, default=16)
     b.add_argument("--out", type=Path, help="write <out> (JSON) and <out>.md (table)")
+    cal = sub.add_parser("calibrate", help="SmoothQuant calibration stats for --quant w8a8_smooth (no simulator)",
+                         description=__import__("experiments.bench", fromlist=["x"]).calibrate.__doc__,
+                         formatter_class=argparse.RawDescriptionHelpFormatter)
+    cal.add_argument("--model-size", choices=STEPS, required=True)
+    cal.add_argument("--models-dir", type=Path, default=Path("models"))
+    cal.add_argument("--checkpoint-step", help="e.g. 300k; defaults to the released final checkpoint")
+    cal.add_argument("--checkpoint-dir", type=Path, help="explicit directory with config.json and world_model.pth.tar")
+    cal.add_argument("--holdout-data", type=Path, default=Path("data/droid"), help="converted DROID dataset")
+    cal.add_argument("--n-clips", type=positive, default=64, help="calibration clips (64 = the shipped stats)")
+    cal.add_argument("--clip-seed", type=int, default=7, help="7 = the shipped stats (the bench eval uses 2026)")
+    cal.add_argument("--batch-size", type=positive, default=16)
+    cal.add_argument("--out", type=Path, help="default experiments/calib/droid_<size>.pt")
+    cal.add_argument("--force", action="store_true", help="overwrite an existing stats file")
     s = sub.add_parser("summarize", help="rebuild aggregate JSON/CSV from completed trials")
     s.add_argument("output", type=Path)
     rep = sub.add_parser("report", help="tables, plots and per-episode videos for a run or a ladder")
@@ -197,7 +210,8 @@ def resolve(a):
         calib = calib or ROOT / "experiments" / "calib" / f"droid_{a.model_size}.pt"
         if not calib.exists():
             raise ValueError(f"no calibration stats {calib}; available sizes: "
-                             f"{sorted(p.stem[6:] for p in (ROOT / 'experiments' / 'calib').glob('droid_*.pt'))}")
+                             f"{sorted(p.stem[6:] for p in (ROOT / 'experiments' / 'calib').glob('droid_*.pt'))}; create it with "
+                             f"python -m experiments calibrate --model-size {a.model_size}")
         if not 0 <= smooth_alpha <= 1:
             raise ValueError("--smooth-alpha must be in [0, 1]")
         c["smooth_alpha"], c["calib_stats"] = smooth_alpha, str(calib.expanduser().resolve())
@@ -395,6 +409,10 @@ def main():
     if a.command == "bench":
         from .bench import bench
         bench(a, STEPS, QUANT_MODES)
+        return
+    if a.command == "calibrate":
+        from .bench import calibrate
+        calibrate(a, STEPS)
         return
     if a.command == "summarize":
         from .metrics import summarize

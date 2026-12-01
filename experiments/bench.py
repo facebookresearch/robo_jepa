@@ -124,6 +124,33 @@ def holdout_error(wm, clips, batch_size, seed):
     return {"l1": sum(per_step) / len(per_step), "l1_per_step": per_step}
 
 
+def calibrate(a, steps):
+    """SmoothQuant calibration stats for `run/bench --quant w8a8_smooth` (`python -m experiments calibrate`).
+
+    Per-input-channel absmax of every predictor nn.Linear, recorded while the unquantized predictor runs the DROID
+    holdout eval (KV-cached 9-step rollouts) on `--n-clips` clips drawn with `--clip-seed`. The defaults (64 clips,
+    seed 7, batch 16) are the recipe of the shipped experiments/calib/droid_<size>.pt files.
+    """
+    sys.path.insert(0, str(ROOT / "scripts" / "evals"))
+    from .smoothquant import collect_act_stats, outlier_summary
+    torch.set_grad_enabled(False)
+    model_dir = (a.checkpoint_dir or a.models_dir / f"wm-scaling-{a.model_size}-norms").expanduser().resolve()
+    weights = "world_model.pth.tar" if a.checkpoint_dir else f"cooldown_{a.model_size}_{a.checkpoint_step or steps[a.model_size]}.pth.tar"
+    out = (a.out or ROOT / "experiments" / "calib" / f"droid_{a.model_size}.pt").resolve()
+    if out.exists() and not a.force:
+        raise ValueError(f"{out} exists; pass --force to overwrite or --out for another path")
+    clips = holdout_clips(a.holdout_data, lambda: load(model_dir, weights, "none", False, None, None, True)[0],
+                          a.n_clips, a.clip_seed)
+    wm, _ = load(model_dir, weights, "none", False, None, None)
+    t = time.time()
+    stats = collect_act_stats(wm.transition_model, lambda: holdout_error(wm, clips, a.batch_size, a.clip_seed))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(stats, out)
+    worst = max(outlier_summary(stats).items(), key=lambda kv: kv[1]["max_over_median"])
+    print(f"{len(stats)} linear layers calibrated on {len(clips)} clips in {time.time() - t:.0f} s; largest "
+          f"channel outlier: {worst[0]} (max/median absmax {worst[1]['max_over_median']:.0f})\nwrote {out}", flush=True)
+
+
 def table(rows, ref):
     def rel(r, k):
         return "" if r is ref or k not in ref else f" ({(r[k] / ref[k] - 1) * 100:+.1f}%)"
@@ -152,7 +179,8 @@ def bench(a, steps, quant_modes):
     weights = "world_model.pth.tar" if a.checkpoint_dir else f"cooldown_{a.model_size}_{a.checkpoint_step or steps[a.model_size]}.pth.tar"
     calib = (a.calib_stats or ROOT / "experiments" / "calib" / f"droid_{a.model_size}.pt").resolve()
     if any(q == "w8a8_smooth" for q, _ in variants) and not calib.exists():
-        raise ValueError(f"no calibration stats {calib} (shipped: 100m, 1b); pass --calib-stats")
+        raise ValueError(f"no calibration stats {calib}; create it with python -m experiments "
+                         f"calibrate --model-size {a.model_size}, or pass --calib-stats")
     clips = None
     if a.holdout:
         clips = holdout_clips(a.holdout_data, lambda: load(model_dir, weights, "none", False, None, None, True)[0],

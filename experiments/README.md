@@ -140,8 +140,18 @@ exactly like `w8a8_fused`.
   attention proj, and predictor_norm → predictor_proj. So the speed is the same as `w8a8_fused`.
 - **Not smoothed:** the GELU MLP's fc2 and predictor_embed have no foldable predecessor.
 - **Options.** `--smooth-alpha` (default 0.7). `--calib-stats` (default `experiments/calib/droid_<size>.pt`).
-- **Calibration data.** Stats ship for 100M and 1B: per-input-channel absmax of each predictor linear, from 64 DROID
-  holdout clips with KV-cached 9-step rollouts.
+- **Calibration data.** Stats ship for 100M, 300M and 1B: per-input-channel absmax of each predictor linear, from 64
+  DROID holdout clips (seed 7) with KV-cached 9-step rollouts of the unquantized predictor. SmoothQuant uses them to
+  pick the per-channel scale it moves from activations into weights, so each model size needs its own file. For
+  another size or checkpoint, run the same recipe (needs the DROID holdout data and the encoder; the encoded clips
+  are cached next to `--holdout-data`, so the encoder runs once):
+
+  ```bash
+  python -m experiments calibrate --model-size 50m   # writes experiments/calib/droid_50m.pt
+  ```
+
+  `--checkpoint-dir`/`--checkpoint-step` calibrate another checkpoint and `--out` writes elsewhere (then pass it to
+  `run --calib-stats`). It reproduces the shipped 100M and 300M stats exactly (identical tensors).
 - **Accuracy.** DROID holdout rollout L1 vs fp16 (1024 clips):
 
   | model | `w8a8_fused` | `w8a8_smooth` |

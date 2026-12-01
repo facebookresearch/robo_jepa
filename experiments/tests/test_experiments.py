@@ -325,6 +325,12 @@ class ExperimentsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 config(*bad)
 
+    def test_calibrate_options(self):
+        a = parser().parse_args(["calibrate", "--model-size", "300m"])
+        self.assertEqual((a.n_clips, a.clip_seed, a.batch_size, a.out, a.force), (64, 7, 16, None, False))
+        with self.assertRaises(SystemExit):
+            parser().parse_args(["calibrate"])  # the size picks the checkpoint and the output file
+
     def test_planner_cem_matches_stock_cem(self):
         """Without a running cost, planner_cem.cem is mpc_utils.cem (same draws, elites, updates and returns)."""
         import torch
