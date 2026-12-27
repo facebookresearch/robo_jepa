@@ -220,7 +220,8 @@ def cem(
                             goal_features[h + global_step + 1].reshape(1, -1),
                             state.reshape(samples, -1).to(device),
                         ).cpu()
-                        rewards_sequence[:, h] = sims
+                        # A subgoal has one joint score per candidate, shared across the view axis.
+                        rewards_sequence[:, h] = sims.reshape(samples, 1)
             d = time.time() - t
             if verbose and rank == 0:
                 logger.debug(f"rank {rank}/{world_size}:: rollout time : {d:.2f}sec; per step : {d / rollout:.3f}sec")
